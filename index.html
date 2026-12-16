@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026 跨年出游方案 · Crater Lake 主线 & 轻量备选</title>
+  <meta name="description" content="西雅图出发 12/30–1/2 三人跨年之旅：Crater Lake 海岸星光号火车主线 + 无加签低负担备选方案 + 预算计算器与天气决策时间轴" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #e9eff5;
+      --bg-page: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --surface-tint: #edf4fa;
+      --ink: #122130;
+      --ink-secondary: #4a5d70;
+      --ink-muted: #76889b;
+      --brand: #123a5a;
+      --brand-deep: #0b2740;
+      --brand-light: #e5eff8;
+      --accent: #c56a25;
+      --accent-soft: #fdf2e8;
+      --accent-border: #f0cda9;
+      --safe: #1f6b53;
+      --safe-soft: #e9f6f0;
+      --safe-border: #b8dfcf;
+      --warn: #9c5b11;
+      --warn-soft: #fef6e7;
+      --warn-border: #f2d59c;
+      --danger: #9f2d2d;
+      --danger-soft: #fceeee;
+      --danger-border: #efc2c2;
+      --border: #dce4ed;
+      --shadow-card: 0 2px 10px rgba(18, 33, 48, 0.045);
+      --shadow-float: 0 -6px 24px rgba(12, 28, 44, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-outer);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg-outer);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-page);
+      box-shadow: 0 0 40px rgba(15, 34, 52, 0.08);
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    @media (min-width: 560px) {
+      body {
+        padding: 18px 0 36px;
+      }
+      .app-shell {
+        border-radius: 26px;
+        overflow: hidden;
+        min-height: calc(100vh - 54px);
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 332px;
+      overflow: hidden;
+      background: var(--brand-deep);
+      color: #ffffff;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity 0.35s ease, transform 0.6s ease;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 24, 38, 0.28) 0%,
+        rgba(10, 24, 38, 0.22) 38%,
+        rgba(10, 24, 38, 0.84) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px 0;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(12, 29, 46, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .hero-share-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hero-content {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 20px 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0 0 6px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 14px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hero-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.17);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-pill.accent {
+      background: rgba(197, 106, 37, 0.88);
+      border-color: rgba(255, 220, 185, 0.45);
+      font-weight: 600;
+    }
+
+    /* Sticky Plan Tabs */
+    .plan-tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 247, 250, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .plan-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .plan-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 50px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .plan-tab-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.78;
+      line-height: 1.1;
+    }
+
+    .plan-tab-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .plan-tab-price {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(18, 58, 90, 0.22);
+    }
+
+    .plan-tab.active .plan-tab-kicker,
+    .plan-tab.active .plan-tab-name,
+    .plan-tab.active .plan-tab-price {
+      color: #ffffff;
+    }
+
+    .plan-tab.active .plan-tab-price {
+      color: #ffd5af;
+    }
+
+    /* Main Content Container */
+    .content {
+      padding: 18px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Quick Comparison Matrix */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .section-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--brand-light);
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    /* Metric Strip */
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .stat-value.safe {
+      color: var(--safe);
+    }
+
+    .stat-value.warn {
+      color: var(--warn);
+    }
+
+    /* Comparison Cards Scroll / Grid */
+    .compare-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1.18fr 0.72fr 0.92fr 0.78fr;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-bottom: 1px solid #edf1f6;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .compare-row:last-child {
+      border-bottom: none;
+    }
+
+    .compare-row.header {
+      background: var(--surface-soft);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: default;
+      padding: 9px 12px;
+    }
+
+    .compare-row.active-row {
+      background: var(--brand-light);
+    }
+
+    .compare-name {
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .compare-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .compare-price {
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .mini-tag.safe {
+      background: var(--safe-soft);
+      color: var(--safe);
+    }
+
+    .mini-tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* Callout Banner */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.58;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .callout.safe {
+      background: var(--safe-soft);
+      border: 1px solid var(--safe-border);
+      color: #164938;
+    }
+
+    .callout.warn {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: #6b3f0b;
+    }
+
+    .callout.info {
+      background: var(--brand-light);
+      border: 1px solid #c5daf0;
+      color: #123654;
+    }
+
+    .callout-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Itinerary Timeline */
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 14px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .day-date-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-right: 1px dashed var(--border);
+      padding-right: 10px;
+    }
+
+    .day-date {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-week {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .day-body h4 {
+      margin: 0 0 5px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .day-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .day-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .day-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+    }
+
+    .day-tag.nye {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .day-tag.flex {
+      background: var(--safe-soft);
+      color: var(--safe);
+    }
+
+    /* Selectable Option Groups */
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .group-note {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .option-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .option-card:active {
+      transform: scale(0.992);
+    }
+
+    .option-card.selected {
+      border-color: var(--brand);
+      background: #f3f8fc;
+      box-shadow: 0 4px 16px rgba(18, 58, 90, 0.10);
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .option-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+    }
+
+    .option-badge.rec {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .option-badge.safe {
+      background: var(--safe-soft);
+      color: var(--safe);
+    }
+
+    .option-badge.warn {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .option-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .option-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .option-price-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .option-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .option-unit {
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .option-desc {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.56;
+    }
+
+    .option-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+
+    .radio-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .radio-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 1.8px solid #a8b7c6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .radio-indicator {
+      color: var(--brand);
+    }
+
+    .option-card.selected .radio-dot {
+      border-color: var(--brand);
+      background: var(--brand);
+      box-shadow: inset 0 0 0 3px #ffffff;
+    }
+
+    .cancel-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--safe);
+    }
+
+    .cancel-pill.bad {
+      color: var(--danger);
+    }
+
+    /* On-ground Fallback Card (Plan A-2) */
+    .fallback-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-card h4 {
+      margin: 0 0 5px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    /* Breakdown Card */
+    .breakdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .breakdown-item strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .breakdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .breakdown-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .breakdown-total-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .breakdown-total-nums {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-grand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .breakdown-per {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .savings-note {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--safe-soft);
+      color: var(--safe);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Weather Traffic Light Simulator */
+    .traffic-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .traffic-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+
+    .traffic-btn {
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.18s ease;
+    }
+
+    .traffic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .traffic-dot.green { background: #228761; }
+    .traffic-dot.amber { background: #d4821a; }
+    .traffic-dot.red { background: #c53b3b; }
+
+    .traffic-btn.active[data-signal="green"] {
+      background: var(--safe-soft);
+      border-color: var(--safe);
+      color: var(--safe);
+    }
+
+    .traffic-btn.active[data-signal="amber"] {
+      background: var(--warn-soft);
+      border-color: #d4821a;
+      color: var(--warn);
+    }
+
+    .traffic-btn.active[data-signal="red"] {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .traffic-panel {
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .traffic-panel.green {
+      background: var(--safe-soft);
+      color: #164938;
+    }
+
+    .traffic-panel.amber {
+      background: var(--warn-soft);
+      color: #6b3f0b;
+    }
+
+    .traffic-panel.red {
+      background: var(--danger-soft);
+      color: #6e1e1e;
+    }
+
+    .traffic-panel h5 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .traffic-panel p {
+      margin: 0;
+    }
+
+    /* Timeline & Interactive Checklist */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tl-card.urgent {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, #fffaf4 0%, #ffffff 42%);
+    }
+
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tl-date {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .tl-card.urgent .tl-date {
+      color: var(--accent);
+    }
+
+    .tl-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+    }
+
+    .tl-card.urgent .tl-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bottom-price-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .bottom-plan-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bottom-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bottom-total {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .bottom-per {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .bottom-cta {
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(18, 33, 48, 0.92);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      padding: 6px 2px 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .inline-link {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dynamic Hero -->
+    <header class="hero" id="top-hero">
+      <img class="hero-img" id="hero-img" src="./assets/hero-crater-lake.jpg" alt="冬季跨年目的地风景" />
+      <div class="hero-top-bar">
+        <span class="hero-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          12/30 – 1/2 · 3人跨年企划
+        </span>
+        <button class="hero-share-btn" type="button" id="btn-copy-summary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          复制当前方案
+        </button>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" id="hero-eyebrow">西雅图出发 · 海岸星光号火车</p>
+        <h1 class="hero-title" id="hero-title">跨年去看冬天的 Crater Lake</h1>
+        <p class="hero-sub" id="hero-sub">主方案保留火车 + 两天看湖，已补齐 Flex 全额退改保险与现场晴区兜底。</p>
+        <div class="hero-pills" id="hero-pills"></div>
+      </div>
+    </header>
+
+    <!-- Sticky 4-Plan Switcher -->
+    <nav class="plan-tabs-wrap" aria-label="方案切换">
+      <div class="plan-tabs" id="plan-tabs"></div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- 1. All-Plans Quick Compare -->
+      <section aria-labelledby="compare-heading">
+        <div class="section-head">
+          <div class="section-title-row">
+            <h2 class="section-title" id="compare-heading">4 套方案一眼对比</h2>
+            <span class="section-chip">均无需加签</span>
+          </div>
+          <p class="section-desc">点任意一行即可切换方案。所有备选均为西雅图 2–3.5 小时内、零雪山垭口、低负担且更省钱。</p>
+        </div>
+        <div class="compare-table-wrap" id="compare-table"></div>
+      </section>
+
+      <!-- 2. Current Plan Overview + Itinerary -->
+      <section aria-labelledby="itinerary-heading">
+        <div class="section-head">
+          <div class="section-title-row">
+            <h2 class="section-title" id="itinerary-heading">每日行程</h2>
+            <span class="section-chip" id="itinerary-chip">4天3晚</span>
+          </div>
+          <p class="section-desc" id="itinerary-why"></p>
+        </div>
+        <div class="quick-stats" id="quick-stats"></div>
+        <div id="plan-callout"></div>
+        <div class="day-list" id="day-list" style="margin-top: 12px;"></div>
+      </section>
+
+      <!-- 3. Interactive Booking / Cost Selector -->
+      <section id="booking-section" aria-labelledby="booking-heading">
+        <div class="section-head">
+          <div class="section-title-row">
+            <h2 class="section-title" id="booking-heading">点选配置 · 实时算总价</h2>
+            <span class="section-chip">一男两女 ≥2卧</span>
+          </div>
+          <p class="section-desc" id="booking-desc">点选下方任意卡片，底部总价和人均会实时重算；所有价格为三人合计（不含餐饮）。</p>
+        </div>
+        <div id="option-groups" style="display:flex; flex-direction:column; gap:20px;"></div>
+      </section>
+
+      <!-- 4. Plan-Specific Weather & Local Tips / Fallback -->
+      <section aria-labelledby="tips-heading">
+        <div class="section-head">
+          <div class="section-title-row">
+            <h2 class="section-title" id="tips-heading">坏天气兜底 & 避坑清单</h2>
+            <span class="section-chip" id="tips-chip">出发前必看</span>
+          </div>
+          <p class="section-desc" id="tips-desc"></p>
+        </div>
+        <div class="fallback-grid" id="tips-list"></div>
+      </section>
+
+      <!-- 5. Cost Breakdown -->
+      <section aria-labelledby="breakdown-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="breakdown-heading">当前配置总价拆分</h2>
+          <p class="section-desc">随上方点选实时更新；不含吃饭与个人购物。</p>
+        </div>
+        <div class="breakdown-card" id="breakdown-card"></div>
+      </section>
+
+      <!-- 6. Weather Traffic-Light Decision Console + Timeline -->
+      <section id="decision-section" aria-labelledby="decision-heading">
+        <div class="section-head">
+          <div class="section-title-row">
+            <h2 class="section-title" id="decision-heading">什么时候买票 & 拍板？</h2>
+            <span class="section-chip">零沉没成本策略</span>
+          </div>
+          <p class="section-desc">超过 10 天的山地预报不准。正确打法是：<strong>本周用全额可退方式双轨锁位，12/26–27 看准预报拍板，12/28 晚退掉另一边。</strong></p>
+        </div>
+
+        <!-- Traffic Light Interactive Simulator -->
+        <div class="traffic-wrap" style="margin-bottom: 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:14.5px;">12/26–27 天气红绿灯拍板指南</strong>
+            <span style="font-size:11.5px; color:var(--ink-muted);">点选预报情景</span>
+          </div>
+          <div class="traffic-tabs" id="traffic-tabs">
+            <button type="button" class="traffic-btn active" data-signal="green">
+              <span class="traffic-dot green"></span>
+              <span>绿灯 · 有晴窗</span>
+            </button>
+            <button type="button" class="traffic-btn" data-signal="amber">
+              <span class="traffic-dot amber"></span>
+              <span>黄灯 · 山阴谷晴</span>
+            </button>
+            <button type="button" class="traffic-btn" data-signal="red">
+              <span class="traffic-dot red"></span>
+              <span>红灯 · 暴雪封路</span>
+            </button>
+          </div>
+          <div class="traffic-panel green" id="traffic-panel"></div>
+        </div>
+
+        <!-- Timeline with LocalStorage Checkboxes -->
+        <div class="timeline" id="timeline-list"></div>
+      </section>
+
+      <div class="footer-note">
+        数据核对基准日：2026 年 12 月 15 日 · Crater Lake 价格来自原方案实时查价，备选方案住宿/交通为跨年周合理区间估算，预订前请以实时页面为准。<br />
+        勾选状态保存在本机浏览器中；点击顶部「复制当前方案」可直接粘贴到群里讨论。
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Summary Bar -->
+    <div class="bottom-bar">
+      <div class="bottom-price-col">
+        <span class="bottom-plan-label" id="bottom-plan-label">主方案 · Crater Lake</span>
+        <div class="bottom-price-line">
+          <span class="bottom-total" id="bottom-total">≈ $1,746</span>
+          <span class="bottom-per" id="bottom-per">人均约 $582</span>
+        </div>
+      </div>
+      <button type="button" class="bottom-cta" id="btn-jump-decision">看拍板时间轴</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PLANS = {
+      crater: {
+        id: "crater",
+        tabKicker: "主方案",
+        tabName: "Crater Lake",
+        shortLabel: "主方案 · Crater Lake 跨年火车",
+        eyebrow: "西雅图出发 · Amtrak 海岸星光号",
+        title: "跨年去看冬天的 Crater Lake",
+        sub: "坐火车南下俄勒冈，在 Klamath Falls 住三晚、留两天看湖机会；已补齐 Flex 退改保险与现地兜底。",
+        heroImg: "./assets/hero-crater-lake.jpg",
+        heroPills: ["12月30日 – 1月2日", "4天3晚", "3人同行", "先锁全额可退"],
+        compareTrip: "火车 12h",
+        compareRisk: "雪山/封路风险",
+        compareRiskTone: "warn",
+        itineraryChip: "两天看湖窗口",
+        itineraryWhy: "12/31 和 1/1 都有车在手，看湖有两次机会（冬天约一半时间湖面被云雪遮住）；1/2 坐火车回西雅图，1/3 周日在家休息。",
+        stats: [
+          { label: "单程交通", value: "火车约 12 小时", tone: "" },
+          { label: "天气依赖", value: "高（需看湖面）", tone: "warn" },
+          { label: "无损撤退线", value: "12/28 晚全退", tone: "safe" }
+        ],
+        callout: {
+          tone: "warn",
+          text: "相比原草稿，这里把默认火车票改为 <strong>Flex 档（每人只多 $24）</strong>，并锁定 <strong>12/29 前免费取消</strong> 的住宿——万一 12/26–27 报暴风雪，整趟主线可 $0 损失撤退。"
+        },
+        days: [
+          {
+            date: "12/30",
+            week: "周三",
+            title: "海岸星光号南下 Klamath Falls",
+            desc: "Amtrak 11 次车 9:55 从西雅图 King Street 出发，预计 21:58 到 Klamath Falls。白天记得去全景玻璃 Sightseer Lounge 占座看雪景，晚间入住住宿。",
+            tags: [{ text: "冬季可能晚点 1–3h", cls: "" }, { text: "提前确认深夜入住", cls: "nye" }]
+          },
+          {
+            date: "12/31",
+            week: "周四",
+            title: "取车上山进 Crater Lake · 小镇跨年",
+            desc: "9:00 去 Enterprise（1945 S 6th St，当天仅开到 15:00）取 AWD 车，走南入口进园到 Rim Village 看湖。12:30 参加 Ranger 免费雪鞋徒步（约 2 小时，需提前打 541-594-3100 预约）。晚上回镇上跨年。",
+            tags: [{ text: "跨年夜", cls: "nye" }, { text: "12:30 免费雪鞋", cls: "flex" }]
+          },
+          {
+            date: "1/1",
+            week: "周五·元旦",
+            title: "机动日：补看湖，或切 Plan A-2 钻洞看鹰",
+            desc: "元旦租车行关门但车在手上。若 31 日白屏/封路今天再冲一次；若已看够或山上封路，立刻南下 1 小时去 Lava Beds 钻恒温熔岩洞 + Tule Lake 看越冬白头鹰。",
+            tags: [{ text: "Plan A-2 现地兜底", cls: "flex" }, { text: "游客中心 1/1 开门", cls: "" }]
+          },
+          {
+            date: "1/2",
+            week: "周六",
+            title: "清晨还车，火车返西雅图",
+            desc: "6:30 把车开回 Enterprise 用 after-hours 钥匙投递还车，打预定的 Uber / 出租车去车站赶 7:43 的 14 次车，19:51 回到西雅图。",
+            tags: [{ text: "1/3 周日在家休整", cls: "flex" }]
+          }
+        ],
+        groups: [
+          {
+            key: "transport",
+            step: "1",
+            title: "火车票 · Amtrak 海岸星光号（3人往返）",
+            note: "圣诞周已整车售罄，跨年票必须本周先锁！担心天气务必选 Flex。",
+            options: [
+              {
+                id: "flex",
+                badge: "强烈推荐 · 天气保险",
+                badgeType: "rec",
+                title: "Flex 档（出发前 100% 全额退改）",
+                price: 984,
+                unit: "三人往返 · $164/人/段",
+                desc: "比 Value 三人一共只多 $72（人均仅 +$24），但在 12/30 发车前随时可原路退 100% 现金、免费改签，完美兜底坏天气。",
+                cancel: "发车前全额免费退",
+                cancelBad: false
+              },
+              {
+                id: "value",
+                badge: "风险较高 · 不建议",
+                badgeType: "warn",
+                title: "Value 档（取消扣 30%）",
+                price: 912,
+                unit: "三人往返 · $152/人/段",
+                desc: "便宜 $72，但取消直接扣 30%（亏 $274）且不可改签。在 12/30 天气未稳前不值得为了每人省 $24 赌这笔违约金。",
+                cancel: "退票扣 30% · 不可改签",
+                cancelBad: true
+              }
+            ]
+          },
+          {
+            key: "lodging",
+            step: "2",
+            title: "住宿 · Klamath Falls（3 晚，只选 12/29 可免费退）",
+            note: "避开 12/25 就截止免费退的房源（如 Hillside / Cozy Comfort / American Dream），把退改窗口留到天气明朗。",
+            options: [
+              {
+                id: "vintage",
+                badge: "默认推荐 · 市中心步行",
+                badgeType: "rec",
+                title: "Vintage Escape（Airbnb 2卧2卫）",
+                price: 489,
+                unit: "3晚全包",
+                desc: "在 Main St 上，步行 10 分钟到火车站、几分钟到餐厅酒吧。Smart lock 自助入住。注意：页面写 check-in 到 23:00，订前先问房东火车晚点到凌晨能否进门，并确认厨房。",
+                cancel: "12/29 前免费取消",
+                cancelBad: false
+              },
+              {
+                id: "fairfield",
+                badge: "最不怕晚点 · 24h 前台",
+                badgeType: "safe",
+                title: "Fairfield Inn & Suites（酒店两间 King）",
+                price: 917,
+                unit: "两间房 3晚含税含早",
+                desc: "评分 9.2，含早餐与停车，步行 12 分钟到 Main St。虽然比 Airbnb 贵，但 24 小时前台完全不担心火车深夜晚点。",
+                cancel: "12/29 前免费取消",
+                cancelBad: false
+              },
+              {
+                id: "kitchen",
+                badge: "最高分 · 省钱灵活",
+                badgeType: "safe",
+                title: "Great Kitchen & Coffee Bar（2卧1卫）",
+                price: 420,
+                unit: "3晚全包",
+                desc: "Airbnb 4.97 最高分，有完整大厨房和咖啡吧可自己做跨年晚餐。位于 Altamont 郊区，开车 8 分钟到市中心，出入需打车或开车。",
+                cancel: "12/29 前免费取消",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "car",
+            step: "3",
+            title: "租车 · Enterprise Klamath Falls（2 天）",
+            note: "免费预订、取车才付款、随时免费取消；12/31 仅开到 15:00，1/1 关门。",
+            options: [
+              {
+                id: "awd_compact",
+                badge: "默认选这个",
+                badgeType: "rec",
+                title: "AWD 紧凑 SUV（Kona 同级）",
+                price: 273,
+                unit: "2天含税",
+                desc: "四驱好开好停，常规雪路够用。注意 Enterprise 不提供也不允许装雪链；若遇全车雪链限制直接改走 Plan A-2。",
+                cancel: "$0 预订 · 随时免费取消",
+                cancelBad: false
+              },
+              {
+                id: "pickup_4wd",
+                badge: "最便宜四驱",
+                badgeType: "safe",
+                title: "4WD 皮卡（F-150 同级）",
+                price: 201,
+                unit: "2天含税",
+                desc: "比 SUV 省 $72，但车身大、雪地窄路与停车更费心。",
+                cancel: "$0 预订 · 随时免费取消",
+                cancelBad: false
+              },
+              {
+                id: "awd_mid",
+                badge: "空间宽敞",
+                badgeType: "safe",
+                title: "AWD 中型 SUV（Rogue 同级）",
+                price: 318,
+                unit: "2天含税",
+                desc: "三人冬天厚衣服和行李箱放得更从容。",
+                cancel: "$0 预订 · 随时免费取消",
+                cancelBad: false
+              }
+            ]
+          }
+        ],
+        tipsChip: "含 Plan A-2 现地兜底",
+        tipsDesc: "人照去 Klamath Falls 但山上白屏/封路时，不浪费假期、立刻切去周边雨影区（年均 300 晴天）。",
+        tips: [
+          {
+            title: "每天出门前 5 分钟核查",
+            body: "先看 NPS Crater Lake 实时 Webcam（Rim Village / Annie Spring）+ TripCheck.com + 打 541-594-3100。蓝湖露脸就冲；纯白屏或封最后 3 英里立刻切南线。"
+          },
+          {
+            title: "现地兜底首选：Lava Beds 熔岩洞 + 看越冬白头鹰",
+            body: "向南开 1 小时到加州雨影区，海拔低且多晴天。熔岩洞内恒温 55°F/13°C 无视外头风雪（先去 Visitor Center 9:30–16:30 拿免费 cave permit，元旦开门，带头灯）；顺路逛 Tule Lake / Lower Klamath NWR，12 月底是本土 48 州最大越冬白头鹰季，车里就能看。"
+          },
+          {
+            title: "现地兜底次选：Ashland 文艺跨年 或 Bend 高沙漠",
+            body: "路况好时西行 1h15 去 Ashland 吃跨年晚餐、逛 Lithia Park（注意 OR-140 翻山积雪，大雪别走）；或沿 US-97 北上约 2h 去 Bend 高沙漠晒太阳喝精酿。"
+          },
+          {
+            title: "雪链与清晨赶车提醒",
+            body: "Oregon 雪区若升级为 Chains Required on ALL Vehicles，Enterprise 租车不可装链会被劝返，别硬闯。1/2 清晨 6:30 还车去火车站（约 2–3 英里）除提前 Uber Reserve 外，建议存一个当地出租车电话兜底，取车时顺口问门店（541-850-9000）是否有接送。"
+          }
+        ]
+      },
+
+      portland: {
+        id: "portland",
+        tabKicker: "备选 1 · 最省心",
+        tabName: "波特兰",
+        shortLabel: "备选 1 · 波特兰慢跨年（零雪山）",
+        eyebrow: "西雅图出发 3 小时 · I-5 海平面直达",
+        title: "波特兰慢跨年：泡汤、吃喝与免税逛街",
+        sub: "最不挑天气的零负担替代。不下雪、不翻山、无需加签，哪怕整个西北都在下雨也照样舒服好玩。",
+        heroImg: "./assets/hero-portland.jpg",
+        heroPills: ["开车 3h / 火车 3.5h", "0 雪山垭口", "全俄勒冈免税", "比主方案省近一半"],
+        compareTrip: "开车 3h",
+        compareRisk: "完全不怕下雨",
+        compareRiskTone: "safe",
+        itineraryChip: "零赶路慢节奏",
+        itineraryWhy: "彻底去掉 12 小时火车、6:30 还车和封路焦虑。每天睡到自然醒，室内书店、精品咖啡、免税购物和户外热水池串起来，放晴再顺路看瀑布。",
+        stats: [
+          { label: "单程交通", value: "自驾约 3 小时", tone: "safe" },
+          { label: "雪山/雪链", value: "完全不需要", tone: "safe" },
+          { label: "天气抗性", value: "雨天一样好玩", tone: "safe" }
+        ],
+        callout: {
+          tone: "safe",
+          text: "<strong>最省脑力的 Plan B：</strong>如果 12/26–27 决定放弃 Crater Lake，直接开一车沿 I-5 南下就行；如果你本来就买了 Amtrak Flex，甚至可以把票直接改成坐 3.5 小时到波特兰，连车都不用开。"
+        },
+        days: [
+          {
+            date: "12/30",
+            week: "周三",
+            title: "轻松南下 · Pearl District 逛吃",
+            desc: "上午从容出发，午后抵达波特兰入住。下午逛世界最大独立书店 Powell's City of Books、Pearl District 买免税好物，晚上打卡精酿或越南/泰国人气馆子。",
+            tags: [{ text: "I-5 平路无雪山", cls: "flex" }, { text: "0% 消费税", cls: "" }]
+          },
+          {
+            date: "12/31",
+            week: "周四",
+            title: "户外热水池泡汤 · 跨年大餐",
+            desc: "上午悠闲喝精品咖啡（Coava / Proud Mary），下午去 McMenamins Kennedy School / Edgefield 或 Knot Springs 泡热盐水池解乏（需提前预约）。晚上吃一顿正式跨年晚餐或去 McMenamins 听现场音乐倒数。",
+            tags: [{ text: "跨年夜", cls: "nye" }, { text: "泡汤需提前约", cls: "" }]
+          },
+          {
+            date: "1/1",
+            week: "周五·元旦",
+            title: "机动日：哥伦比亚河谷瀑布 或 酒庄",
+            desc: "天气有放晴窗口就沿平坦的 I-84 开 45 分钟看 Multnomah Falls 冬日大瀑布；若持续下雨，就去 Portland Japanese Garden（雨中苔藓松林绝美）或 Willamette Valley 室内酒庄品酒。",
+            tags: [{ text: "晴雨两相宜", cls: "flex" }]
+          },
+          {
+            date: "1/2",
+            week: "周六",
+            title: "早午餐 + 免税补货，下午回西雅图",
+            desc: "不赶早班车！睡到自然醒吃顿 Pine State Biscuits / Broder 早午餐，顺路去 Woodburn Outlets 免税扫货，傍晚轻松开回西雅图。",
+            tags: [{ text: "无早起负担", cls: "flex" }]
+          }
+        ],
+        groups: [
+          {
+            key: "transport",
+            step: "1",
+            title: "交通方式（3人往返，零雪山垭口）",
+            note: "沿 I-5 几乎全程海平面，冬日路况极稳。",
+            options: [
+              {
+                id: "pdx_drive",
+                badge: "默认推荐 · 最便宜灵活",
+                badgeType: "rec",
+                title: "自驾一车（I-5 直达约 3 小时）",
+                price: 90,
+                unit: "油费 + 市区停车估算",
+                desc: "3 人平摊每人仅约 $30，随时出发，去河谷看瀑布或回程逛 Outlets 都很方便。",
+                cancel: "零提前锁票成本",
+                cancelBad: false
+              },
+              {
+                id: "pdx_train",
+                badge: "完全不开车",
+                badgeType: "safe",
+                title: "Amtrak Cascades 火车（Flex 档）",
+                price: 288,
+                unit: "3人往返估算 · 约 $96/人",
+                desc: "单程仅 3.5 小时，市区靠步行 + 电车 + Uber，彻底解放司机；若已有 Coast Starlight Flex 也可直接改签。",
+                cancel: "Flex 发车前全额退",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "lodging",
+            step: "2",
+            title: "住宿 · 波特兰市区（3 晚 2卧/2房估算）",
+            note: "优先选 Pearl / Nob Hill / Hawthorne / Division 步行区，且务必勾选 12/28–29 免费取消。",
+            options: [
+              {
+                id: "pdx_airbnb",
+                badge: "默认推荐 · 性价比高",
+                badgeType: "rec",
+                title: "市区 walkable 2BR Airbnb",
+                price: 660,
+                unit: "3晚含税估算",
+                desc: "2 卧整套带客厅，晚上买甜品红酒回屋聊天跨年，比住两间酒店舒服且划算。",
+                cancel: "锁定 12/28–29 免费取消",
+                cancelBad: false
+              },
+              {
+                id: "pdx_hotel",
+                badge: "酒店两间房 · 最省心",
+                badgeType: "safe",
+                title: "市区品质酒店两间房（可免费退）",
+                price: 840,
+                unit: "两间房 3晚含税估算",
+                desc: "如 McMenamins Kennedy School（住客免费泡盐水池！）或市区连锁品牌，24h 前台免沟通。",
+                cancel: "锁定 12/28–29 免费取消",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "addon",
+            step: "3",
+            title: "泡汤 / 体验预算（可选）",
+            note: "Knot Springs 与 McMenamins 跨年档期非常紧，如果倾向波特兰建议早看余位。",
+            options: [
+              {
+                id: "pdx_soak",
+                badge: "冬日灵魂",
+                badgeType: "rec",
+                title: "户外热水池泡汤 + 公园门票",
+                price: 150,
+                unit: "3人合计估算",
+                desc: "包含 Knot Springs 或 McMenamins Edgefield/Kennedy School 泡汤 + Japanese Garden 门票预算。",
+                cancel: "按实际预约扣费",
+                cancelBad: false
+              },
+              {
+                id: "pdx_chill",
+                badge: "纯吃逛轻预算",
+                badgeType: "safe",
+                title: "不泡汤 · 纯书店/免税逛吃",
+                price: 0,
+                unit: "无额外门票",
+                desc: "主打城市漫步、咖啡精酿与河谷免费瀑布景点。",
+                cancel: "随时随性",
+                cancelBad: false
+              }
+            ]
+          }
+        ],
+        tipsChip: "波特兰实战提示",
+        tipsDesc: "几乎零风险，唯一要注意热门泡汤和跨年晚餐的预约节奏。",
+        tips: [
+          {
+            title: "泡汤预约要趁早，或直接住进 McMenamins",
+            body: "Knot Springs 和 Edgefield 户外盐水池在 12/31–1/1 极易约满；如果本身考虑住酒店，直接住 Kennedy School 或 Edgefield 可以作为住客免费使用泡池。"
+          },
+          {
+            title: "停车安全小习惯",
+            body: "波特兰市区停车切记车内不留任何可见背包或购物袋，优先选带私家车位/车库的 Airbnb 或酒店停车场。"
+          },
+          {
+            title: "全州免销售税（省 ~10%）",
+            body: "相比西雅图约 10.35% 的消费税，俄勒冈吃喝购物全免税，顺手买点新年礼物或电子产品基本就把油费赚回来了。"
+          }
+        ]
+      },
+
+      porttownsend: {
+        id: "porttownsend",
+        tabKicker: "备选 2 · 雨影海湾",
+        tabName: "Port Townsend",
+        shortLabel: "备选 2 · Port Townsend 雨影区海湾",
+        eyebrow: "西雅图出发仅 2 小时 · 奥运山雨影区",
+        title: "Port Townsend + Sequim 干爽海湾跨年",
+        sub: "本地人的冬日秘境：藏在奥林匹克山脉雨影区，晴天率远高于西雅图；距离最近、花钱最少，还有小镇跨年灯笼游行和烟花。",
+        heroImg: "./assets/hero-port-townsend.jpg",
+        heroPills: ["车程仅 2 小时", "雨影区少雨", "小镇跨年烟花", "人均最便宜"],
+        compareTrip: "开车 2h",
+        compareRisk: "雨影区少雨",
+        compareRiskTone: "safe",
+        itineraryChip: "最近最松弛",
+        itineraryWhy: "西雅图出发仅 2 小时、完全不翻雪山，绕塔科马大桥连渡轮都不用等。住进 2BR 海边复古木屋，逛维多利亚海港老街、喝苹果酒、看小镇跨年灯笼与烟花。",
+        stats: [
+          { label: "单程交通", value: "仅约 2 小时", tone: "safe" },
+          { label: "雪山/雪链", value: "完全不需要", tone: "safe" },
+          { label: "气候特点", value: "雨影区偏干爽", tone: "safe" }
+        ],
+        callout: {
+          tone: "info",
+          text: "<strong>为什么这里比西雅图晴？</strong>Port Townsend 与 Sequim 正好位于奥林匹克山脉背风面的 <strong>Olympic Rain Shadow</strong>，年降水量不到西雅图一半，冬天经常西雅图大雨、这边只是多云透蓝天！"
+        },
+        days: [
+          {
+            date: "12/30",
+            week: "周三",
+            title: "轻松抵达维多利亚海港小镇",
+            desc: "上午从西雅图出发（绕塔科马大桥零渡轮排队，或坐 Edmonds 短渡轮），中午到 Port Townsend 逛百年红砖老街 Water Street、独立书店与海边烘焙坊，傍晚入住海湾小屋。",
+            tags: [{ text: "零雪山近距离", cls: "flex" }, { text: "可绕桥免等船", cls: "" }]
+          },
+          {
+            date: "12/31",
+            week: "周四",
+            title: "Fort Worden 海岸漫步 · First Night 跨年烟花",
+            desc: "白天逛 Fort Worden 百年海防堡垒与灯塔，去附近的 Finnriver Farm 苹果酒庄晒太阳烤火炉。傍晚参加 Port Townsend 招牌的 <strong>First Night</strong> 跨年庆典：铜管乐队灯笼游行 + 海湾烟花，回木屋涮火锅倒数！",
+            tags: [{ text: "First Night 灯笼+烟花", cls: "nye" }, { text: "木屋跨年火锅", cls: "flex" }]
+          },
+          {
+            date: "1/1",
+            week: "周五·元旦",
+            title: "Sequim 雨影区海滩 + 轻徒步",
+            desc: "睡懒觉后开车 30 分钟去 Sequim 走 Dungeness Spit（全美最长天然沙嘴）或 Railroad Bridge Park 吸海风看雪山远景；若天色极晴且有兴致，也可看路况去 Port Angeles 附近逛海边。",
+            tags: [{ text: "平坦零难度", cls: "flex" }, { text: "远眺奥运雪山", cls: "" }]
+          },
+          {
+            date: "1/2",
+            week: "周六",
+            title: "慢悠悠喝咖啡，午后 2 小时返家",
+            desc: "在小镇海边吃个法式早午餐，顺路逛一下北欧小镇 Poulsbo 买 Sluys 甜甜圈，下午轻轻松松 2 小时回到西雅图。",
+            tags: [{ text: "丝毫不累", cls: "flex" }]
+          }
+        ],
+        groups: [
+          {
+            key: "transport",
+            step: "1",
+            title: "交通方式（仅 ~2 小时，零雪山）",
+            note: "不赶船就走陆路大桥，想看海就坐短渡轮，都很省心。",
+            options: [
+              {
+                id: "pt_bridge",
+                badge: "默认推荐 · 零渡轮焦虑",
+                badgeType: "rec",
+                title: "自驾绕塔科马大桥（约 2h15m）",
+                price: 60,
+                unit: "油费 + 过桥费估算",
+                desc: "全程陆路无须担心节假日渡轮排队或大风停航，自由度最高。",
+                cancel: "零提前成本",
+                cancelBad: false
+              },
+              {
+                id: "pt_ferry",
+                badge: "海景度假感",
+                badgeType: "safe",
+                title: "Edmonds–Kingston 短渡轮 + 自驾（约 1h45m）",
+                price: 95,
+                unit: "往返车+3人渡轮 + 油费估算",
+                desc: "30 分钟渡轮吹吹海风立刻有度假感；12/30 周三上午通常排队不长。",
+                cancel: "现场买票无需锁位",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "lodging",
+            step: "2",
+            title: "住宿 · Port Townsend / Sequim（3 晚 2BR 估算）",
+            note: "选带厨房和壁炉/露台的 2 卧整套小屋，跨年自己做顿火锅烤肉超级惬意。",
+            options: [
+              {
+                id: "pt_cottage",
+                badge: "默认推荐 · 海湾度假屋",
+                badgeType: "rec",
+                title: "海湾景 / 镇中心复古 2BR 小屋",
+                price: 690,
+                unit: "3晚含税估算",
+                desc: "靠近海边或 Water Street，室内温馨有厨房壁炉，三人住得宽敞舒服。",
+                cancel: "锁定 12/28–29 免费取消",
+                cancelBad: false
+              },
+              {
+                id: "pt_budget",
+                badge: "极致省钱",
+                badgeType: "safe",
+                title: "Sequim 周边 2BR 民宿 / 镇上双房旅馆",
+                price: 570,
+                unit: "3晚含税估算",
+                desc: "往 Sequim 方向 15–20 分钟房源更便宜，且更处于雨影区核心。",
+                cancel: "锁定 12/28–29 免费取消",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "addon",
+            step: "3",
+            title: "小镇体验 & 公园门票",
+            note: "基本都是免费自然景观与平价本地体验。",
+            options: [
+              {
+                id: "pt_base",
+                badge: "默认估算",
+                badgeType: "safe",
+                title: "First Night 活动 + Finnriver 品酒 + 公园停车",
+                price: 60,
+                unit: "3人合计估算",
+                desc: "Discover Pass 日票 / Dungeness 保护区门票与小镇活动公益票。",
+                cancel: "现场灵活花费",
+                cancelBad: false
+              }
+            ]
+          }
+        ],
+        tipsChip: "海湾小镇贴士",
+        tipsDesc: "几乎没有交通风险，主要是注意小店冬日营业时间和防海风。",
+        tips: [
+          {
+            title: "1/1 元旦部分独立小店会休假",
+            body: "Port Townsend 很多独立餐厅/商店 1/1 营业时间缩短，建议 12/30 或 12/31 顺手在当地超市（Food Co-op）买好元旦早午餐或跨年火锅食材，在小屋里慢慢吃最爽。"
+          },
+          {
+            title: "别计划跨去 Whidbey 岛（减少渡轮负担）",
+            body: "Port Townsend–Coupeville 渡轮冬季班次少且易受大风取消，既然追求低负担，3 晚专心住 Port Townsend / Sequim 一带不折腾换酒店最舒服。"
+          },
+          {
+            title: "海风比市区凉，带防风外套",
+            body: "雨影区虽然少雨，但太阳落山后海湾风大，走 Dungeness Spit 和看傍晚灯笼游行记得戴帽子和防风羽绒。"
+          }
+        ]
+      },
+
+      coast: {
+        id: "coast",
+        tabKicker: "备选 3 · 看海木屋",
+        tabName: "俄勒冈海岸",
+        shortLabel: "备选 3 · 俄勒冈北海岸壁炉木屋",
+        eyebrow: "西雅图出发约 3.5 小时 · 海平面直达",
+        title: "Astoria & Cannon Beach 冬日听海放空",
+        sub: "西北海岸经典的 Winter Storm Watching 体验：住带壁炉/热池的木屋听雨看浪、逛复古海港精酿、俄勒冈全免税。",
+        heroImg: "./assets/hero-oregon-coast.jpg",
+        heroPills: ["自驾约 3.5h", "0 雪山垭口", "海景壁炉放空", "俄勒冈免税"],
+        compareTrip: "开车 3.5h",
+        compareRisk: "适合听雨看浪",
+        compareRiskTone: "safe",
+        itineraryChip: "氛围感木屋",
+        itineraryWhy: "不靠“必须大晴天”才能开心——冬天的太平洋巨浪、雾气里的 Haystack Rock、壁炉和热池本来就是绝配，而且走 US-30 全程海平面无雪山。",
+        stats: [
+          { label: "单程交通", value: "自驾约 3.5 小时", tone: "safe" },
+          { label: "雪山/雪链", value: "完全不需要", tone: "safe" },
+          { label: "核心体验", value: "木屋壁炉 + 看海", tone: "safe" }
+        ],
+        callout: {
+          tone: "info",
+          text: "<strong>心态切换很重要：</strong>如果 PNW 来大风暴，北海岸也会刮风下雨，但和 Crater Lake「封路进不去、白屏看不到湖」不同，住进壁炉木屋看风暴、去 Astoria 喝热蛤蜊汤本身就是顶级氛围感。"
+        },
+        days: [
+          {
+            date: "12/30",
+            week: "周三",
+            title: "南下抵达 Astoria 复古海港",
+            desc: "沿 I-5 转 US-30（低海拔沿河高速，避开翻山）约 3.5 小时到 Astoria。逛海港木栈道、Fort George 精酿酒厂喝热汤吃汉堡，傍晚入住海岸木屋。",
+            tags: [{ text: "全程低海拔", cls: "flex" }, { text: "俄勒冈免税", cls: "" }]
+          },
+          {
+            date: "12/31",
+            week: "周四",
+            title: "Cannon Beach 巨岩漫步 · 木屋壁炉跨年",
+            desc: "趁退潮去 Cannon Beach 走湿沙滩看雾中 Haystack Rock、逛海边画廊与烘焙店。傍晚买齐海鲜和红酒回木屋烤壁炉、泡热池、玩桌游跨年。",
+            tags: [{ text: "跨年夜", cls: "nye" }, { text: "壁炉热池放空", cls: "flex" }]
+          },
+          {
+            date: "1/1",
+            week: "周五·元旦",
+            title: "Ecola 悬崖观海 或 Astoria 博物馆慢游",
+            desc: "雨歇时开车去 Ecola State Park 看经典海岸线与灯塔；如果风大下雨，去 Columbia River Maritime Museum（全美顶尖海事馆，室内超好看）+ 坐老式海港街车。",
+            tags: [{ text: "室内外随切", cls: "flex" }]
+          },
+          {
+            date: "1/2",
+            week: "周六",
+            title: "海边最后一杯热咖啡，轻松开回西雅图",
+            desc: "上午看一眼冬日太平洋海浪，不赶时间，中午前出发约 3.5 小时回到西雅图。",
+            tags: [{ text: "1/3 完整休息", cls: "flex" }]
+          }
+        ],
+        groups: [
+          {
+            key: "transport",
+            step: "1",
+            title: "交通方式（海平面自驾约 3.5 小时）",
+            note: "务必走 I-5 南下 Longview 转 US-30 去 Astoria（避开高海拔 US-26 垭口）。",
+            options: [
+              {
+                id: "coast_drive",
+                badge: "唯一推荐 · 无雪山",
+                badgeType: "rec",
+                title: "自驾一车（I-5 → US-30 约 3.5h）",
+                price: 85,
+                unit: "往返油费估算",
+                desc: "三人平摊每人不到 $30；US-30 沿哥伦比亚河出海口一路平路，基本不积雪。",
+                cancel: "零提前成本",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "lodging",
+            step: "2",
+            title: "住宿 · 海岸 2BR 木屋（3 晚估算）",
+            note: "Astoria / Seaside 性价比高；预算宽裕可选 Cannon Beach 带热池木屋。",
+            options: [
+              {
+                id: "astoria_house",
+                badge: "默认推荐 · 性价比高",
+                badgeType: "rec",
+                title: "Astoria / Seaside 2BR 复古海景屋",
+                price: 720,
+                unit: "3晚含税估算",
+                desc: "离精酿餐馆和超市近，去 Cannon Beach 也只要 20–30 分钟，整体安静好停车。",
+                cancel: "锁定 12/28–29 免费取消",
+                cancelBad: false
+              },
+              {
+                id: "cannon_cabin",
+                badge: "氛围顶配 · 带壁炉/热池",
+                badgeType: "safe",
+                title: "Cannon Beach 2BR 壁炉木屋",
+                price: 960,
+                unit: "3晚含税估算",
+                desc: "步行几分钟直达沙滩看 Haystack Rock，窝在屋里听海浪看壁炉最有假期感。",
+                cancel: "锁定 12/28–29 免费取消",
+                cancelBad: false
+              }
+            ]
+          },
+          {
+            key: "addon",
+            step: "3",
+            title: "博物馆 & 州立公园日票",
+            note: "海岸线景点基本免费。",
+            options: [
+              {
+                id: "coast_base",
+                badge: "默认估算",
+                badgeType: "safe",
+                title: "海事博物馆 + 公园停车票",
+                price: 45,
+                unit: "3人合计估算",
+                desc: "Columbia River Maritime Museum 门票 + Ecola State Park 停车费。",
+                cancel: "现场按需购票",
+                cancelBad: false
+              }
+            ]
+          }
+        ],
+        tipsChip: "冬日看海贴士",
+        tipsDesc: "北海岸冬季核心是防风防水与远离大浪，不翻山所以行车轻松。",
+        tips: [
+          {
+            title: "走 US-30 别走 US-26 翻山",
+            body: "如果遇到强寒潮，波特兰西侧翻海岸山脉的 US-26 偶尔结冰；从西雅图南下走 Longview 过桥接 US-30 沿河到 Astoria 全程低海拔最稳。"
+          },
+          {
+            title: "选房看准「壁炉 + 暖气 + 烘干机」",
+            body: "海边风湿，带壁炉和洗衣烘干机的木屋体验会直接翻倍；去沙滩注意远离 Sneaker Waves（冬日暗浪），绝不背对大海走湿沙线。"
+          },
+          {
+            title: "跨年夜餐厅提前订或木屋自炊",
+            body: "Cannon Beach 与 Astoria 的热门餐馆跨年夜桌位很少，提前看 OpenTable 或直接去超市买海鲜在木屋做饭更有氛围。"
+          }
+        ]
+      }
+    };
+
+    const TRAFFIC_DATA = {
+      green: {
+        cls: "green",
+        title: "绿灯：按原计划坐海岸星光号冲 Crater Lake！",
+        body: "判据：12/31 和 1/1 至少有 1 天预报「晴 / 多云转晴 / 小雪间歇」，且无暴雪封路或全车雪链预警。动作：12/28 前退掉备选 Plan B 住宿；在 Uber 里提前 Reserve 1/2 清晨 6:30 还车去车站的行程，并存一个 Klamath Falls 当地出租车电话。"
+      },
+      amber: {
+        cls: "amber",
+        title: "黄灯：人照坐火车去，做好切 Plan A-2 心理准备",
+        body: "判据：火车运行正常、无极端暴风雪，但 Crater Lake 山上偏阴雪（可能封最后 3 英里），而南边 Klamath Basin / Lava Beds 预报晴或多云。动作：看你们有多想体验冬季观光火车——想去就保留主线、退掉 Plan B，每天早上看 Webcam 碰运气，白屏就南下钻恒温熔岩洞 + 看白头鹰。"
+      },
+      red: {
+        cls: "red",
+        title: "红灯：12/28 晚果断全退 Crater Lake，无缝切备选！",
+        body: "判据：12/30–1/1 预报连续强暴风雪或大气河覆盖南俄勒冈（两天看湖概率极低、高概率封路或触发全车雪链限制、或 Amtrak 发延误/停运预警）。动作：12/28 晚一口气退掉 Klamath Falls 住宿、Enterprise 租车、Amtrak Flex 火车票（原路退 100% 现金）并致电 541-594-3100 取消雪鞋名额；保留提前锁好的波特兰或 Port Townsend 住宿直接出发！"
+      }
+    };
+
+    const TIMELINE_DATA = [
+      {
+        id: "t1",
+        date: "现在 – 12/17（本周内）",
+        badge: "最关键 · $0 沉没成本锁位",
+        urgent: true,
+        items: [
+          { id: "c1", text: "立刻买 Amtrak 海岸星光号 Flex 档（$984，绝不买 Value！圣诞周已售罄，跨年随时没票）" },
+          { id: "c2", text: "订 Klamath Falls「12/29 前免费取消」住宿（Vintage Escape 订前先问房东晚点过 23:00 能否自助入住）" },
+          { id: "c3", text: "免费预订 Enterprise Klamath Falls AWD SUV（$0 锁车、随时免费取消）" },
+          { id: "c4", text: "致电 541-594-3100 预约 12/31（或 1/1）3 人免费雪鞋徒步" },
+          { id: "c5", text: "同步选定 1 个最心仪的备选方案（如波特兰或 Port Townsend），先锁一间 12/28–29 免费取消的 2BR 住宿" }
+        ]
+      },
+      {
+        id: "t2",
+        date: "12/22 – 12/24（出发前 7 天）",
+        badge: "初判天气趋势",
+        urgent: false,
+        items: [
+          { id: "c6", text: "看 NWS Medford 7 天预报与 Cascades 雪线高度，感受大方向是晴冷还是大气河" },
+          { id: "c7", text: "若备选选了波特兰且想泡 Knot Springs / McMenamins，此时顺手确认跨年余位" }
+        ]
+      },
+      {
+        id: "t3",
+        date: "12/26 – 12/27（出发前 3–4 天）",
+        badge: "核心拍板日",
+        urgent: true,
+        items: [
+          { id: "c8", text: "三人对着上方「天气红绿灯」+ TripCheck + NWS 逐日预报正式拍板走主线还是切备选" },
+          { id: "c9", text: "若走主线：预约 1/2 清晨 Uber 并记好当地出租车电话；检查手电/头灯与防滑鞋" }
+        ]
+      },
+      {
+        id: "t4",
+        date: "12/28 晚上（最终止损死线）",
+        badge: "留 1 天缓冲 · 别压哨",
+        urgent: false,
+        items: [
+          { id: "c10", text: "取消不走的那一边住宿（赶在 12/29 免费退截止前，避开下午 4 点/时区差坑）" },
+          { id: "c11", text: "若放弃 Crater Lake：取消 Amtrak Flex（全额退现金，千万别忘成 no-show！）+ 取消租车 + 电话取消雪鞋名额" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "nye2026_trip_state_v1";
+
+    const defaultSelections = {
+      crater: { transport: "flex", lodging: "vintage", car: "awd_compact" },
+      portland: { transport: "pdx_drive", lodging: "pdx_airbnb", addon: "pdx_soak" },
+      porttownsend: { transport: "pt_bridge", lodging: "pt_cottage", addon: "pt_base" },
+      coast: { transport: "coast_drive", lodging: "astoria_house", addon: "coast_base" }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            activePlan: PLANS[parsed.activePlan] ? parsed.activePlan : "crater",
+            selections: {
+              crater: { ...defaultSelections.crater, ...(parsed.selections?.crater || {}) },
+              portland: { ...defaultSelections.portland, ...(parsed.selections?.portland || {}) },
+              porttownsend: { ...defaultSelections.porttownsend, ...(parsed.selections?.porttownsend || {}) },
+              coast: { ...defaultSelections.coast, ...(parsed.selections?.coast || {}) }
+            },
+            signal: TRAFFIC_DATA[parsed.signal] ? parsed.signal : "green",
+            checks: parsed.checks || {}
+          };
+        }
+      } catch (e) {}
+      return {
+        activePlan: "crater",
+        selections: JSON.parse(JSON.stringify(defaultSelections)),
+        signal: "green",
+        checks: {}
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function calcPlanTotal(planId) {
+      const plan = PLANS[planId];
+      const sel = state.selections[planId];
+      let total = 0;
+      const items = [];
+      plan.groups.forEach((g) => {
+        const chosen = g.options.find((o) => o.id === sel[g.key]) || g.options[0];
+        total += chosen.price;
+        items.push({ label: g.title.split("·")[0].trim() + " · " + chosen.title.split("（")[0].trim(), price: chosen.price });
+      });
+      return { total, perPerson: Math.round(total / 3), items };
+    }
+
+    function formatUSD(n) {
+      return "$" + Number(n).toLocaleString("en-US");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function renderAll() {
+      const plan = PLANS[state.activePlan];
+      const craterCost = calcPlanTotal("crater");
+      const currentCost = calcPlanTotal(state.activePlan);
+
+      // 1. Hero
+      const heroImg = document.getElementById("hero-img");
+      if (heroImg.getAttribute("src") !== plan.heroImg) {
+        heroImg.style.opacity = "0.65";
+        heroImg.src = plan.heroImg;
+        heroImg.onload = () => { heroImg.style.opacity = "1"; };
+      }
+      document.getElementById("hero-eyebrow").textContent = plan.eyebrow;
+      document.getElementById("hero-title").textContent = plan.title;
+      document.getElementById("hero-sub").textContent = plan.sub;
+      document.getElementById("hero-pills").innerHTML =
+        plan.heroPills.map((p) => `<span class="hero-pill">${p}</span>`).join("") +
+        `<span class="hero-pill accent">当前约 ${formatUSD(currentCost.perPerson)} / 人</span>`;
+
+      // 2. Tabs
+      const tabsEl = document.getElementById("plan-tabs");
+      tabsEl.innerHTML = Object.values(PLANS).map((p) => {
+        const c = calcPlanTotal(p.id);
+        const isActive = p.id === state.activePlan;
+        return `
+          <button type="button" class="plan-tab ${isActive ? "active" : ""}" data-plan="${p.id}">
+            <span class="plan-tab-kicker">${p.tabKicker}</span>
+            <span class="plan-tab-name">${p.tabName}</span>
+            <span class="plan-tab-price">~${formatUSD(c.perPerson)}/人</span>
+          </button>
+        `;
+      }).join("");
+
+      tabsEl.querySelectorAll(".plan-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activePlan = btn.dataset.plan;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // 3. Compare Table
+      const compareEl = document.getElementById("compare-table");
+      const compareRows = Object.values(PLANS).map((p) => {
+        const c = calcPlanTotal(p.id);
+        const active = p.id === state.activePlan ? "active-row" : "";
+        return `
+          <div class="compare-row ${active}" data-plan="${p.id}" role="button" tabindex="0">
+            <div class="compare-name">
+              <span>${p.tabName}</span>
+              <span class="compare-sub">${p.tabKicker}</span>
+            </div>
+            <div style="color:var(--ink-secondary); font-weight:600;">${p.compareTrip}</div>
+            <div><span class="mini-tag ${p.compareRiskTone}">${p.compareRisk}</span></div>
+            <div class="compare-price">${formatUSD(c.perPerson)}/人</div>
+          </div>
+        `;
+      }).join("");
+      compareEl.innerHTML = `
+        <div class="compare-row header">
+          <div>方案</div>
+          <div>单程</div>
+          <div>天气/路况</div>
+          <div style="text-align:right;">当前人均</div>
+        </div>
+        ${compareRows}
+      `;
+      compareEl.querySelectorAll(".compare-row[data-plan]").forEach((row) => {
+        row.addEventListener("click", () => {
+          state.activePlan = row.dataset.plan;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // 4. Stats + Callout + Itinerary
+      document.getElementById("itinerary-chip").textContent = plan.itineraryChip;
+      document.getElementById("itinerary-why").textContent = plan.itineraryWhy;
+      document.getElementById("quick-stats").innerHTML = plan.stats.map((s) => `
+        <div class="stat-box">
+          <span class="stat-label">${s.label}</span>
+          <span class="stat-value ${s.tone}">${s.value}</span>
+        </div>
+      `).join("");
+
+      const iconSvg = plan.callout.tone === "warn"
+        ? `<svg class="callout-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+        : `<svg class="callout-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>`;
+
+      document.getElementById("plan-callout").innerHTML = `
+        <div class="callout ${plan.callout.tone}">
+          ${iconSvg}
+          <div>${plan.callout.text}</div>
+        </div>
+      `;
+
+      document.getElementById("day-list").innerHTML = plan.days.map((d) => `
+        <article class="day-card">
+          <div class="day-date-col">
+            <span class="day-date">${d.date}</span>
+            <span class="day-week">${d.week}</span>
+          </div>
+          <div class="day-body">
+            <h4>${d.title}</h4>
+            <p>${d.desc}</p>
+            ${d.tags && d.tags.length ? `<div class="day-tags">${d.tags.map((t) => `<span class="day-tag ${t.cls}">${t.text}</span>`).join("")}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      // 5. Option Groups
+      const groupsEl = document.getElementById("option-groups");
+      groupsEl.innerHTML = plan.groups.map((g) => {
+        const selectedId = state.selections[state.activePlan][g.key];
+        const cardsHtml = g.options.map((opt) => {
+          const isSel = opt.id === selectedId;
+          return `
+            <button type="button" class="option-card ${isSel ? "selected" : ""}" data-group="${g.key}" data-opt="${opt.id}">
+              <div class="option-top">
+                <span class="option-badge ${opt.badgeType}">${opt.badge}</span>
+                <span class="cancel-pill ${opt.cancelBad ? "bad" : ""}">${opt.cancel}</span>
+              </div>
+              <div class="option-main-row">
+                <span class="option-title">${opt.title}</span>
+                <div class="option-price-box">
+                  <span class="option-price">${formatUSD(opt.price)}</span>
+                  <span class="option-unit">${opt.unit}</span>
+                </div>
+              </div>
+              <p class="option-desc">${opt.desc}</p>
+              <div class="option-footer">
+                <span class="radio-indicator">
+                  <span class="radio-dot"></span>
+                  <span>${isSel ? "已选" : "点此切换"}</span>
+                </span>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="option-group">
+            <div class="group-header">
+              <span class="step-badge">${g.step}</span>
+              <div>
+                <h3 class="group-title">${g.title}</h3>
+                <p class="group-note">${g.note}</p>
+              </div>
+            </div>
+            ${cardsHtml}
+          </div>
+        `;
+      }).join("");
+
+      groupsEl.querySelectorAll(".option-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const gKey = card.dataset.group;
+          const optId = card.dataset.opt;
+          state.selections[state.activePlan][gKey] = optId;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // 6. Tips
+      document.getElementById("tips-chip").textContent = plan.tipsChip;
+      document.getElementById("tips-desc").textContent = plan.tipsDesc;
+      document.getElementById("tips-list").innerHTML = plan.tips.map((t) => `
+        <div class="info-card">
+          <h4>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="m16.2 7.8 2.9-2.9"></path><path d="M18 12h4"></path><path d="m16.2 16.2 2.9 2.9"></path><path d="M12 18v4"></path><path d="m4.9 19.1 2.9-2.9"></path><path d="M2 12h4"></path><path d="m4.9 4.9 2.9 2.9"></path></svg>
+            ${t.title}
+          </h4>
+          <p>${t.body}</p>
+        </div>
+      `).join("");
+
+      // 7. Breakdown Card
+      const diffPerPerson = craterCost.perPerson - currentCost.perPerson;
+      const savingsHtml = state.activePlan !== "crater" && diffPerPerson > 0
+        ? `<div class="savings-note"><span>相比当前主方案（Crater Lake）</span><span>三人共省 ${formatUSD(craterCost.total - currentCost.total)} · 人均省 ${formatUSD(diffPerPerson)}</span></div>`
+        : state.activePlan === "crater"
+          ? `<div class="savings-note"><span>天气退改安全度</span><span>${state.selections.crater.transport === "flex" ? "全部 12/28 前 $0 损失全退" : "注意：Value 票退票将亏 $274"}</span></div>`
+          : "";
+
+      document.getElementById("breakdown-card").innerHTML = `
+        <ul class="breakdown-list">
+          ${currentCost.items.map((it) => `
+            <li class="breakdown-item">
+              <span>${it.label}</span>
+              <strong>${formatUSD(it.price)}</strong>
+            </li>
+          `).join("")}
+        </ul>
+        <div class="breakdown-divider"></div>
+        <div class="breakdown-total">
+          <span class="breakdown-total-label">三人合计（不含餐饮）</span>
+          <div class="breakdown-total-nums">
+            <span class="breakdown-grand">≈ ${formatUSD(currentCost.total)}</span>
+            <span class="breakdown-per">· 人均约 ${formatUSD(currentCost.perPerson)}</span>
+          </div>
+        </div>
+        ${savingsHtml}
+      `;
+
+      // 8. Traffic Light Panel
+      renderTraffic();
+
+      // 9. Sticky Bottom Bar
+      document.getElementById("bottom-plan-label").textContent = plan.shortLabel;
+      document.getElementById("bottom-total").textContent = "≈ " + formatUSD(currentCost.total);
+      document.getElementById("bottom-per").textContent = "人均约 " + formatUSD(currentCost.perPerson);
+    }
+
+    function renderTraffic() {
+      const sig = state.signal;
+      const data = TRAFFIC_DATA[sig];
+      document.querySelectorAll("#traffic-tabs .traffic-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.signal === sig);
+      });
+      const panel = document.getElementById("traffic-panel");
+      panel.className = "traffic-panel " + data.cls;
+      panel.innerHTML = `<h5>${data.title}</h5><p>${data.body}</p>`;
+    }
+
+    function renderTimeline() {
+      const el = document.getElementById("timeline-list");
+      el.innerHTML = TIMELINE_DATA.map((block) => `
+        <div class="tl-card ${block.urgent ? "urgent" : ""}">
+          <div class="tl-head">
+            <span class="tl-date">${block.date}</span>
+            <span class="tl-badge">${block.badge}</span>
+          </div>
+          <div class="check-list">
+            ${block.items.map((item) => {
+              const checked = !!state.checks[item.id];
+              return `
+                <label class="check-item ${checked ? "checked" : ""}">
+                  <input type="checkbox" data-check="${item.id}" ${checked ? "checked" : ""} />
+                  <span>${item.text}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      el.querySelectorAll("input[data-check]").forEach((input) => {
+        input.addEventListener("change", () => {
+          state.checks[input.dataset.check] = input.checked;
+          saveState();
+          input.closest(".check-item").classList.toggle("checked", input.checked);
+        });
+      });
+    }
+
+    // Event Bindings
+    document.querySelectorAll("#traffic-tabs .traffic-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.signal = btn.dataset.signal;
+        saveState();
+        renderTraffic();
+      });
+    });
+
+    document.getElementById("btn-jump-decision").addEventListener("click", () => {
+      const target = document.getElementById("decision-section");
+      const top = target.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-copy-summary").addEventListener("click", async () => {
+      const plan = PLANS[state.activePlan];
+      const c = calcPlanTotal(state.activePlan);
+      const lines = [
+        `【2026 跨年出游方案（12/30–1/2 · 3人）】`,
+        `当前查看：${plan.shortLabel}`,
+        ...c.items.map((i) => `- ${i.label}：${formatUSD(i.price)}`),
+        `三人合计：约 ${formatUSD(c.total)}（人均约 ${formatUSD(c.perPerson)}，不含餐）`,
+        `决策节奏：本周锁全额可退 → 12/26–27 看准天气拍板 → 12/28 晚无损止损`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        showToast("已复制当前方案摘要，可直接发群里");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = lines;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已复制当前方案摘要，可直接发群里");
+      }
+    });
+
+    renderAll();
+    renderTimeline();
+  </script>
+</body>
+</html>
