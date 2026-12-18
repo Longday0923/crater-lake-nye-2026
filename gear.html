@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>装备清单 · Crater Lake 跨年指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css" />
+  <style>
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .prog-reset {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .prog-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--safe); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
+
+    .pack-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 5px 0;
+      border-bottom: 1px solid #f1f4f8;
+    }
+    .pack-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pack-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--safe); flex-shrink: 0; cursor: pointer; }
+    .pack-item strong { color: var(--ink); }
+    .pack-item.checked { opacity: 0.56; }
+    .pack-item.checked span { text-decoration: line-through; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-banner">
+      <img src="./assets/hero-port-townsend.jpg" alt="冬日装备清单" />
+      <div class="top-inner">
+        <span class="top-kicker">12/30 – 1/2 · 4天3晚冬日火车 + 雪鞋 + 木屋</span>
+        <h1 class="top-title">推荐携带装备清单</h1>
+        <p class="top-desc">可直接逐项打钩（保存在本机浏览器），结合木屋烘干机、慢 Wi-Fi、冷地砖与熔岩洞专门定制。</p>
+      </div>
+    </header>
+
+    <nav class="site-tabs" aria-label="页面导航">
+      <a class="site-tab" href="./index.html">下单清单</a>
+      <a class="site-tab" href="./fun.html">玩吃拍照</a>
+      <a class="site-tab" href="./safety.html">安全应急</a>
+      <a class="site-tab active" href="./gear.html">装备清单</a>
+    </nav>
+
+    <main class="content">
+      <!-- Progress Bar -->
+      <div class="prog-card">
+        <div class="prog-top">
+          <span id="prog-text">已打包 0 / 0 项</span>
+          <button type="button" class="prog-reset" id="btn-reset">清空勾选</button>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      </div>
+
+      <div id="gear-groups" class="card-stack"></div>
+
+      <div class="foot">
+        小木屋配有室内洗衣机与烘干机，贴身衣物不用带太重 · Amtrak 每人可带 2 件大件随身行李（每件 ≤ 50 lb）+ 1 件个人包。<br />
+        返回 <a class="tel" href="./index.html">下单清单</a> · 查看 <a class="tel" href="./fun.html">玩吃拍照</a> · 查看 <a class="tel" href="./safety.html">安全应急</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GROUPS = [
+      {
+        title: "1. 身上穿着（洋葱分层法 · 火车暖气 ↔ 山顶 -10°C）",
+        tag: "重中之重",
+        items: [
+          { id: "g1", b: "美利奴羊毛 / 速干保暖内衣裤（2 套）", d: "穿脱方便，雪鞋出汗不发冷，千万别穿纯棉打底。" },
+          { id: "g2", b: "抓绒衣 / 轻薄羽绒中层（1–2 件）", d: "火车车厢暖气很足，脱掉外层单穿中层最舒服。" },
+          { id: "g3", b: "防风防水硬壳冲锋衣 / 厚羽绒服", d: "Crater Lake 山顶风大极冷；拍照选亮色（红/橙/姜黄/宝蓝）极出片！" },
+          { id: "g4", b: "防水雪裤 或 防风加绒冲锋裤", d: "走深雪和坐雪地拍湖必备，牛仔裤一沾雪就冻透。" },
+          { id: "g5", b: "防水高帮雪地靴 / 徒步靴（关键！）", d: "穿雪鞋绑带必须是防水硬挺高帮鞋，千万别穿网面运动鞋。" },
+          { id: "g6", b: "厚羊毛袜（3–4 双）", d: "多带两双防鞋袜进雪打湿后替换。" },
+          { id: "g7", b: "防水滑雪手套 + 轻薄触屏内手套", d: "外层防雪，内层戴着调相机和刷手机不冻手。" },
+          { id: "g8", b: "毛线帽 / 护耳 + 魔术头巾 / 围巾", d: "山顶寒风直吹耳朵，帽子和护脸非常关键。" },
+          { id: "g9", b: "防雪盲墨镜（偏光最佳）", d: "晴天高海拔雪面反射极刺眼，必须带。" }
+        ]
+      },
+      {
+        title: "2. 海岸星光号 12h 随身背包（直接带上座位）",
+        tag: "长途舒适",
+        items: [
+          { id: "g10", b: "U 型充气颈枕 + 眼罩 + 降噪耳机/耳塞", d: "往返各 12 小时，睡午觉与隔音神器。" },
+          { id: "g11", b: "保温杯 + 润唇膏 + 护手霜", d: "冬季车厢非常干燥，多喝热水护嗓子。" },
+          { id: "g12", b: "宽松棉袜 / 便携软底拖鞋", d: "火车上脱掉沉重雪靴放松双脚。" },
+          { id: "g13", b: "充电宝 + 1.5–2 米长数据线", d: "座位靠窗有电源插座，但长线方便在桌板刷剧。" },
+          { id: "g14", b: "离线下载好的电影、播客、歌单与海龟汤题库", d: "山谷段无手机信号且车上无 Wi-Fi，提前缓存！" },
+          { id: "g15", b: "火车水果、坚果、小零食", d: "比餐车性价比高，随时补能量。" }
+        ]
+      },
+      {
+        title: "3. Cozy in the Pines Ranch 木屋 & 跨年专属",
+        tag: "按实评定制",
+        items: [
+          { id: "g16", b: "室内厚底保暖拖鞋（每人一双！）", d: "多位冬季住客专门提醒：木屋厨房地砖很凉，带拖鞋幸福感翻倍。" },
+          { id: "g17", b: "暖黄电池/USB 小串灯（1–2 条）", d: "客厅壁炉不能点明火，挂串灯拍跨年氛围照超绝。" },
+          { id: "g18", b: "中式火锅底料、蘸料、香料包（热红酒肉桂/丁香）", d: "提前在西雅图买好带走，Klamath Falls 小城买不到。" },
+          { id: "g19", b: "扑克牌 1–2 副 + 口袋桌游（UNO / 爆炸猫）", d: "火车上和跨年夜三人消磨时间主力。" },
+          { id: "g20", b: "贴身睡衣 & 个人洗护护肤品", d: "木屋有洗衣烘干机和基础沐浴露，衣服不用超量带。" }
+        ]
+      },
+      {
+        title: "4. 雪地行车、洞穴与摄影包",
+        tag: "安全 + 出片",
+        items: [
+          { id: "g21", b: "GLC 300 现有的 AutoSock 雪袜（先核对是否为 697）", d: "若升级 Midsize SUV AWD 极大概率直接兼容；顺带 1 副防水作业手套 + 大塑料袋（装湿雪袜）。" },
+          { id: "g22", b: "强光头灯 / 手电筒（至少 2 支 + 备用电池）", d: "Lava Beds 钻黑洞刚需，且 1/2 清晨 5:30 装行李照明必备！" },
+          { id: "g23", b: "相机 + 广角(16–35) + 中长焦(70–200) + CPL 偏振镜", d: "CPL 削雪面反光、压暗蓝湖必带；火车隔窗拍也管用。" },
+          { id: "g24", b: "相机备用电池（至少 2 块）+ 大号密封袋 + 镜头布", d: "低温极费电，备电贴身放内兜；进暖气屋前装密封袋防镜头结露。" },
+          { id: "g25", b: "轻便三脚架（选带）", d: "Chiloquin 晴夜光污染极低，拍冬季星空与三人跨年合影神器。" },
+          { id: "g26", b: "暖宝宝（足贴 + 贴手/贴手机背面防关机）", d: "零下拍湖时手机容易瞬间掉电，背面贴一片超稳。" }
+        ]
+      },
+      {
+        title: "5. 证件、卡证与应急必备",
+        tag: "出门前复核",
+        items: [
+          { id: "g27", b: "所有驾驶人的美国驾照原件", d: "取车和轮换开车必查原件（不认电子照片）。" },
+          { id: "g28", b: "带 Primary CDW 的信用卡原件（如 Chase Sapphire）", d: "Enterprise 柜台刷押金和全额结账必须刷这张卡才能激活免费车损险！" },
+          { id: "g29", b: "私家车险电子保单截图（确认 Liability 保额）", d: "用于证明已有三责险覆盖租车。" },
+          { id: "g30", b: "国家公园年票 America the Beautiful Pass（如有）", d: "进 Crater Lake 和 Lava Beds 均可直接免门票。" },
+          { id: "g31", b: "手机提前下载好离线地图（Google Maps）", d: "框选 Klamath Falls – Chiloquin – Crater Lake – Lava Beds 整片区。" },
+          { id: "g32", b: "常备药（退烧止痛、肠胃药、晕车/感冒药、创可贴）", d: "Chiloquin 郊外夜间 15 分钟内无药店。" }
+        ]
+      }
+    ];
+
+    const STORE_KEY = "nye2026_gear_v1";
+    let checked = (() => {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { return {}; }
+    })();
+
+    const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(checked)); } catch (e) {} };
+
+    function render() {
+      let total = 0;
+      let done = 0;
+      const wrap = document.getElementById("gear-groups");
+      wrap.innerHTML = GROUPS.map((g) => {
+        total += g.items.length;
+        const rows = g.items.map((it) => {
+          const isChk = !!checked[it.id];
+          if (isChk) done++;
+          return `
+            <label class="pack-item ${isChk ? "checked" : ""}">
+              <input type="checkbox" data-id="${it.id}" ${isChk ? "checked" : ""} />
+              <span><strong>${it.b}</strong><br />${it.d}</span>
+            </label>
+          `;
+        }).join("");
+        return `
+          <article class="card">
+            <div class="sec-head" style="margin-bottom:4px;">
+              <h3 style="margin:0;">${g.title}</h3>
+              <span class="sec-tag">${g.tag}</span>
+            </div>
+            <div class="pack-list">${rows}</div>
+          </article>
+        `;
+      }).join("");
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("prog-text").textContent = `已打包 ${done} / ${total} 项（${pct}%）`;
+      document.getElementById("prog-fill").style.width = pct + "%";
+
+      wrap.querySelectorAll("input[data-id]").forEach((inp) => {
+        inp.onchange = () => {
+          checked[inp.dataset.id] = inp.checked;
+          save();
+          render();
+        };
+      });
+    }
+
+    document.getElementById("btn-reset").onclick = () => {
+      checked = {};
+      save();
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

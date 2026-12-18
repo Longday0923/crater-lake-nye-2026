@@ -40,7 +40,7 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: var(--bg-outer); }
+    html { scroll-behavior: smooth; background: var(--bg-outer); overflow-x: hidden; }
     body {
       margin: 0;
       font-family: var(--sans);
@@ -48,10 +48,12 @@
       background: var(--bg-outer);
       line-height: 1.54;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .shell {
-      max-width: 500px;
+      width: 100%;
+      max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
       background: var(--bg-page);
@@ -59,7 +61,7 @@
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
 
-    @media (min-width: 540px) {
+    @media (min-width: 560px) {
       body { padding: 14px 0 30px; }
       .shell { border-radius: 22px; overflow: hidden; min-height: calc(100vh - 44px); }
     }
@@ -142,6 +144,44 @@
     .top-total { font-size: 18px; font-weight: 700; color: #ffd4a8; }
     .top-per { font-size: 13px; font-weight: 600; color: #ffffff; }
     .top-avail { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(31, 107, 83, 0.88); color: #e9fff6; font-weight: 600; }
+
+    /* Sticky 4-Page Top Tabs */
+    .site-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 10px;
+      gap: 5px;
+    }
+
+    .site-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .site-tab:hover { background: var(--surface-soft); color: var(--ink); }
+    .site-tab.active {
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(18, 58, 90, 0.18);
+    }
 
     /* Main Content */
     .content {
@@ -472,7 +512,7 @@
       transform: translateX(-50%);
       bottom: 0;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       z-index: 30;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
@@ -543,6 +583,13 @@
         </div>
       </div>
     </header>
+
+    <nav class="site-tabs" aria-label="页面导航">
+      <a class="site-tab active" href="./index.html">下单清单</a>
+      <a class="site-tab" href="./fun.html">玩吃拍照</a>
+      <a class="site-tab" href="./safety.html">安全应急</a>
+      <a class="site-tab" href="./gear.html">装备清单</a>
+    </nav>
 
     <main class="content">
       <!-- SECTION 1: DIRECT BOOKING LINKS FIRST -->
