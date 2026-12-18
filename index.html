@@ -577,9 +577,9 @@
         </div>
         <h1 class="top-title">立即下单入口 & 含税总账</h1>
         <div class="top-summary">
-          <span class="top-total" id="top-total">$2,085.33</span>
-          <span class="top-per" id="top-per">人均 $695.11（含税）</span>
-          <span class="top-avail">4 项均实查有位</span>
+          <span class="top-total" id="top-total">$1,983.33</span>
+          <span class="top-per" id="top-per">人均 $661.11（含税）</span>
+          <span class="top-avail">12/18 实查全有位</span>
         </div>
       </div>
     </header>
@@ -596,7 +596,7 @@
       <section>
         <div class="sec-head">
           <h2 class="sec-title">按顺序直接点这里下单</h2>
-          <span class="sec-tag">实查 2026-12-17</span>
+          <span class="sec-tag">实查 2026-12-18 下午</span>
         </div>
 
         <div class="order-list">
@@ -632,7 +632,7 @@
                 </div>
               </div>
               <div class="oc-right">
-                <div class="oc-price" id="price-train">$984.00</div>
+                <div class="oc-price" id="price-train">$882.00</div>
                 <label class="oc-done"><input type="checkbox" data-chk="train" />已下</label>
               </div>
             </div>
@@ -851,7 +851,7 @@
       </section>
 
       <div class="foot">
-        全部价格均于 2026-12-17 实查含税核验 · 不含餐饮、油费及当地短途打车 · 勾选状态保存在本机浏览器。
+        全部价格均于 2026-12-18 下午实查含税核验 · 不含餐饮、油费及当地短途打车 · 勾选状态保存在本机浏览器。
       </div>
     </main>
 
@@ -860,8 +860,8 @@
       <div>
         <div class="bot-lbl">4 项含税合计（3人）</div>
         <div class="bot-nums">
-          <span class="bot-total" id="bot-total">$2,085.33</span>
-          <span class="bot-per" id="bot-per">人均 $695.11</span>
+          <span class="bot-total" id="bot-total">$1,983.33</span>
+          <span class="bot-per" id="bot-per">人均 $661.11</span>
         </div>
       </div>
       <button type="button" class="bot-btn" id="btn-copy-bot">复制含税总账</button>
@@ -873,8 +873,8 @@
   <script>
     const OPTS = {
       train: [
-        { id: "flex", label: "Flex $984（推荐）", price: 984.00, meta: `实付含税 $164/人/段 · <span class="ok">发车前 100% 退现金、免费改签</span>` },
-        { id: "value", label: "Value $912", price: 912.00, meta: `$152/人/段 · <span class="bad">取消扣 30%（亏 $274）且不可改签，不建议</span>` }
+        { id: "flex", label: "Flex $882（降价推荐）", price: 882.00, meta: `实付含税 $147/人/段（较 12/17 降 $102！）· <span class="ok">发车前 100% 退现金、免费改签</span>` },
+        { id: "value", label: "Value $816", price: 816.00, meta: `$136/人/段 · <span class="bad">取消扣 30%（亏 $245）且不可改签，不建议</span>` }
       ],
       car: [
         { id: "compact", label: "AWD 紧凑 $272.72", price: 272.72, meta: `Kona 同级（$270 + $2.72 费）· 12/31 仅开 8:00–15:00 · <span class="ok">$0 预付随时退</span>` },
@@ -941,8 +941,8 @@
       document.getElementById("bot-per").textContent = "人均 " + usd2(per);
 
       const note = tr.id === "value"
-        ? "⚠️ 当前为 Value 火车票，取消将扣 30%（$273.60），建议切回 Flex。"
-        : "✓ 以上 4 项均含税；12/26 15:00 前退木屋、12/28 晚前退其余 3 项，全套可 $0 损失撤退。";
+        ? "⚠️ 当前为 Value 火车票，取消将扣 30%（$244.80），建议切回 Flex。"
+        : "✓ 以上 4 项均为 12/18 下午实查含税价；12/26 15:00 前退木屋、12/28 晚前退其余 3 项，全套可 $0 损失撤退。";
 
       document.getElementById("total-card").innerHTML = `
         <ul class="sum-list">
