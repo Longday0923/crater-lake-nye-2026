@@ -338,6 +338,18 @@
     .order-cta.primary:hover { background: var(--accent-hover); }
     .order-cta.soft { background: var(--safe-soft); color: var(--safe); border: 1px solid var(--safe-border); }
 
+    .cta-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .order-cta.outline {
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1px solid #c3d8ec;
+    }
+
     /* Tax-Included Total Card */
     .total-card {
       background: var(--surface);
@@ -584,26 +596,30 @@
             </a>
           </article>
 
-          <!-- 3. Night 1 Hotel -->
+          <!-- 3. Night 1 Hotel (Locked to Marriott Fairfield Inn, Booking.com + Chase Travel) -->
           <article class="order-card" data-done-card="hotel">
             <div class="oc-top">
               <div class="oc-title-wrap">
                 <span class="oc-num">3</span>
                 <div>
-                  <h3 class="oc-title">12/30 第 1 晚酒店（两间 2 Queen · 24h 前台）</h3>
-                  <p class="oc-sub">12/30–31 · 深夜火车晚点可进 · 12/29 前免费退</p>
+                  <h3 class="oc-title">12/30 第 1 晚 · Fairfield Inn 万豪（两间双 Queen）</h3>
+                  <p class="oc-sub">460 Timbermill Dr · 评分 9.2 · 24h 前台 · 含免费热早 · 距站 0.8 mi</p>
                 </div>
               </div>
               <div class="oc-right">
-                <div class="oc-price" id="price-hotel">$326.00</div>
+                <div class="oc-price">$326.00</div>
                 <label class="oc-done"><input type="checkbox" data-chk="hotel" />已下</label>
               </div>
             </div>
-            <div class="pill-switch" id="sw-hotel"></div>
-            <p class="oc-meta" id="meta-hotel"></p>
-            <a class="order-cta" id="link-hotel" href="#" target="_blank" rel="noopener noreferrer">
-              去 Expedia 订第 1 晚酒店（已填好 2 间房） ↗
-            </a>
+            <p class="oc-meta">两间 2 Queen 含税参考价（分订 1 双床 + 1 King 约 $315）· <span class="ok">12/29 18:00 前免费退</span> · Chase Travel 直接搜 <strong>Fairfield Inn Klamath Falls</strong>（同价区间，可攒/用积分）；预订时备注晚到。</p>
+            <div class="cta-pair">
+              <a class="order-cta" href="https://www.booking.com/searchresults.html?ss=Fairfield+Inn+%26+Suites+by+Marriott+Klamath+Falls&checkin=2026-12-30&checkout=2026-12-31&group_adults=3&no_rooms=2" target="_blank" rel="noopener noreferrer">
+                Booking.com 下单 ↗
+              </a>
+              <a class="order-cta outline" href="https://travel.chase.com/" target="_blank" rel="noopener noreferrer">
+                Chase Travel 下单 ↗
+              </a>
+            </div>
           </article>
 
           <!-- 4. Enterprise Car Rental -->
@@ -813,39 +829,22 @@
         { id: "flex", label: "Flex $984（推荐）", price: 984.00, meta: `实付含税 $164/人/段 · <span class="ok">发车前 100% 退现金、免费改签</span>` },
         { id: "value", label: "Value $912", price: 912.00, meta: `$152/人/段 · <span class="bad">取消扣 30%（亏 $274）且不可改签，不建议</span>` }
       ],
-      hotel: [
-        {
-          id: "fairfield",
-          label: "Fairfield 含早 $326",
-          price: 326.00,
-          meta: `两间 2 Queen 含税（9.2 分 · 免费热早 · 距站 0.8 mi）· <span class="ok">12/29 18:00 前免费退</span>（分开订 1 双床+1 King 为 $315）`,
-          cta: "立即去 Expedia 订 Fairfield Inn（2 间房） ↗",
-          url: "https://www.expedia.com/Klamath-Falls-Hotels-Fairfield-Inn-Suites-By-Marriott-Klamath-Falls.h58545974.Hotel-Information?chkin=2026-12-30&chkout=2026-12-31&rm1=a2&rm2=a1"
-        },
-        {
-          id: "maverick",
-          label: "Maverick 步行9m $125",
-          price: 125.00,
-          meta: `两间 2 Queen 含税（距站仅 0.4 mi 平路步行 9m · 无早无电梯 · 省 $201）· <span class="ok">12/29 11:59 AM 前免费退</span>`,
-          cta: "立即去 Expedia 订 The Maverick Motel（2 间房） ↗",
-          url: "https://www.expedia.com/Klamath-Falls-Hotels-Maverick-Motel.h906638.Hotel-Information?chkin=2026-12-30&chkout=2026-12-31&rm1=a2&rm2=a1"
-        }
-      ],
       car: [
         { id: "compact", label: "AWD 紧凑 $272.72", price: 272.72, meta: `Kona 同级（$270 + $2.72 费）· 12/31 仅开 8:00–15:00 · <span class="ok">$0 预付随时退</span>` },
         { id: "midsize", label: "AWD 中型 $317.72", price: 317.72, meta: `Rogue 同级（$315 + $2.72 费 · 行李更宽敞）· <span class="ok">$0 预付随时退</span>` },
         { id: "pickup", label: "4WD 皮卡 $200.72", price: 200.72, meta: `F-150 同级（$198 + $2.72 费 · 车大停车稍费心）· <span class="ok">$0 预付随时退</span>` }
       ],
+      hotelPrice: 326.00,
       cabinPrice: 502.61
     };
 
-    const KEY = "nye2026_v4_order";
+    const KEY = "nye2026_v5_order";
     let st = (() => {
       try {
         const s = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (s) return { train: s.train || "flex", hotel: s.hotel || "fairfield", car: s.car || "compact", done: s.done || {} };
+        if (s) return { train: s.train || "flex", car: s.car || "compact", done: s.done || {} };
       } catch (e) {}
-      return { train: "flex", hotel: "fairfield", car: "compact", done: {} };
+      return { train: "flex", car: "compact", done: {} };
     })();
 
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -871,28 +870,20 @@
 
     function getSel() {
       const tr = OPTS.train.find((x) => x.id === st.train) || OPTS.train[0];
-      const ht = OPTS.hotel.find((x) => x.id === st.hotel) || OPTS.hotel[0];
       const cr = OPTS.car.find((x) => x.id === st.car) || OPTS.car[0];
-      const total = +(tr.price + ht.price + OPTS.cabinPrice + cr.price).toFixed(2);
+      const total = +(tr.price + OPTS.hotelPrice + OPTS.cabinPrice + cr.price).toFixed(2);
       const per = +(total / 3).toFixed(2);
-      return { tr, ht, cr, total, per };
+      return { tr, cr, total, per };
     }
 
     function render() {
       renderSwitch("train");
-      renderSwitch("hotel");
       renderSwitch("car");
 
-      const { tr, ht, cr, total, per } = getSel();
+      const { tr, cr, total, per } = getSel();
 
       document.getElementById("price-train").textContent = usd2(tr.price);
       document.getElementById("meta-train").innerHTML = tr.meta;
-
-      document.getElementById("price-hotel").textContent = usd2(ht.price);
-      document.getElementById("meta-hotel").innerHTML = ht.meta;
-      const hLink = document.getElementById("link-hotel");
-      hLink.href = ht.url;
-      hLink.textContent = ht.cta;
 
       document.getElementById("price-car").textContent = usd2(cr.price);
       document.getElementById("meta-car").innerHTML = cr.meta;
@@ -910,7 +901,7 @@
         <ul class="sum-list">
           <li class="sum-row"><span>1. 小木屋 Cozy in the Pines Ranch（2晚含税）</span><strong>${usd2(OPTS.cabinPrice)}</strong></li>
           <li class="sum-row"><span>2. Amtrak 火车往返（${tr.id === "flex" ? "Flex 3人" : "Value 3人"}）</span><strong>${usd2(tr.price)}</strong></li>
-          <li class="sum-row"><span>3. 12/30 第 1 晚酒店（${ht.id === "fairfield" ? "Fairfield 两间双床" : "Maverick 两间双床"}）</span><strong>${usd2(ht.price)}</strong></li>
+          <li class="sum-row"><span>3. 12/30 第 1 晚（Fairfield 万豪两间双床含税）</span><strong>${usd2(OPTS.hotelPrice)}</strong></li>
           <li class="sum-row"><span>4. Enterprise 租车 2 天（${cr.label.split(" ")[0]} ${cr.label.split(" ")[1]}）</span><strong>${usd2(cr.price)}</strong></li>
         </ul>
         <div class="sum-div"></div>
@@ -937,12 +928,12 @@
     });
 
     async function copyBill() {
-      const { tr, ht, cr, total, per } = getSel();
+      const { tr, cr, total, per } = getSel();
       const txt = [
         "【Crater Lake 跨年下单清单（12/30–1/2 · 3人含税）】",
         `1. 小木屋 Cozy in the Pines Ranch（2晚）：${usd2(OPTS.cabinPrice)}`,
         `2. Amtrak 火车往返（${tr.id === "flex" ? "Flex" : "Value"}）：${usd2(tr.price)}`,
-        `3. 12/30 第 1 晚酒店（${ht.id === "fairfield" ? "Fairfield 两间双床" : "Maverick 两间双床"}）：${usd2(ht.price)}`,
+        `3. 12/30 第 1 晚 Fairfield Inn 万豪（两间双床）：${usd2(OPTS.hotelPrice)}`,
         `4. Enterprise 租车 2 天（${cr.label}）：${usd2(cr.price)}`,
         `三人含税总计：${usd2(total)} ｜ 人均：${usd2(per)}（不含餐油）`,
         "退改线：木屋 12/26 15:00 前免费退；酒店/火车/租车 12/28 晚前免费退"
