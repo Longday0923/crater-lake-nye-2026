@@ -145,7 +145,7 @@
     .top-per { font-size: 13px; font-weight: 600; color: #ffffff; }
     .top-avail { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(31, 107, 83, 0.88); color: #e9fff6; font-weight: 600; }
 
-    /* Sticky 5-Page Top Tabs */
+    /* Sticky 6-Page Top Tabs */
     .site-tabs {
       position: sticky;
       top: 0;
@@ -155,9 +155,9 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 8px;
-      gap: 4px;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 6px;
+      gap: 3px;
     }
 
     .site-tab {
@@ -166,9 +166,9 @@
       justify-content: center;
       min-height: 36px;
       padding: 6px 2px;
-      border-radius: 10px;
+      border-radius: 9px;
       text-decoration: none;
-      font-size: 11.5px;
+      font-size: 11.8px;
       font-weight: 600;
       color: var(--ink-secondary);
       transition: all 0.16s ease;
@@ -710,11 +710,12 @@
     </header>
 
     <nav class="site-tabs" aria-label="页面导航">
-      <a class="site-tab active" href="./index.html">行程总账</a>
-      <a class="site-tab" href="./tickets.html">🔒 票据</a>
-      <a class="site-tab" href="./fun.html">游玩攻略</a>
-      <a class="site-tab" href="./safety.html">安全应急</a>
-      <a class="site-tab" href="./gear.html">装备清单</a>
+      <a class="site-tab active" href="./index.html">总账</a>
+      <a class="site-tab" href="./plan.html">行程</a>
+      <a class="site-tab" href="./tickets.html">🔒票据</a>
+      <a class="site-tab" href="./fun.html">攻略</a>
+      <a class="site-tab" href="./safety.html">安全</a>
+      <a class="site-tab" href="./gear.html">装备</a>
     </nav>
 
     <main class="content">
@@ -871,235 +872,23 @@
         </div>
       </section>
 
-      <!-- BELOW THE FOLD: SCHEDULE & BACKUPS -->
-      <div class="divider-label">4 天松弛行程、每顿餐饮 & 高分咖啡馆</div>
-
-      <!-- SECTION 3: RELAXED 4-DAY SCHEDULE & MEAL PLAN -->
+      <!-- QUICK JUMP TO DEDICATED ITINERARY TAB -->
       <section>
-        <div class="sec-head">
-          <h2 class="sec-title">4 天行程节奏 & 每日三餐安排</h2>
-          <span class="sec-tag">仅火车/取还车卡点</span>
-        </div>
-
-        <div class="itin-stack">
-          <!-- DAY 1: DEC 30 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 1 · 12/30（周三）西雅图 → Klamath Falls</h3>
-              <span class="itin-pill">9:55 AM 准点发车</span>
+        <div class="order-card" style="border-color:#c3d8ec; background:#f8fbff;">
+          <div class="oc-top">
+            <div>
+              <h3 class="oc-title" style="color:var(--brand-deep);">📅 4 天松弛行程、每顿餐饮 &amp; 高分咖啡馆</h3>
+              <p class="oc-sub" style="margin-top:3px; color:var(--ink-secondary);">已单独整理在「行程」Tab：含每日三餐规划、Klamath Falls / 沿途 / 西雅图车站特色咖啡馆与 1/2 早起还车细表。</p>
             </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>上午出发：</strong>预留周三早高峰，<strong>9:10 前后</strong>抵达 King Street Station（303 S Jackson St）汇合（发车前 5 分钟关门；带与姓名一致的驾照/护照，把电子票二维码先截屏存相册）。上车后拉杆箱放一楼行李架，背随身包上二楼抢<strong>右侧靠窗位</strong>。
-              </div>
-              <div class="itin-block">
-                <strong>白天火车慢旅：</strong>上午沿 Puget Sound 看海，可去观景车厢聊天拍照；下午约 <strong>1:40 PM</strong> 经停 Portland 大站（约停 30–40m，可下站台拉伸）。傍晚过 Eugene 进山前趁有信号，给 <a class="tel" href="tel:5412054800">万豪前台 (541-205-4800)</a> 报备晚到留房，并顺手问 <a class="tel" href="tel:5418509000">Enterprise (541-850-9000)</a> 次日 9:00 能否免费从酒店接人。
-              </div>
-              <div class="itin-block">
-                <strong>晚上入住：</strong><strong>21:58</strong> 抵达 KFS（冬季可能晚点至 22:30–00:30），直接打 3 分钟 Uber/出租车去 Fairfield Inn 万豪（雪夜别拖箱走 18m），24h 前台办入住早睡。
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 1 三餐规划</span>
-                <div class="meal-row"><strong>早：</strong>车站旁步行 2–3 分钟去 <strong>Zeitgeist Coffee</strong> 买拿铁+烟熏三文鱼贝果，或 <strong>Caffe Umbria</strong> 买意式咖啡，带上火车看海吃。</div>
-                <div class="meal-row"><strong>午：</strong>火车上轻松解决（自带三明治/便当，或去 Cafe 餐车买热狗/汤面/热饮）。</div>
-                <div class="meal-row"><strong>晚：</strong><strong>务必在火车上吃完</strong>（自带热食/干粮或餐车买热餐）——22:00 到 KFS 时镇上餐馆大多已打烊。</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- DAY 2: DEC 31 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 2 · 12/31（周四 · 跨年夜）咖啡采购 → 看湖 → 木屋跨年</h3>
-              <span class="itin-pill">9:00 取车 · 松弛逛</span>
-            </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>上午（不赶节奏）：</strong>酒店吃免费热早 → <strong>9:00 AM</strong> 去 Enterprise（1945 S 6th St）取 Midsize SUV AWD（绕车挑胎纹最深的车，确认 1/2 钥匙箱位置）→ 顺路打卡市区高分咖啡馆喝一杯 + 买包本地烘焙咖啡豆 → 去旁边的 <strong>Safeway（2111 S 6th St）</strong> 或 <strong>Fred Meyer（2655 Shasta Way）</strong> 一次买齐 12/31 跨年大餐、1/1 食材零食和 1/2 早起便当。
-              </div>
-              <div class="itin-block">
-                <strong>下午（看湖 & 雪鞋）：</strong>沿 US-97 N → OR-62 进 Crater Lake 南门，在 Rim Village 悠闲俯瞰火山湖、拍雪墙大片；如约了 <strong>12:30 PM 免费雪鞋徒步</strong> 就跟队玩 ~2 小时，没约就自由慢逛。
-              </div>
-              <div class="itin-block">
-                <strong>傍晚进木屋跨年：</strong><strong>15:00 后</strong>随时可自助入住 <strong>Cozy in the Pines Ranch</strong>（离南门仅 ~20 分钟，趁 16:30 天黑前到最轻松），生暖气、下厨做跨年饭、玩桌游看星空迎 2027！
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 2 三餐规划</span>
-                <div class="meal-row"><strong>早：</strong>Fairfield Inn 酒店免费热早 + 取车后顺路喝一杯 <strong>Brevada（4.8★）</strong> 或 <strong>Gathering Grounds（4.7★）</strong> 精品咖啡。</div>
-                <div class="meal-row"><strong>午：</strong>在 <strong>A Leap of Taste</strong> / <strong>The Daily Bagel</strong> 打包手工三明治+保温杯热饮带去山顶，或在 <strong>Rim Village Café</strong>（10:00–16:30）喝热汤吃简餐。</div>
-                <div class="meal-row"><strong>晚：</strong><strong>木屋跨年大餐</strong>（不用大冷天黑冰下山找馆子！）——寿喜锅或煎牛排配意面 + 简易热红酒/热可可 + 小甜品（详见「游玩攻略」页）。</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- DAY 3: JAN 1 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 3 · 1/1（周五 · 元旦机动日）自然醒 → 二刷火山湖 或 熔岩洞</h3>
-              <span class="itin-pill">完全随性 · 看天气</span>
-            </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>上午自然醒：</strong>睡饱起床，早起看一眼 NPS Webcam 和 TripCheck 路况再定方向，完全不赶行程。
-              </div>
-              <div class="itin-block">
-                <strong>白天二选一：</strong>① <strong>晴天 / 想补拍</strong> → 再上 Crater Lake 拍晨光蓝湖与人像；② <strong>大雾白屏 / 封路</strong> → 南下 ~1h 去加州雨影区 <strong>Lava Beds</strong>（元旦开门，先拿免费 cave permit 钻 55°F 恒温熔岩洞）+ 车览 Tule Lake 看越冬白头鹰。
-              </div>
-              <div class="itin-block">
-                <strong>傍晚收尾：</strong>回木屋休息、烘干湿袜子、打包行李；<strong>22:00 前加满油</strong>、碗进洗碗机、约好次日 6:40 出租车 + Uber Reserve，早睡备战早班火车。
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 3 三餐规划（注意 1/1 元旦许多小店放假）</span>
-                <div class="meal-row"><strong>早：</strong>木屋自制元旦早午餐（前天市区买的本地咖啡豆手冲/挂耳 + 煎蛋培根吐司），不用碰元旦闭店运气。</div>
-                <div class="meal-row"><strong>午：</strong>上山/钻洞带自制三明治+保温杯热水最自由；若中午回 Klamath Falls 市区，优先选元旦稳开的 <strong>Ruddy Duck（4.4★ 度假村景观餐厅）</strong> 或 <strong>Black Bear Diner</strong>（去独立店如 <strong>Rodeo's Pizza 4.7★</strong> / <strong>Thai Orchid 4.6★</strong> 前先查 Google 节假日营业）。</div>
-                <div class="meal-row"><strong>晚：</strong>推荐木屋轻松清冰箱（暖胃拉面/寿喜锅/烤鸡翅），或在市区吃完热乎晚餐顺手<strong>把油加满</strong>再回木屋早睡。</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- DAY 4: JAN 2 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 4 · 1/2（周六）早起还车 → 火车返程 → 西雅图庆功晚饭</h3>
-              <span class="itin-pill">7:43 AM 发车</span>
-            </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>清晨守时节点：</strong>5:15 起床 → 5:40 木屋出发 → 6:25 Enterprise 还车拍照投钥匙 → 6:35 打车去车站 → <strong>7:43 AM #14 发车</strong>（具体细表见下方）。
-              </div>
-              <div class="itin-block">
-                <strong>白天返程：</strong>上午火车穿越俄勒冈雪林，下午经停 Portland 歇脚，车上修图、导照片、轻松补觉，<strong>19:51 抵达西雅图</strong>。
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 4 三餐规划</span>
-                <div class="meal-row"><strong>早：</strong>带上前晚备好的面包/酸奶/香蕉 + 保温杯热咖啡路上吃，上车后也可在 Cafe 车厢买热早餐。</div>
-                <div class="meal-row"><strong>午：</strong>火车上吃剩余零食/简餐或 Amtrak Cafe 餐车热食。</div>
-                <div class="meal-row"><strong>晚：</strong>19:51 下车步行 5 分钟就是<strong>西雅图国际区（Chinatown–ID）</strong>，直接吃一顿热腾腾的中餐/火锅/拉面收尾！</div>
-              </div>
-            </div>
-          </article>
+          </div>
+          <a class="order-cta" href="./plan.html">
+            前往「行程」Tab 查看完整安排与咖啡馆地图 →
+          </a>
         </div>
       </section>
 
-      <!-- SECTION 4: CURATED HIGH-RATED COFFEE SHOPS -->
-      <section>
-        <div class="sec-head">
-          <h2 class="sec-title">☕ 沿途 & 酒店附近高分特色咖啡馆</h2>
-          <span class="sec-tag">Google Maps 实查</span>
-        </div>
-        <div class="card-box">
-          <div class="sched-banner" style="background:var(--brand-light); border-bottom-color:#c9dff2; color:var(--brand-deep);">
-            <strong>冬季实况提醒：</strong>Chiloquin / 公园周边冬季独立咖啡馆极少，且 <strong>12/31 跨年夜 & 1/1 元旦</strong> 小店营业时间可能缩短或休息——<strong>最推荐 12/31 上午取车后在 Klamath Falls 市区喝好并顺手买包本地豆带回木屋</strong>，出发前点下方地图链接核对当日实时营业状态！
-          </div>
-
-          <div class="cafe-group-hd">① 酒店 & 租车附近 · Klamath Falls 市区（12/31 上午必去）</div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">Brevada Café, Bistro, &amp; Pub</span>
-              <span class="cafe-rate">★ 4.8（500+ 评）</span>
-            </div>
-            <div class="cafe-meta"><strong>当地口碑天花板！</strong>带室内壁炉与桌游的社区精品咖啡馆，招牌特调拿铁（薰衣草拿铁、特色 Brevada）顺口不腻，配手工贝果与吐司板极舒服。距万豪/租车约 6–8 分钟（2491 Dahlia St · 平日 7:00–18:00）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Brevada+2491+Dahlia+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看实时营业 & 导航 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">Gathering Grounds Cafe &amp; Roastery（Gather Cafe）</span>
-              <span class="cafe-rate">★ 4.7（470+ 评）</span>
-            </div>
-            <div class="cafe-meta"><strong>本地独立烘焙 + 历史老建筑！</strong>翻新老砖房配原木长桌，主打俄勒冈小批量烘焙手冲、意式与蜂蜜薰衣草拿铁；距万豪仅 4 分钟，顺手买一包现烘咖啡豆带去木屋超合适（116 S 11th St · 平日 7:00–14:00）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Gathering+Grounds+116+S+11th+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看实时营业 & 导航 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">A Leap of Taste</span>
-              <span class="cafe-rate">★ 4.5（700+ 评）</span>
-            </div>
-            <div class="cafe-meta"><strong>市中心文艺老牌烘焙咖啡馆！</strong>挂满本地艺术画作，手工现烤点心、热汤与健康三明治口碑很好，非常适合 12/31 上午顺手打包上山当午餐；距万豪仅 3 分钟（907 Main St · 约 7:30–16:00）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=A+Leap+of+Taste+907+Main+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看实时营业 & 导航 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">B.S. Coffee Co. · / · The Daily Bagel</span>
-              <span class="cafe-rate">市区快捷外带</span>
-            </div>
-            <div class="cafe-meta"><strong>B.S. Coffee Co.</strong>（417 N Spring St · 7:00–14:00）主打自制季节糖浆特调与冷萃，潮酷好出片；<strong>The Daily Bagel</strong>（636 Main St）是 1999 年起本地老字号现烤纽约贝果，打包当山顶午饭最顶饱。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=B.S.+Coffee+Co.+417+N+Spring+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看 B.S. Coffee ↗</a>
-          </div>
-
-          <div class="cafe-group-hd">② 路途中 & 驻地 Chiloquin / 公园附近（冬季营业实况）</div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">Rim Village Café（Crater Lake 山顶）</span>
-              <span class="cafe-rate">冬季 10:00–16:30</span>
-            </div>
-            <div class="cafe-meta">国家公园内唯一冬季热食热饮点（视大雪路况开放），非精品手冲但热咖啡/热可可配热汤在 -5°C 雪地里非常救命。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Rim+Village+Cafe+Crater+Lake+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看位置 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">Crater Lake Junction Travel Center（US-97 &amp; OR-62 路口）</span>
-              <span class="cafe-rate">★ 4.5+ · 24h</span>
-            </div>
-            <div class="cafe-meta">木屋去公园/回城必经主路口，全年 365 天 24 小时开门（内设 Espresso Bar 7:00–21:00），是 Chiloquin 周边最稳的冬季加油 + 热咖啡兜底站（34005 US-97 N）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Crater+Lake+Junction+Travel+Center+Chiloquin+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看位置 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">The Potbelly Cafe（Chiloquin）· / · Jo's Organic Deli（Fort Klamath）</span>
-              <span class="cafe-rate">去前先查营业</span>
-            </div>
-            <div class="cafe-meta"><strong>Potbelly Cafe</strong>（212 1st Ave, Chiloquin · 周一至五 6:30–14:00）是木屋附近最地道的美式家常早午餐馆；<strong>Jo's Deli</strong>（52851 Hwy 62, Fort Klamath · 电话 541-381-2234）在进南门路上，冬季短时段开放，提供意式浓缩与有机三明治。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Potbelly+Cafe+Chiloquin+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看 Potbelly Cafe ↗</a>
-          </div>
-
-          <div class="cafe-group-hd">③ 12/30 西雅图出发前 · King Street Station 步行 2–3 分钟</div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">Zeitgeist Coffee · / · Caffe Umbria · / · Monorail Espresso</span>
-              <span class="cafe-rate">★ 4.6–4.8 · 6:00–6:30 开</span>
-            </div>
-            <div class="cafe-meta"><strong>Zeitgeist</strong>（171 S Jackson St，步行 2m，4.6★）红砖艺术空间+招牌三文鱼贝果；<strong>Caffe Umbria</strong>（320 Occidental Ave S，步行 3m，4.6★）三代意式烘焙名店；<strong>Monorail Espresso</strong>（100 S King St Populus 酒店大堂，就在车站正对面）时间最紧 2 分钟就能买走。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Zeitgeist+Coffee+171+S+Jackson+St+Seattle+WA" target="_blank" rel="noopener noreferrer">在 Google Maps 查看 Zeitgeist Coffee ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: JAN 2 RETURN ANCHOR SCHEDULE & CANCEL DEADLINES -->
-      <section>
-        <div class="sec-head">
-          <h2 class="sec-title">1/2 周六早起还车细表 & 退改死线</h2>
-          <span class="sec-tag" style="background:var(--accent-soft); color:var(--accent);">5:15 起床</span>
-        </div>
-        <div class="card-box">
-          <div class="sched-banner">
-            <strong>1/1 晚 22:00 前先做完 3 件事：</strong>① 回木屋前加满油；② 碗进洗碗机启动、垃圾放车库；③ 提前约次日 6:40 出租车：<a class="tel" href="tel:5418821875">Basin Yellow Cab (541-882-1875)</a> 或 <a class="tel" href="tel:5418858294">Classic Taxi (541-885-8294)</a>，并同步做 Uber Reserve 双保险。
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">5:15 AM</span>
-            <div class="sched-txt"><strong>起床洗漱、热车除霜</strong> · 用 Amtrak App 查 #14 次车是否晚点。</div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">5:40 AM</span>
-            <div class="sched-txt"><strong>木屋出发（钥匙放回 lockbox）</strong> · 沿 US-97 S 开 ~28 英里（冬晨黑冰预留 <strong>45–50m</strong>）。</div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">6:25 AM</span>
-            <div class="sched-txt"><strong>Enterprise（1945 S 6th St）还车</strong> · 停指定车位，<strong>绕车拍外观 + 仪表盘油量里程照留证</strong>，锁车投钥匙进 drop box。</div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">6:35 AM</span>
-            <div class="sched-txt"><strong>打车 6–8 分钟去 Amtrak 站（1600 Oak Ave）</strong> · <em>防放鸽子保险：也可 6:20 先把 2 位同伴+大行李放车站候车室，司机单人 6:30 还车。</em></div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">6:50 AM</span>
-            <div class="sched-txt"><strong>候车</strong>（Amtrak 建议提前 30–45m 到站）→ <strong>7:43 AM 发车</strong> → <strong>19:51 抵达西雅图</strong>。</div>
-          </div>
-          <div class="day-row" style="background:var(--warn-soft);">
-            <div class="day-d" style="color:var(--warn);">退改线<span class="day-w">必看</span></div>
-            <div class="day-txt" style="color:#6b3f0b;"><strong>12/25 晚 – 12/26 15:00（木屋死线）→ 12/28 晚（全退死线）</strong>12/26 下午 3 点前看天气决定是否退木屋；若放弃全线，12/28 晚前退酒店/租车/Amtrak Flex，$0 损失。</div>
-          </div>
-        </div>
-      </section>
+      <!-- BELOW THE FOLD: BACKUPS -->
+      <div class="divider-label">坏天气备选方案（仅极端天气启用）</div>
 
       <!-- SECTION 5: BACKUP PLANS AT THE BOTTOM -->
       <section>
