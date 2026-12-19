@@ -3,609 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Crater Lake 跨年行程总账 & 电子票 · 12/30–1/2</title>
-  <meta name="description" content="12/30–1/2 Crater Lake 跨年 4 项已确认行程总账、加密官方付费凭证与电子票入口、1/2 早起返程时间表及备选方案" />
+  <title>Crater Lake 跨年手帐 · 总账与票据</title>
+  <meta name="description" content="12/30–1/2 Crater Lake 跨年旅行手帐：4 项已确认订单总账、AES-256 加密电子票入口与坏天气备选方案" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css" />
   <style>
-    :root {
-      --bg-outer: #e9eff5;
-      --bg-page: #f5f7fa;
-      --surface: #ffffff;
-      --surface-soft: #f0f4f8;
-      --ink: #122130;
-      --ink-secondary: #4a5d70;
-      --ink-muted: #76889b;
-      --brand: #123a5a;
-      --brand-deep: #0b2740;
-      --brand-light: #e7f0f8;
-      --accent: #c8641d;
-      --accent-hover: #ad5314;
-      --accent-soft: #fdf2e8;
-      --accent-border: #f0cda9;
-      --safe: #1a6b50;
-      --safe-soft: #e8f6f0;
-      --safe-border: #b8dfcf;
-      --warn: #9c5b11;
-      --warn-soft: #fef6e7;
-      --warn-border: #f2d59c;
-      --danger: #a62b2b;
-      --border: #dce4ed;
-      --shadow: 0 2px 10px rgba(18, 33, 48, 0.05);
-      --shadow-float: 0 -6px 22px rgba(12, 28, 44, 0.11);
-      --radius: 14px;
-      --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-      --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: var(--bg-outer); overflow-x: hidden; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      color: var(--ink);
-      background: var(--bg-outer);
-      line-height: 1.54;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    .shell {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg-page);
-      box-shadow: 0 0 36px rgba(15, 34, 52, 0.08);
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
-    }
-
-    @media (min-width: 560px) {
-      body { padding: 14px 0 30px; }
-      .shell { border-radius: 22px; overflow: hidden; min-height: calc(100vh - 44px); }
-    }
-
-    /* Slim Top Banner so booking links sit immediately on Screen 1 */
-    .top-banner {
-      position: relative;
-      padding: 15px 16px 14px;
-      color: #ffffff;
-      background: var(--brand-deep);
-      overflow: hidden;
-    }
-
-    .top-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.42;
-    }
-
-    .top-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(11, 39, 64, 0.84) 0%, rgba(18, 58, 90, 0.68) 100%);
-    }
-
-    .top-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .top-kicker {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #cfe4f7;
-    }
-
     .top-copy {
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      border: 1px dashed rgba(255, 245, 230, 0.55);
+      background: rgba(255, 250, 240, 0.14);
+      color: #fffdf8;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .top-title {
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.25;
     }
 
     .top-summary {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
       font-variant-numeric: tabular-nums;
-      margin-top: 2px;
+      margin-top: 3px;
     }
+    .top-total { font-size: 19px; font-weight: 700; color: #ffd9a8; }
+    .top-per { font-size: 12.6px; font-weight: 600; color: #fffdf8; }
+    .top-avail { font-size: 10.6px; padding: 2px 8px; border-radius: 999px; background: rgba(43, 107, 82, 0.9); color: #ecfff6; font-weight: 700; }
 
-    .top-total { font-size: 18px; font-weight: 700; color: #ffd4a8; }
-    .top-per { font-size: 13px; font-weight: 600; color: #ffffff; }
-    .top-avail { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(31, 107, 83, 0.88); color: #e9fff6; font-weight: 600; }
-
-    /* Sticky 6-Page Top Tabs */
-    .site-tabs {
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* Hero Action Pair (Tickets + Plan) */
+    .quick-pair {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 6px 6px;
-      gap: 3px;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
-
-    .site-tab {
+    .q-tile {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 6px 2px;
-      border-radius: 9px;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 12px;
+      border-radius: var(--radius);
       text-decoration: none;
-      font-size: 11.8px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: all 0.16s ease;
-      white-space: nowrap;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
-
-    .site-tab:hover { background: var(--surface-soft); color: var(--ink); }
-    .site-tab.active {
-      background: var(--brand);
-      color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(18, 58, 90, 0.18);
+    .q-tile.vault {
+      background: linear-gradient(140deg, #11343e 0%, #1c4e5c 100%);
+      border-color: #1c4e5c;
+      color: #fffdf8;
     }
-
-    /* Main Content */
-    .content {
-      padding: 14px 14px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .q-tile.plan {
+      background: linear-gradient(140deg, #fffdf9 0%, #fbf0e6 100%);
+      border-color: var(--accent-border);
+      color: var(--ink);
     }
+    .q-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .q-tile strong { font-family: var(--serif); font-size: 14.2px; line-height: 1.25; }
+    .q-tile span { font-size: 11.2px; opacity: 0.84; line-height: 1.4; }
 
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .sec-title {
-      font-family: var(--serif);
-      font-size: 17.5px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .sec-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--brand-light);
-      color: var(--brand);
-      white-space: nowrap;
-    }
-
-    /* Prominent Action-First Order Cards */
-    .order-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* Confirmed Booking Cards */
     .order-card {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 13px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
+    .order-card.done { border-color: var(--safe-border); background: #fbfefc; }
+    .order-card.urgent { border-color: var(--accent-border); background: #fffbf6; }
 
-    .order-card.urgent {
-      border-color: var(--accent-border);
-      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 36%);
-    }
+    .oc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 9px; }
+    .oc-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .oc-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .oc-sub { margin: 2px 0 0; font-size: 11.6px; color: var(--ink-muted); }
+    .oc-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .oc-price { font-size: 16.5px; font-weight: 700; color: var(--brand); line-height: 1.15; }
+    .oc-status { display: inline-block; margin-top: 2px; font-size: 10.6px; font-weight: 700; color: var(--safe); }
+    .oc-done { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ink-muted); cursor: pointer; margin-top: 3px; }
+    .oc-done input { width: 14px; height: 14px; accent-color: var(--safe); }
 
-    .order-card.done {
-      border-color: var(--safe-border);
-      background: #f7fcf9;
-    }
-
-    .vault-hero {
-      background: linear-gradient(135deg, #0b2740 0%, #15456b 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 14px 15px;
-      box-shadow: 0 4px 16px rgba(11, 39, 64, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .vault-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .vault-hero-title { margin: 0; font-family: var(--serif); font-size: 16px; font-weight: 700; }
-    .vault-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #e2f1ff; white-space: nowrap; }
-    .vault-hero-desc { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
-    .vault-hero-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--brand-deep);
-      font-size: 13.2px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .oc-status {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--safe);
-    }
-
-    .oc-top {
+    .oc-foot {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .oc-title-wrap {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .oc-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 700;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .order-card.urgent .oc-num { background: var(--accent); }
-
-    .oc-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .oc-sub {
-      margin: 2px 0 0;
-      font-size: 11.8px;
-      color: var(--ink-muted);
-    }
-
-    .oc-right {
-      text-align: right;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .oc-price {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--brand);
-      line-height: 1.15;
-    }
-
-    .oc-done {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      cursor: pointer;
-      margin-top: 3px;
-    }
-    .oc-done input { width: 14px; height: 14px; accent-color: var(--safe); }
-    .order-card.done .oc-done { color: var(--safe); }
-
-    /* Compact Segmented Pill Switches (No Huge Stacked Boxes!) */
-    .pill-switch {
-      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #ebe3d6;
+      font-size: 11.6px;
+      color: var(--ink-secondary);
       flex-wrap: wrap;
-      gap: 6px;
     }
-
-    .sw-btn {
-      flex: 1;
-      min-width: 110px;
-      padding: 6px 9px;
-      border-radius: 9px;
-      border: 1.2px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 11.8px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      transition: all 0.15s ease;
-    }
-
-    .sw-btn.active {
-      background: var(--brand-light);
-      border-color: var(--brand);
+    .oc-ok { color: var(--safe); font-weight: 600; }
+    .oc-go {
+      font-size: 11.4px;
+      font-weight: 700;
       color: var(--brand);
-      font-weight: 700;
-    }
-
-    .oc-meta {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin: 0;
-      line-height: 1.48;
-    }
-
-    .oc-meta .ok { color: var(--safe); font-weight: 600; }
-    .oc-meta .bad { color: var(--danger); font-weight: 600; }
-
-    /* Big Prominent Order Button */
-    .order-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 11px;
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 700;
+      background: var(--brand-light);
+      padding: 3px 9px;
+      border-radius: 999px;
       text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
     }
 
-    .order-cta:active { transform: scale(0.99); }
-    .order-cta.primary { background: var(--accent); }
-    .order-cta.primary:hover { background: var(--accent-hover); }
-    .order-cta.soft { background: var(--safe-soft); color: var(--safe); border: 1px solid var(--safe-border); }
-
-    .cta-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .order-cta.outline {
-      background: var(--brand-light);
-      color: var(--brand);
-      border: 1px solid #c3d8ec;
-    }
-
-    /* Tax-Included Total Card */
-    .total-card {
-      background: var(--surface);
-      border: 1.5px solid var(--brand);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
-    }
-
+    /* Ticket-Stub Total Bill */
     .sum-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-    .sum-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.8px; color: var(--ink-secondary); }
+    .sum-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.6px; color: var(--ink-secondary); }
     .sum-row strong { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .sum-div { height: 1px; background: var(--border); margin: 10px 0; }
+    .sum-div { border-top: 1.5px dashed var(--border-dash); margin: 10px 0; }
     .sum-grand-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-variant-numeric: tabular-nums; }
     .sum-grand { font-size: 21px; font-weight: 700; color: var(--brand); }
-    .sum-per { font-size: 13.5px; font-weight: 700; color: var(--accent); }
-    .sum-note {
-      margin-top: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--safe-soft);
-      color: var(--safe);
-      font-size: 11.8px;
-      font-weight: 600;
-      line-height: 1.48;
-    }
+    .sum-per { font-size: 13px; font-weight: 700; color: var(--accent); }
 
-    /* Secondary Info Blocks Below */
-    .divider-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      letter-spacing: 0.05em;
-      margin: 4px 0 -6px;
-    }
-    .divider-label::before,
-    .divider-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .card-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .sched-banner {
-      background: var(--accent-soft);
-      border-bottom: 1px solid var(--accent-border);
-      padding: 10px 13px;
-      font-size: 12.3px;
-      color: #6b3b0e;
-      line-height: 1.5;
-    }
-
-    .sched-row {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 10px;
-      padding: 9px 13px;
-      border-bottom: 1px solid #eef2f6;
-      font-size: 12.5px;
-    }
-    .sched-row:last-child { border-bottom: none; }
-    .sched-time { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
-    .sched-txt { color: var(--ink-secondary); }
-    .sched-txt strong { color: var(--ink); }
-
-    .day-row {
-      display: grid;
-      grid-template-columns: 52px 1fr;
-      gap: 10px;
-      padding: 9px 13px;
-      border-bottom: 1px solid #eef2f6;
-      font-size: 12.4px;
-    }
-    .day-row:last-child { border-bottom: none; }
-    .day-d { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
-    .day-w { display: block; font-size: 10.5px; color: var(--ink-muted); font-weight: 500; }
-    .day-txt { color: var(--ink-secondary); }
-    .day-txt strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 13px; }
-
-    /* Relaxed Daily Itinerary & Meal Plan Cards */
-    .itin-stack { display: flex; flex-direction: column; gap: 10px; }
-    .itin-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .itin-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 13px;
-      background: var(--brand-light);
-      border-bottom: 1px solid #d2e2f1;
-    }
-    .itin-head h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--brand-deep); }
-    .itin-pill {
-      font-size: 10.8px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: var(--brand);
-      white-space: nowrap;
-    }
-    .itin-body { padding: 10px 13px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .itin-block { font-size: 12.4px; color: var(--ink-secondary); line-height: 1.56; }
-    .itin-block strong { color: var(--ink); }
-    .meal-box {
-      margin-top: 2px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: #faf6f1;
-      border: 1px solid #efe1d0;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 12.1px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-    .meal-title { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
-    .meal-row strong { color: var(--ink); }
-
-    /* Curated Coffee Shops Card */
-    .cafe-group-hd {
-      padding: 8px 13px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brand);
-    }
-    .cafe-group-hd:first-child { border-top: none; }
-    .cafe-item {
-      padding: 10px 13px;
-      border-bottom: 1px solid #eef2f6;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .cafe-item:last-child { border-bottom: none; }
-    .cafe-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .cafe-name { font-size: 13.2px; font-weight: 700; color: var(--ink); }
-    .cafe-rate {
-      font-size: 11.2px;
-      font-weight: 700;
-      color: #8a4f0a;
-      background: var(--warn-soft);
-      border: 1px solid var(--warn-border);
-      padding: 1px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .cafe-meta { font-size: 11.8px; color: var(--ink-secondary); line-height: 1.5; }
-    .cafe-link {
-      font-size: 11.6px;
-      font-weight: 700;
-      color: var(--brand);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      align-self: flex-start;
-    }
-
-    /* Backup Plans Stacked at Bottom */
+    /* Backup Plans */
     .backup-stack { display: flex; flex-direction: column; gap: 8px; }
     details.bk {
       background: var(--surface);
@@ -624,11 +140,12 @@
       gap: 10px;
     }
     details.bk summary::-webkit-details-marker { display: none; }
-    .bk-title { font-size: 13.5px; font-weight: 700; }
-    .bk-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 1px; }
-    .bk-price { font-size: 12px; font-weight: 700; color: var(--safe); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .bk-body { padding: 0 13px 12px; border-top: 1px solid #eef2f6; font-size: 12.3px; color: var(--ink-secondary); line-height: 1.55; }
-    .bk-body p { margin: 8px 0 0; }
+    .bk-title { font-size: 13.2px; font-weight: 700; color: var(--ink); }
+    .bk-sub { font-size: 11.4px; color: var(--ink-muted); margin-top: 1px; }
+    .bk-price { font-size: 11.6px; font-weight: 700; color: var(--safe); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bk-body { padding: 8px 13px 11px; border-top: 1px dashed #ebe3d6; font-size: 12.1px; color: var(--ink-secondary); line-height: 1.55; }
+    .bk-body p { margin: 0 0 6px; }
+    .bk-body p:last-child { margin: 0; }
 
     /* Sticky Bottom Bar */
     .bottom-bar {
@@ -639,7 +156,7 @@
       width: 100%;
       max-width: 520px;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(252, 250, 245, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       box-shadow: var(--shadow-float);
@@ -649,22 +166,18 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .bot-lbl { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .bot-lbl { font-size: 10.8px; color: var(--ink-muted); font-weight: 600; }
     .bot-nums { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
     .bot-total { font-size: 18px; font-weight: 700; color: var(--brand); }
-    .bot-per { font-size: 12.5px; font-weight: 700; color: var(--accent); }
-
+    .bot-per { font-size: 12.2px; font-weight: 700; color: var(--accent); }
     .bot-btn {
-      padding: 10px 15px;
+      padding: 9px 14px;
       border-radius: 999px;
-      border: none;
       background: var(--brand);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 12.5px;
+      color: #fffdf8;
+      font-size: 12.2px;
       font-weight: 700;
-      cursor: pointer;
+      text-decoration: none;
       white-space: nowrap;
     }
 
@@ -673,8 +186,8 @@
       left: 50%;
       bottom: 84px;
       transform: translateX(-50%) translateY(10px);
-      background: rgba(18, 33, 48, 0.92);
-      color: #ffffff;
+      background: rgba(24, 42, 46, 0.94);
+      color: #fffdf8;
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -685,26 +198,22 @@
       white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .tel { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-    .foot { font-size: 11px; color: var(--ink-muted); text-align: center; padding: 2px 4px 8px; line-height: 1.55; }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Compact Top Banner -->
+  <div class="shell has-bottom-bar">
     <header class="top-banner">
       <img src="./assets/hero-crater-lake.jpg" alt="Crater Lake" />
       <div class="top-inner">
         <div class="top-row">
-          <span class="top-kicker">12/30 – 1/2 · 3人（两女一男）· Crater Lake 跨年</span>
-          <button class="top-copy" type="button" id="btn-copy">复制明细</button>
+          <span class="top-kicker">12/30 – 1/2 · 3人 Crater Lake 跨年手帐</span>
+          <button class="top-copy" type="button" id="btn-copy">复制总账</button>
         </div>
-        <h1 class="top-title">行程总账 & 已确认订单</h1>
+        <h1 class="top-title">行程总账 &amp; 已确认订单</h1>
         <div class="top-summary">
-          <span class="top-total" id="top-total">$2,001.94</span>
-          <span class="top-per" id="top-per">人均 $667.31（含税）</span>
-          <span class="top-avail">✓ 4 项已全部确认</span>
+          <span class="top-total">$2,001.94</span>
+          <span class="top-per">人均 $667.31（含税）</span>
+          <span class="top-avail">✓ 4 项全确认</span>
         </div>
       </div>
     </header>
@@ -719,120 +228,159 @@
     </nav>
 
     <main class="content">
-      <!-- ENCRYPTED VAULT ENTRY RIGHT ON SCREEN 1 -->
-      <section class="vault-hero">
-        <div class="vault-hero-top">
-          <h2 class="vault-hero-title">🔒 官方付费凭证 & 电子票保险箱</h2>
-          <span class="vault-badge">AES-256 加密</span>
-        </div>
-        <p class="vault-hero-desc">
-          已收录 4 项正式订单的官方收据、确认号、木屋导航地址与 <strong>Amtrak 乘车扫码电子票（含原版 PDF）</strong>；为保护隐私，须输入同行口令在本地解锁查看。
-        </p>
-        <a class="vault-hero-btn" href="./tickets.html">
-          输入口令查看全部电子票与付费凭证 →
+      <!-- TWO VISUAL QUICK ENTRY CARDS -->
+      <section class="quick-pair">
+        <a class="q-tile vault" href="./tickets.html">
+          <div class="q-tile-top">
+            <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#ffd9a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="12" width="16" height="11" rx="2.5" fill="rgba(255,217,168,0.18)"/>
+              <path d="M9.5 12V9a4.5 4.5 0 0 1 9 0v3M14 16.5v2.5"/>
+            </svg>
+            <span class="stamp-pill" style="font-size:9.8px;">AES-256</span>
+          </div>
+          <strong>🔒 电子票与凭证</strong>
+          <span>输口令看 QR 车票、PDF 与 4 项确认单 →</span>
+        </a>
+
+        <a class="q-tile plan" href="./plan.html">
+          <div class="q-tile-top">
+            <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#c86432" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19l5.5-9 4 5.5 3-3.5L24 19" fill="#f7dec4"/>
+              <path d="M5 22c3-1.2 6 1.2 9 0s6 1.2 10 0" stroke="#1c4e5c"/>
+            </svg>
+            <span class="sec-tag accent" style="font-size:9.8px;">4天3晚</span>
+          </div>
+          <strong>🗺️ 行程与咖啡馆</strong>
+          <span>手绘每日节奏、三餐与高分咖啡地图 →</span>
         </a>
       </section>
 
-      <!-- SECTION 1: ALL 4 CONFIRMED BOOKINGS -->
+      <!-- CONFIRMED 4 BOOKINGS -->
       <section>
         <div class="sec-head">
           <h2 class="sec-title">已确认 4 大核心预订</h2>
-          <span class="sec-tag" style="background:var(--safe-soft); color:var(--safe);">2026-12-18 全部落袋</span>
+          <span class="sec-tag safe">12/18 全部落袋</span>
         </div>
 
-        <div class="order-list">
-          <!-- 1. Amtrak Train (CONFIRMED) -->
+        <div class="card-stack">
+          <!-- 1. Amtrak -->
           <article class="order-card done">
             <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num" style="background:var(--safe);">✓</span>
+              <div class="oc-left">
+                <span class="doodle-badge sm teal">
+                  <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="9" width="20" height="11" rx="3.5" fill="#d3e7ea"/>
+                    <path d="M8 13h3.5M14.5 13H18M4 17h20"/>
+                    <circle cx="9" cy="21" r="1.4" fill="#c86432"/><circle cx="19" cy="21" r="1.4" fill="#c86432"/>
+                  </svg>
+                </span>
                 <div>
-                  <h3 class="oc-title">火车票 · Amtrak 海岸星光号（3人往返 Flex）</h3>
-                  <p class="oc-sub">12/30 #11 9:55→21:58 · 1/2 #14 7:43→19:51 · SEA ↔ KFS</p>
+                  <h3 class="oc-title">Amtrak 海岸星光号（3人往返 Flex）</h3>
+                  <p class="oc-sub">12/30 #11 9:55→21:58 · 1/2 #14 7:43→19:51</p>
                 </div>
               </div>
               <div class="oc-right">
                 <div class="oc-price">$882.00</div>
-                <span class="oc-status">已出票</span>
+                <span class="oc-status">✓ 已出票</span>
               </div>
             </div>
-            <p class="oc-meta">已付含税（$294/人往返）· <span class="ok">Coach Flex 发车前免费改签 / 100% 退现金</span> · 须带与购票姓名一致的带照片 ID。</p>
-            <a class="order-cta outline" href="./tickets.html#amtrak">
-              🔒 查看电子票二维码、PDF 与收据 →
-            </a>
+            <div class="oc-foot">
+              <span class="oc-ok">发车前免费改 / 100% 退现金</span>
+              <a class="oc-go" href="./tickets.html#amtrak">🔒 扫码票 &amp; PDF →</a>
+            </div>
           </article>
 
-          <!-- 2. Airbnb Cabin (CONFIRMED) -->
+          <!-- 2. Airbnb -->
           <article class="order-card done">
             <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num" style="background:var(--safe);">✓</span>
+              <div class="oc-left">
+                <span class="doodle-badge sm warm">
+                  <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 14L14 6l9 8v9H5v-9z" fill="#f7dec4"/>
+                    <path d="M12 23v-5h4v5M18 9V6h2.5v4.5"/>
+                  </svg>
+                </span>
                 <div>
-                  <h3 class="oc-title">森林木屋 · Cozy in the Pines Ranch（2晚）</h3>
-                  <p class="oc-sub">12/31 15:00 后入住 – 1/2 10:00 前退房 · 3卧2卫单层平房</p>
+                  <h3 class="oc-title">森林木屋 · Cozy in the Pines Ranch</h3>
+                  <p class="oc-sub">12/31–1/2（2晚）· 3卧2卫平房 · 锁盒自助</p>
                 </div>
               </div>
               <div class="oc-right">
                 <div class="oc-price">$502.61</div>
-                <span class="oc-status">房东已确认</span>
+                <span class="oc-status">✓ 房东已确认</span>
               </div>
             </div>
-            <p class="oc-meta">已付含税（房费 $459 + 税 $43.61）· 锁盒自助入住 · <span class="ok">12/26 15:00 前全额免费退</span>。</p>
-            <a class="order-cta outline" href="./tickets.html#airbnb">
-              🔒 查看确认码、精确导航地址与收据 →
-            </a>
+            <div class="oc-foot">
+              <span class="oc-ok">12/26 15:00 前全额免费退</span>
+              <a class="oc-go" href="./tickets.html#airbnb">🔒 地址 &amp; 收据 →</a>
+            </div>
           </article>
 
-          <!-- 3. Night 1 Hotel (CONFIRMED) -->
+          <!-- 3. Hotel -->
           <article class="order-card done">
             <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num" style="background:var(--safe);">✓</span>
+              <div class="oc-left">
+                <span class="doodle-badge sm amber">
+                  <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 18h20v4H4zM6 18v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4M14 14h6a2 2 0 0 1 2 2v2" fill="#f6dfb8"/>
+                    <circle cx="9.5" cy="9" r="1.5" stroke="#c86432"/>
+                  </svg>
+                </span>
                 <div>
-                  <h3 class="oc-title">12/30 第 1 晚 · Fairfield Inn 万豪（2 间房）</h3>
-                  <p class="oc-sub">1 间 King ($152.20) + 1 间双 Queen ($163.16) · 24h 前台 · 含热早</p>
+                  <h3 class="oc-title">Fairfield Inn 万豪（12/30 第 1 晚 · 2间）</h3>
+                  <p class="oc-sub">1 King ($152.20) + 1 双Queen ($163.16) · 含热早</p>
                 </div>
               </div>
               <div class="oc-right">
                 <div class="oc-price">$315.36</div>
-                <span class="oc-status">两间均已确认</span>
+                <span class="oc-status">✓ 两间已确认</span>
               </div>
             </div>
-            <p class="oc-meta">Chase Travel 已付含税 · 距站 0.8 mi · <span class="ok">两间均 12/29 18:00 前免费退</span> · 12/30 火车上提前致电前台报备晚到留房。</p>
-            <a class="order-cta outline" href="./tickets.html#hotel">
-              🔒 查看两间确认号与 Chase 账单 →
-            </a>
+            <div class="oc-foot">
+              <span class="oc-ok">12/29 18:00 前免费退 · 24h 前台</span>
+              <a class="oc-go" href="./tickets.html#hotel">🔒 确认号 &amp; 账单 →</a>
+            </div>
           </article>
 
-          <!-- 4. Enterprise Car Rental (CONFIRMED) -->
+          <!-- 4. Car -->
           <article class="order-card done">
             <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num" style="background:var(--safe);">✓</span>
+              <div class="oc-left">
+                <span class="doodle-badge sm sage">
+                  <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 17l2-5.5A2 2 0 0 1 8.9 10h9.2a2 2 0 0 1 1.9 1.5L22 17v4H5v-4z" fill="#d8ece3"/>
+                    <circle cx="9" cy="21" r="1.8" fill="#fff"/><circle cx="18" cy="21" r="1.8" fill="#fff"/>
+                  </svg>
+                </span>
                 <div>
-                  <h3 class="oc-title">租车 · Enterprise Midsize SUV AWD（2天）</h3>
-                  <p class="oc-sub">1945 S 6th St · 12/31 9:00 取 → 1/2 8:00 还（6:25 投钥匙箱）</p>
+                  <h3 class="oc-title">Enterprise · Midsize SUV AWD（2天）</h3>
+                  <p class="oc-sub">12/31 9:00 取 → 1/2 8:00 还（6:25 投钥匙）</p>
                 </div>
               </div>
               <div class="oc-right">
                 <div class="oc-price">$301.97</div>
-                <span class="oc-status">已 $0 锁车</span>
+                <span class="oc-status">✓ $0 锁车</span>
               </div>
             </div>
-            <p class="oc-meta">Nissan Rogue AWD 同级 · 含 Enterprise Plus 95 折 (-$15.75) + 税费 $2.72 · <span class="ok">到店刷 CSP 付款、随时免费退</span>（不买门店险）。</p>
-            <a class="order-cta outline" href="./tickets.html#car">
-              🔒 查看租车确认号与门店详情 →
-            </a>
+            <div class="oc-foot">
+              <span class="oc-ok">含 95 折 · 到店刷 CSP · 随时退</span>
+              <a class="oc-go" href="./tickets.html#car">🔒 确认号 &amp; 门店 →</a>
+            </div>
           </article>
 
-          <!-- 5. Remaining Free Todo: Snowshoe Call -->
+          <!-- 5. Remaining Todo -->
           <article class="order-card urgent" data-done-card="snowshoe">
             <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num">待</span>
+              <div class="oc-left">
+                <span class="doodle-badge sm rose">
+                  <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#c86432" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 5v18M6.2 9.5l15.6 9M21.8 9.5l-15.6 9"/>
+                    <circle cx="14" cy="14" r="2.2" fill="#fbf0e6"/>
+                  </svg>
+                </span>
                 <div>
-                  <h3 class="oc-title">剩余待办 · 免费预约 Crater Lake 雪鞋徒步（3 人）</h3>
-                  <p class="oc-sub">12/31 或 1/1 12:30 出发 · 约 2 小时 · 雪鞋免费借</p>
+                  <h3 class="oc-title">剩余待办 · 免费预约雪鞋徒步（3人）</h3>
+                  <p class="oc-sub">12/31 或 1/1 12:30 出发 ~2h · 雪鞋免费借</p>
                 </div>
               </div>
               <div class="oc-right">
@@ -840,100 +388,80 @@
                 <label class="oc-done"><input type="checkbox" data-chk="snowshoe" />已约</label>
               </div>
             </div>
-            <p class="oc-meta">另附 12/30 出发当天 2 个顺手电话：① 给万豪前台（541-205-4800）报备晚到留房；② 给 Enterprise（541-850-9000）问次日 9:00 能否免费从酒店接人取车。</p>
-            <a class="order-cta soft" href="tel:5415943100">
-              点击拨打公园电话预约雪鞋：541-594-3100
-            </a>
+            <div class="oc-foot">
+              <span>12/30 顺手致电 <a class="tel" href="tel:5412054800">万豪</a> 报晚到 &amp; <a class="tel" href="tel:5418509000">Enterprise</a> 问接人</span>
+              <a class="oc-go" style="background:var(--safe-soft); color:var(--safe);" href="tel:5415943100">📞 541-594-3100</a>
+            </div>
           </article>
         </div>
       </section>
 
-      <!-- SECTION 2: TAX-INCLUDED TOTAL -->
+      <!-- TICKET-STUB TOTAL BILL -->
       <section>
         <div class="sec-head">
-          <h2 class="sec-title">最终含税实付总账</h2>
-          <span class="sec-tag">按实际确认单核对</span>
+          <h2 class="sec-title">含税实付总账</h2>
+          <span class="sec-tag">按确认单核对</span>
         </div>
-        <div class="total-card" id="total-card">
+        <div class="ticket-stub">
           <ul class="sum-list">
-            <li class="sum-row"><span>1. Amtrak 海岸星光号（3人往返 Flex）</span><strong>$882.00</strong></li>
-            <li class="sum-row"><span>2. 小木屋 Cozy in the Pines Ranch（2晚含税）</span><strong>$502.61</strong></li>
-            <li class="sum-row"><span>3. Fairfield Inn 万豪（1 King + 1 双 Queen 含税）</span><strong>$315.36</strong></li>
-            <li class="sum-row"><span>4. Enterprise Midsize SUV AWD（含 95 折，到店付）</span><strong>$301.97</strong></li>
+            <li class="sum-row"><span>1. Amtrak 火车往返（Flex 3人）</span><strong>$882.00</strong></li>
+            <li class="sum-row"><span>2. 森林木屋 Cozy in the Pines（2晚）</span><strong>$502.61</strong></li>
+            <li class="sum-row"><span>3. Fairfield 万豪（1 King + 1 双Queen）</span><strong>$315.36</strong></li>
+            <li class="sum-row"><span>4. Enterprise SUV AWD（到店付）</span><strong>$301.97</strong></li>
           </ul>
           <div class="sum-div"></div>
           <div class="sum-grand-row">
-            <span style="font-size:13.5px; font-weight:700;">三人含税总计</span>
+            <span style="font-size:13.2px; font-weight:700;">三人含税总计</span>
             <div><span class="sum-grand">$2,001.94</span> <span class="sum-per">· 人均 $667.31</span></div>
           </div>
-          <div class="sum-note">
-            ✓ 已线上实付 $1,699.97（人均 $566.66）+ 到店付租车 $301.97（人均 $100.66）· 万豪订单另享 CSP 账单返现资格 · 12/26 15:00 前退木屋、12/28 晚前退其余 3 项，全套可 $0 损失撤退。
+          <div class="washi-note sage" style="margin-top:9px; padding:8px 10px; font-size:11.6px;">
+            已线上付清 <strong>$1,699.97</strong>（人均 $566.66）+ 到店租车 <strong>$301.97</strong>（人均 $100.66）· 万豪另享 CSP 账单返现资格 · 12/26 15:00 前退木屋、12/28 晚前退其余 3 项均可 $0 撤退。
           </div>
         </div>
       </section>
 
-      <!-- QUICK JUMP TO DEDICATED ITINERARY TAB -->
-      <section>
-        <div class="order-card" style="border-color:#c3d8ec; background:#f8fbff;">
-          <div class="oc-top">
-            <div>
-              <h3 class="oc-title" style="color:var(--brand-deep);">📅 4 天松弛行程、每顿餐饮 &amp; 高分咖啡馆</h3>
-              <p class="oc-sub" style="margin-top:3px; color:var(--ink-secondary);">已单独整理在「行程」Tab：含每日三餐规划、Klamath Falls / 沿途 / 西雅图车站特色咖啡馆与 1/2 早起还车细表。</p>
-            </div>
-          </div>
-          <a class="order-cta" href="./plan.html">
-            前往「行程」Tab 查看完整安排与咖啡馆地图 →
-          </a>
-        </div>
-      </section>
-
-      <!-- BELOW THE FOLD: BACKUPS -->
+      <!-- BACKUP PLANS -->
       <div class="divider-label">坏天气备选方案（仅极端天气启用）</div>
 
-      <!-- SECTION 5: BACKUP PLANS AT THE BOTTOM -->
       <section>
-        <div class="sec-head">
-          <h2 class="sec-title">Backup Plans（坏天气备用）</h2>
-          <span class="sec-tag">点开查看 · 均无需加签</span>
-        </div>
         <div class="backup-stack">
           <details class="bk">
             <summary>
               <div>
-                <div class="bk-title">现地兜底 · 人已到 Klamath Falls 但山上白屏/封路</div>
-                <div class="bk-sub">南下 1h 加州雨影区 · 55°F 恒温熔岩洞 + 越冬白头鹰</div>
+                <div class="bk-title">现地兜底 · 已到当地但山上白屏/封路</div>
+                <div class="bk-sub">南下 1h 加州雨影区 · 55°F 熔岩洞 + 白头鹰</div>
               </div>
               <span class="bk-price">车已在手</span>
             </summary>
             <div class="bk-body">
-              <p><strong>首选 Lava Beds + Tule Lake：</strong>南下 ~1h 海拔低多晴天，熔岩洞全年恒温 55°F 无视外头风雪（先在 Visitor Center 9:30–16:30 拿免费 cave permit，元旦开门，带手电）；顺路车览 Tule Lake / Lower Klamath NWR 看越冬白头鹰。</p>
-              <p><strong>次选：</strong>路况好可西行 1h15 去 Ashland 吃跨年晚餐（大雪避开 OR-140），或北上 US-97 ~2h 去 Bend 晒太阳喝精酿。</p>
+              <p><strong>首选 Lava Beds + Tule Lake：</strong>南下 ~1h 多晴天，熔岩洞全年恒温 55°F（元旦开门，先领免费 permit + 带手电），顺路看越冬白头鹰。</p>
+              <p><strong>次选：</strong>路况好可西去 Ashland 1h15（大雪避开 OR-140），或北上 Bend 2h 喝精酿。</p>
             </div>
           </details>
 
           <details class="bk">
             <summary>
               <div>
-                <div class="bk-title">备选 1 · 波特兰慢跨年（最省心 · 零雪山）</div>
-                <div class="bk-sub">I-5 开车 3h · 泡汤 + Powell's 书店 + 免税逛吃</div>
+                <div class="bk-title">备选 1 · 波特兰慢跨年（零雪山）</div>
+                <div class="bk-sub">I-5 开车 3h · 泡汤 + Powell's 书店 + 免税</div>
               </div>
               <span class="bk-price">人均 ~$300</span>
             </summary>
             <div class="bk-body">
-              <p>全程海平面无雪山、下雨照样好玩：Powell's 书店 + 0% 消费税购物 + 提前预约 McMenamins Kennedy School/Edgefield 或 Knot Springs 户外热池；放晴沿 I-84 开 45m 看 Multnomah Falls。3 人估算 ~$900（油停 $90 + 3晚住宿 $660 + 泡汤 $150）。</p>
+              <p>全程海平面、下雨照样好玩：预约 McMenamins / Knot Springs 户外热池 + 逛免税店与书店，晴天加 Multnomah Falls（3 人约 $900）。</p>
             </div>
           </details>
 
           <details class="bk">
             <summary>
               <div>
-                <div class="bk-title">备选 2 · Port Townsend 雨影区海湾（最近）</div>
-                <div class="bk-sub">自驾 2h · 奥运山雨影区少雨 + 12/31 小镇灯笼烟花</div>
+                <div class="bk-title">备选 2 · Port Townsend 雨影区海湾</div>
+                <div class="bk-sub">自驾 2h15m · 奥运山雨影区少雨 + 跨年灯笼烟花</div>
               </div>
               <span class="bk-price">人均 ~$270</span>
             </summary>
             <div class="bk-body">
-              <p>绕塔科马大桥约 2h15m（免等渡轮、零雪山）。地处奥林匹克雨影区晴天率远高于西雅图；逛维多利亚老街 + Fort Worden 灯塔 + 12/31 傍晚 First Night 灯笼游行烟花 + 1/1 走 Dungeness Spit。3 人估算 ~$810（油桥 $60 + 3晚海湾小屋 $690 + 活动 $60）。</p>
+              <p>绕塔科马大桥免等渡轮：维多利亚老街 + Fort Worden 灯塔 + 12/31 傍晚 First Night 灯笼游行烟花 + 1/1 Dungeness Spit（3 人约 $810）。</p>
             </div>
           </details>
 
@@ -941,32 +469,31 @@
             <summary>
               <div>
                 <div class="bk-title">备选 3 · 俄勒冈北海岸 Astoria / Cannon Beach</div>
-                <div class="bk-sub">走 US-30 海平面 ~3.5h · 壁炉木屋听海 + 免税</div>
+                <div class="bk-sub">走 US-30 海平面 ~3.5h · 壁炉木屋听海</div>
               </div>
               <span class="bk-price">人均 ~$283</span>
             </summary>
             <div class="bk-body">
-              <p>走 I-5 转 US-30（避开翻山 US-26），住带壁炉木屋听浪看 Haystack Rock、逛 Astoria 精酿与海事博物馆。3 人估算 ~$850（油 $85 + 3晚海景屋 $720 + 门票 $45）。</p>
+              <p>走 I-5 转 US-30 避开翻山雪道，住海边壁炉木屋看 Haystack Rock、逛 Astoria 精酿与海事博物馆（3 人约 $850）。</p>
             </div>
           </details>
         </div>
       </section>
 
       <div class="foot">
-        全部 4 项均按 2026-12-18 实际确认单核对 · 不含餐饮、油费及当地短途打车 · 电子票与确认号已加密存放在「🔒 票据」页。
+        全部 4 项已于 2026-12-18 按实际确认单核对 · 不含餐油与当地短途打车。
       </div>
     </main>
 
-    <!-- Sticky Bottom Bar -->
     <div class="bottom-bar">
       <div>
-        <div class="bot-lbl">4 项含税实付合计（3人）</div>
+        <div class="bot-lbl">4 项含税实付（3人）</div>
         <div class="bot-nums">
-          <span class="bot-total" id="bot-total">$2,001.94</span>
-          <span class="bot-per" id="bot-per">人均 $667.31</span>
+          <span class="bot-total">$2,001.94</span>
+          <span class="bot-per">人均 $667.31</span>
         </div>
       </div>
-      <a class="bot-btn" href="./tickets.html" style="text-decoration:none;">🔒 看电子票</a>
+      <a class="bot-btn" href="./tickets.html">🔒 打开票据</a>
     </div>
   </div>
 
@@ -1006,7 +533,6 @@
         "3. Fairfield Inn 万豪（1 King + 1 双 Queen）：$315.36（已付）",
         "4. Enterprise Midsize SUV AWD（2天含95折）：$301.97（到店付）",
         "三人含税总计：$2,001.94 ｜ 人均：$667.31（不含餐油）",
-        "已线上付清：$1,699.97（人均 $566.66）｜ 到店租车：$301.97（人均 $100.66）",
         "退改线：木屋 12/26 15:00 前免费退；酒店/火车/租车 12/28 晚前免费退"
       ].join("\n");
       try { await navigator.clipboard.writeText(txt); }

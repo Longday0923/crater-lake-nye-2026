@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>装备清单 · Crater Lake 跨年指南</title>
+  <title>装备打包清单 · Crater Lake 跨年手帐</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
@@ -21,7 +21,7 @@
     }
     .prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
     .prog-reset {
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -34,21 +34,22 @@
     .prog-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
     .prog-fill { height: 100%; background: var(--safe); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
 
-    .pack-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .pack-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
     .pack-item {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 12.8px;
+      font-size: 12.4px;
       color: var(--ink-secondary);
       cursor: pointer;
-      padding: 5px 0;
-      border-bottom: 1px solid #f1f4f8;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ebe3d6;
+      line-height: 1.48;
     }
     .pack-item:last-child { border-bottom: none; padding-bottom: 0; }
     .pack-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--safe); flex-shrink: 0; cursor: pointer; }
-    .pack-item strong { color: var(--ink); }
-    .pack-item.checked { opacity: 0.56; }
+    .pack-item strong { color: var(--ink); font-size: 12.8px; }
+    .pack-item.checked { opacity: 0.52; }
     .pack-item.checked span { text-decoration: line-through; }
   </style>
 </head>
@@ -57,9 +58,12 @@
     <header class="top-banner">
       <img src="./assets/hero-port-townsend.jpg" alt="冬日装备清单" />
       <div class="top-inner">
-        <span class="top-kicker">12/30 – 1/2 · 4天3晚冬日火车 + 雪鞋 + 木屋</span>
-        <h1 class="top-title">推荐携带装备清单</h1>
-        <p class="top-desc">可直接逐项打钩（保存在本机浏览器），结合木屋烘干机、慢 Wi-Fi、冷地砖与熔岩洞专门定制。</p>
+        <div class="top-row">
+          <span class="top-kicker">PACKING CHECKLIST · 32 ITEMS</span>
+          <span class="stamp-pill">可打钩保存</span>
+        </div>
+        <h1 class="top-title">4 天 3 晚打包手帐清单</h1>
+        <p class="top-desc">勾选保存在本机浏览器 · 结合木屋烘干机、冷地砖、雪鞋与熔岩洞定制。</p>
       </div>
     </header>
 
@@ -73,10 +77,15 @@
     </nav>
 
     <main class="content">
+      <!-- Luggage Tip Note -->
+      <div class="washi-note teal">
+        <strong>🧳 行李最优组合：</strong>每人 <strong>20 寸登机箱 + 1 个双肩包</strong>（拉杆箱放火车一楼行李架不扛楼梯；Midsize SUV 后备箱轻松塞 3 箱 + 食材；雪靴羽绒服直接穿身上，木屋配洗烘机不必带大箱）。
+      </div>
+
       <!-- Progress Bar -->
       <div class="prog-card">
         <div class="prog-top">
-          <span id="prog-text">已打包 0 / 0 项</span>
+          <span id="prog-text">已打包 0 / 32 项</span>
           <button type="button" class="prog-reset" id="btn-reset">清空勾选</button>
         </div>
         <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
@@ -85,74 +94,86 @@
       <div id="gear-groups" class="card-stack"></div>
 
       <div class="foot">
-        行李建议：每人 <strong>20 寸登机箱 + 1 个随身双肩包</strong>（火车拉杆箱放一楼大行李架不用扛上二楼，Midsize SUV AWD 后备箱也能轻松塞下 3 箱 + 跨年食材）；木屋配室内洗烘机，不必塞大箱。<br />
-        返回 <a class="tel" href="./index.html">行程总账</a> · 查看 <a class="tel" href="./tickets.html">🔒 加密票据</a> · 查看 <a class="tel" href="./fun.html">游玩攻略</a> · 查看 <a class="tel" href="./safety.html">安全应急</a>
+        返回 <a class="tel" href="./index.html">总账</a> · <a class="tel" href="./plan.html">行程</a> · <a class="tel" href="./tickets.html">🔒票据</a> · <a class="tel" href="./fun.html">攻略</a> · <a class="tel" href="./safety.html">安全</a>
       </div>
     </main>
   </div>
 
   <script>
+    const ICONS = {
+      wear: `<span class="doodle-badge sm warm"><svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l5 3 5-3 4 4-3 3v10H8V13l-3-3 4-4z" fill="#f7dec4"/><path d="M14 9v14" stroke="#c86432"/></svg></span>`,
+      train: `<span class="doodle-badge sm teal"><svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="20" height="11" rx="3.5" fill="#d3e7ea"/><path d="M8 13h4M15 13h4M4 17h20"/><circle cx="9" cy="21" r="1.4" fill="#c86432"/><circle cx="19" cy="21" r="1.4" fill="#c86432"/></svg></span>`,
+      cabin: `<span class="doodle-badge sm amber"><svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L14 6l9 8v9H5v-9z" fill="#f6dfb8"/><path d="M12 23v-5h4v5"/></svg></span>`,
+      cam: `<span class="doodle-badge sm sage"><svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="20" height="13" rx="3" fill="#d8ece3"/><path d="M10 9l1.5-3h5L18 9"/><circle cx="14" cy="15.5" r="3.2" fill="#fff"/></svg></span>`,
+      id: `<span class="doodle-badge sm rose"><svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="20" height="14" rx="2.5" fill="#fceeed"/><circle cx="10" cy="13.5" r="2" stroke="#c86432"/><path d="M15 12h6M15 15.5h4"/></svg></span>`
+    };
+
     const GROUPS = [
       {
-        title: "1. 身上穿着（洋葱分层法 · 火车暖气 ↔ 山顶 -10°C）",
+        icon: "wear",
+        title: "1. 身上穿着（洋葱分层法）",
         tag: "重中之重",
         items: [
-          { id: "g1", b: "美利奴羊毛 / 速干保暖内衣裤（2 套）", d: "穿脱方便，雪鞋出汗不发冷，千万别穿纯棉打底。" },
-          { id: "g2", b: "抓绒衣 / 轻薄羽绒中层（1–2 件）", d: "火车车厢暖气很足，脱掉外层单穿中层最舒服。" },
-          { id: "g3", b: "防风防水硬壳冲锋衣 / 厚羽绒服", d: "Crater Lake 山顶风大极冷；拍照选亮色（红/橙/姜黄/宝蓝）极出片！" },
-          { id: "g4", b: "防水雪裤 或 防风加绒冲锋裤", d: "走深雪和坐雪地拍湖必备，牛仔裤一沾雪就冻透。" },
-          { id: "g5", b: "防水高帮雪地靴 / 徒步靴（关键！）", d: "穿雪鞋绑带必须是防水硬挺高帮鞋，千万别穿网面运动鞋。" },
-          { id: "g6", b: "厚羊毛袜（3–4 双）", d: "多带两双防鞋袜进雪打湿后替换。" },
-          { id: "g7", b: "防水滑雪手套 + 轻薄触屏内手套", d: "外层防雪，内层戴着调相机和刷手机不冻手。" },
-          { id: "g8", b: "毛线帽 / 护耳 + 魔术头巾 / 围巾", d: "山顶寒风直吹耳朵，帽子和护脸非常关键。" },
-          { id: "g9", b: "防雪盲墨镜（偏光最佳）", d: "晴天高海拔雪面反射极刺眼，必须带。" }
+          { id: "g1", b: "美利奴羊毛 / 速干保暖内衣裤（2 套）", d: "雪鞋出汗不发冷，别穿纯棉打底。" },
+          { id: "g2", b: "抓绒衣 / 轻薄羽绒中层（1–2 件）", d: "火车车厢暖气足，脱外套单穿最舒服。" },
+          { id: "g3", b: "防风防水硬壳冲锋衣 / 厚羽绒服", d: "山顶风极冷；亮色（红/橙/姜黄/宝蓝）最出片。" },
+          { id: "g4", b: "防水雪裤 / 防风加绒冲锋裤", d: "走深雪与坐雪地拍湖必备，牛仔裤易冻透。" },
+          { id: "g5", b: "防水高帮雪地靴 / 徒步靴", d: "绑雪鞋必须穿防水硬挺高帮鞋，别穿网面鞋。" },
+          { id: "g6", b: "厚羊毛袜（3–4 双）", d: "多带两双防进雪打湿替换。" },
+          { id: "g7", b: "防水滑雪手套 + 轻薄触屏内手套", d: "外层防雪，内层调相机刷手机不冻手。" },
+          { id: "g8", b: "毛线帽 / 护耳 + 魔术头巾 / 围巾", d: "山顶寒风直吹耳朵必备。" },
+          { id: "g9", b: "防雪盲偏光墨镜", d: "晴天高海拔雪面反光极刺眼。" }
         ]
       },
       {
-        title: "2. 海岸星光号 12h 随身背包（直接带上座位）",
+        icon: "train",
+        title: "2. 火车 12h 随身背包",
         tag: "长途舒适",
         items: [
-          { id: "g10", b: "U 型充气颈枕 + 眼罩 + 降噪耳机/耳塞", d: "往返各 12 小时，睡午觉与隔音神器。" },
-          { id: "g11", b: "保温杯 + 润唇膏 + 护手霜", d: "冬季车厢非常干燥，多喝热水护嗓子。" },
-          { id: "g12", b: "宽松棉袜 / 便携软底拖鞋", d: "火车上脱掉沉重雪靴放松双脚。" },
-          { id: "g13", b: "充电宝 + 1.5–2 米长数据线", d: "座位靠窗有电源插座，但长线方便在桌板刷剧。" },
-          { id: "g14", b: "离线下载好的电影、播客、歌单与海龟汤题库", d: "山谷段无手机信号且车上无 Wi-Fi，提前缓存！" },
-          { id: "g15", b: "火车水果、坚果、小零食", d: "比餐车性价比高，随时补能量。" }
+          { id: "g10", b: "充气颈枕 + 眼罩 + 降噪耳机", d: "往返各 12h 补觉隔音神器。" },
+          { id: "g11", b: "保温杯 + 润唇膏 + 护手霜", d: "冬季车厢干燥，多喝热水护嗓。" },
+          { id: "g12", b: "宽松棉袜 / 便携软底拖鞋", d: "车上脱掉雪靴放松双脚。" },
+          { id: "g13", b: "充电宝 + 1.5–2 米长数据线", d: "靠窗有插座，长线方便桌板充电。" },
+          { id: "g14", b: "离线电影、歌单与海龟汤题库", d: "山谷段无信号且车上无 Wi-Fi。" },
+          { id: "g15", b: "水果、坚果、小零食", d: "随时补能量，比餐车划算。" }
         ]
       },
       {
-        title: "3. Cozy in the Pines Ranch 木屋 & 跨年专属",
-        tag: "按实评定制",
+        icon: "cabin",
+        title: "3. 木屋 & 跨年专属",
+        tag: "实评定制",
         items: [
-          { id: "g16", b: "室内厚底保暖拖鞋（每人一双！）", d: "多位冬季住客专门提醒：木屋厨房地砖很凉，带拖鞋幸福感翻倍。" },
-          { id: "g17", b: "暖黄电池/USB 小串灯（1–2 条）", d: "客厅壁炉不能点明火，挂串灯拍跨年氛围照超绝。" },
-          { id: "g18", b: "中式火锅底料、蘸料、香料包（热红酒肉桂/丁香）", d: "提前在西雅图买好带走，Klamath Falls 小城买不到。" },
-          { id: "g19", b: "扑克牌 1–2 副 + 口袋桌游（UNO / 爆炸猫）", d: "火车上和跨年夜三人消磨时间主力。" },
-          { id: "g20", b: "换洗衣物 & 个人洗护护肤品", d: "木屋有洗衣烘干机和基础沐浴露，衣服不用超量带。" }
+          { id: "g16", b: "室内厚底保暖拖鞋（每人 1 双）", d: "多位冬客提醒厨房地砖很凉，幸福感翻倍。" },
+          { id: "g17", b: "暖黄电池/USB 小串灯（1–2 条）", d: "壁炉不能点明火，挂串灯拍跨年照极暖。" },
+          { id: "g18", b: "火锅底料、蘸料、热红酒香料包", d: "西雅图提前买好，当地小城买不到。" },
+          { id: "g19", b: "扑克牌 1–2 副 + 口袋桌游（UNO/爆炸猫）", d: "火车和跨年夜三人娱乐主力。" },
+          { id: "g20", b: "换洗衣物 & 个人洗护", d: "木屋带洗烘机，衣物不用超量带。" }
         ]
       },
       {
-        title: "4. 雪地行车、洞穴与摄影包",
+        icon: "cam",
+        title: "4. 雪地行车、洞穴与摄影",
         tag: "安全 + 出片",
         items: [
-          { id: "g21", b: "雪地作业防水手套 + 大塑料袋（车用应急）", d: "不用背雪袜上火车：12/31 取车后可顺路去当地 Les Schwab 按胎号买未拆封雪袜/雪链备着（不用拿回西雅图全额退）。" },
-          { id: "g22", b: "强光头灯 / 手电筒（至少 2 支 + 备用电池）", d: "Lava Beds 钻黑洞刚需，且 1/2 清晨 5:30 装行李照明必备！" },
-          { id: "g23", b: "相机 + 广角/中长焦 + CPL 偏振镜（柔光镜留夜拍用）", d: "CPL 削雪面/湖面/车窗反光必备；柔光镜只适合室内暖光或人像，拍蓝湖雪景不要挂。" },
-          { id: "g24", b: "相机备用电池（至少 2 块）+ 大号密封袋 + 镜头布", d: "低温极费电，备电贴身放内兜；进暖气屋前装密封袋防镜头结露。" },
-          { id: "g25", b: "轻便三脚架（选带）", d: "Chiloquin 晴夜光污染极低，拍冬季星空与三人跨年合影神器。" },
-          { id: "g26", b: "暖宝宝（足贴 + 贴手/贴手机背面防关机）", d: "零下拍湖时手机容易瞬间掉电，背面贴一片超稳。" }
+          { id: "g21", b: "防水作业手套 + 大塑料袋（车用应急）", d: "不用背雪袜：12/31 可在当地 Les Schwab 买未拆封备用（不用回西雅图全额退）。" },
+          { id: "g22", b: "强光头灯 / 手电筒（至少 2 支 + 电池）", d: "Lava Beds 钻黑洞 & 1/2 清晨 5:30 装行李刚需。" },
+          { id: "g23", b: "相机 + 广角/长焦 + CPL 偏振镜", d: "CPL 削雪面/湖面/车窗反光；柔光镜留室内夜拍用。" },
+          { id: "g24", b: "备用电池（≥2 块）+ 大密封袋 + 镜头布", d: "备电贴身放；进暖气屋前装密封袋防结露。" },
+          { id: "g25", b: "轻便三脚架（选带）", d: "Chiloquin 晴夜拍猎户座星空与三人跨年合影。" },
+          { id: "g26", b: "暖宝宝（足贴 + 贴手机背防关机）", d: "零下拍湖防手机瞬间掉电。" }
         ]
       },
       {
-        title: "5. 证件、卡证与应急必备",
+        icon: "id",
+        title: "5. 证件、卡证与应急",
         tag: "出门前复核",
         items: [
-          { id: "g27", b: "所有驾驶人的美国驾照原件", d: "取车和轮换开车必查原件（不认电子照片）。" },
-          { id: "g28", b: "带 Primary CDW 的信用卡原件（如 Chase Sapphire）", d: "Enterprise 柜台刷押金和全额结账必须刷这张卡才能激活免费车损险！" },
-          { id: "g29", b: "私家车险电子保单截图（确认 Liability 保额）", d: "用于证明已有三责险覆盖租车。" },
-          { id: "g30", b: "国家公园年票 America the Beautiful Pass（如有）", d: "进 Crater Lake 和 Lava Beds 均可直接免门票。" },
-          { id: "g31", b: "手机提前下载好离线地图（Google Maps）", d: "框选 Klamath Falls – Chiloquin – Crater Lake – Lava Beds 整片区。" },
-          { id: "g32", b: "常备药（退烧止痛、肠胃药、晕车/感冒药、创可贴）", d: "Chiloquin 郊外夜间 15 分钟内无药店。" }
+          { id: "g27", b: "所有驾驶人美国驾照原件（+ 乘车 ID）", d: "取车和坐火车均查原件，不认照片。" },
+          { id: "g28", b: "Chase Sapphire 信用卡原件", d: "Enterprise 押金与结账刷此卡激活 Primary CDW。" },
+          { id: "g29", b: "私家车险电子保单截图", d: "确认 Liability 保额并备查。" },
+          { id: "g30", b: "国家公园年票（如有）", d: "Crater Lake 与 Lava Beds 均可免门票。" },
+          { id: "g31", b: "提前下载 Google Maps 离线地图", d: "框选 Klamath Falls – Chiloquin – Crater Lake – Lava Beds。" },
+          { id: "g32", b: "常备药（退烧止痛、肠胃、晕车、创可贴）", d: "郊外夜间 15 分钟内无药店。" }
         ]
       }
     ];
@@ -182,8 +203,11 @@
         }).join("");
         return `
           <article class="card">
-            <div class="sec-head" style="margin-bottom:4px;">
-              <h3 style="margin:0;">${g.title}</h3>
+            <div class="card-head-row" style="justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                ${ICONS[g.icon] || ""}
+                <h3>${g.title}</h3>
+              </div>
               <span class="sec-tag">${g.tag}</span>
             </div>
             <div class="pack-list">${rows}</div>

@@ -3,48 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>电子票与付费凭证（加密） · Crater Lake 跨年</title>
+  <title>🔒 电子票与凭证 · Crater Lake 跨年手帐</title>
   <meta name="description" content="Crater Lake 跨年行程 4 项已确认订单的官方付费凭证与 Amtrak 电子票（AES-256-GCM 本地加密）" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./shared.css" />
   <style>
-    .lock-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 16px;
-      box-shadow: var(--shadow);
+    .lock-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .lock-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--brand-light);
-      color: var(--brand);
+    .lock-head {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 22px;
+      gap: 11px;
     }
 
     .lock-title {
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       margin: 0;
+      color: var(--ink);
     }
 
-    .lock-desc {
-      font-size: 12.6px;
-      color: var(--ink-secondary);
-      margin: 0;
-      line-height: 1.58;
+    .lock-sub {
+      font-size: 11.6px;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
     }
 
     .pass-wrap {
@@ -57,23 +46,23 @@
       flex: 1;
       min-width: 0;
       padding: 11px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink);
-      background: #ffffff;
+      background: #fffdf9;
       outline: none;
     }
 
     .pass-input:focus {
       border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(18, 58, 90, 0.12);
+      box-shadow: 0 0 0 3px rgba(28, 78, 92, 0.12);
     }
 
     .pass-toggle {
       padding: 0 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
       color: var(--ink-secondary);
@@ -90,14 +79,12 @@
       border-radius: 11px;
       border: none;
       background: var(--brand);
-      color: #ffffff;
+      color: #fffdf8;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.8px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-
     .unlock-btn:hover { background: var(--brand-deep); }
     .unlock-btn:disabled { opacity: 0.65; cursor: wait; }
 
@@ -105,7 +92,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
+      font-size: 11.8px;
       color: var(--ink-muted);
       cursor: pointer;
     }
@@ -123,15 +110,6 @@
     }
     .lock-err.show { display: block; }
 
-    .sec-note {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      font-size: 11.8px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
-
     /* Unlocked UI */
     .vault-hidden { display: none; }
 
@@ -142,50 +120,30 @@
       gap: 8px;
       flex-wrap: wrap;
       background: var(--safe-soft);
-      border: 1px solid var(--safe-border);
+      border: 1px dashed var(--safe-border);
       border-radius: var(--radius);
       padding: 10px 13px;
     }
-    .vault-bar-txt { font-size: 12.2px; color: var(--safe); font-weight: 700; }
+    .vault-bar-txt { font-size: 12px; color: var(--safe); font-weight: 700; }
     .vault-bar-btns { display: flex; gap: 6px; }
     .mini-btn {
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--safe-border);
       background: #ffffff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11.4px;
       font-weight: 700;
       cursor: pointer;
     }
     .mini-btn.lock { color: var(--danger); border-color: var(--danger-border); }
 
-    .bill-card {
-      background: var(--surface);
-      border: 1.5px solid var(--brand);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-    .bill-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .bill-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .bill-total { font-size: 22px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
     .bill-per { font-size: 13.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .bill-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 6px; line-height: 1.55; }
-    .bill-travelers {
-      margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: var(--surface-soft);
-      font-size: 12px;
-      color: var(--ink);
-    }
+    .bill-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 6px; line-height: 1.54; }
+    .bill-travelers { margin-top: 8px; padding: 7px 10px; border-radius: 9px; background: var(--surface-paper); border: 1px dashed var(--border-dash); font-size: 12px; color: var(--ink); }
 
     .ticket-card {
       background: var(--surface);
@@ -199,14 +157,9 @@
       scroll-margin-top: 58px;
     }
 
-    .tk-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .tk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .tk-cat { font-size: 11px; font-weight: 700; color: var(--safe); }
-    .tk-title { font-family: var(--serif); font-size: 16px; font-weight: 700; margin: 2px 0 0; line-height: 1.3; }
+    .tk-title { font-family: var(--serif); font-size: 15.5px; font-weight: 700; margin: 2px 0 0; line-height: 1.3; }
     .tk-price-box { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .tk-price { font-size: 17px; font-weight: 700; color: var(--brand); }
     .tk-per { font-size: 11px; color: var(--ink-muted); }
@@ -220,9 +173,9 @@
       padding: 8px 11px;
       border-radius: 10px;
       background: var(--brand-light);
-      border: 1px solid #c9dff2;
+      border: 1px dashed var(--brand-border);
     }
-    .code-lbl { font-size: 11.2px; color: var(--ink-secondary); display: block; }
+    .code-lbl { font-size: 11px; color: var(--ink-secondary); display: block; }
     .code-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 14.5px;
@@ -235,33 +188,21 @@
       border-radius: 8px;
       border: none;
       background: var(--brand);
-      color: #ffffff;
+      color: #fffdf8;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11.4px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .tk-dl { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.4px; }
-    .tk-row {
-      display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #f0f3f7;
-    }
+    .tk-dl { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.2px; }
+    .tk-row { display: grid; grid-template-columns: 70px 1fr; gap: 8px; padding-bottom: 6px; border-bottom: 1px dashed #ebe3d6; }
     .tk-row:last-child { border-bottom: none; padding-bottom: 0; }
     .tk-k { font-weight: 700; color: var(--ink-muted); }
     .tk-v { color: var(--ink); word-break: break-word; }
 
-    .tk-pay {
-      font-size: 11.8px;
-      color: var(--ink-secondary);
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: var(--surface-soft);
-    }
+    .tk-pay { font-size: 11.6px; color: var(--ink-secondary); padding: 7px 10px; border-radius: 9px; background: var(--surface-paper); }
 
     .tk-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .tk-act-btn {
@@ -269,30 +210,22 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      flex: 1 1 180px;
+      flex: 1 1 170px;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--brand);
       background: var(--brand);
-      color: #ffffff;
+      color: #fffdf8;
       text-decoration: none;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12.4px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
     }
-    .tk-act-btn.outline {
-      background: #ffffff;
-      color: var(--brand);
-    }
+    .tk-act-btn.outline { background: var(--surface-paper); color: var(--brand); }
 
-    .doc-box {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      overflow: hidden;
-      background: #fafcfe;
-    }
+    .doc-box { border: 1px solid var(--border); border-radius: 11px; overflow: hidden; background: var(--surface-paper); }
     .doc-box summary {
       list-style: none;
       padding: 10px 12px;
@@ -301,99 +234,32 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 12.6px;
+      font-size: 12.4px;
       font-weight: 700;
       color: var(--brand);
     }
     .doc-box summary::-webkit-details-marker { display: none; }
-    .doc-hint { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
-    .doc-body {
-      padding: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: #ffffff;
-    }
-    .doc-cap { font-size: 11.5px; color: var(--ink-muted); margin: 0; }
-    .doc-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: zoom-in;
-      background: #ffffff;
-    }
-    .doc-zoom-btn {
-      align-self: flex-end;
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--brand);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .doc-hint { font-size: 10.8px; color: var(--ink-muted); font-weight: 500; }
+    .doc-body { padding: 10px; border-top: 1px dashed var(--border-dash); display: flex; flex-direction: column; gap: 8px; background: #ffffff; }
+    .doc-cap { font-size: 11.4px; color: var(--ink-muted); margin: 0; }
+    .doc-img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); cursor: zoom-in; background: #ffffff; }
+    .doc-zoom-btn { align-self: flex-end; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--brand); font-family: inherit; font-size: 11.4px; font-weight: 700; cursor: pointer; }
 
-    /* Fullscreen Lightbox for Mobile QR Scanning & Receipt Reading */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(11, 22, 34, 0.94);
-      display: none;
-      flex-direction: column;
-    }
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(14, 28, 32, 0.94); display: none; flex-direction: column; }
     .lightbox.open { display: flex; }
-    .lb-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      color: #ffffff;
-      background: rgba(0, 0, 0, 0.45);
-    }
+    .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; color: #fffdf8; background: rgba(0, 0, 0, 0.45); }
     .lb-title { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lb-close {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .lb-scroll {
-      flex: 1;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    .lb-img {
-      width: 100%;
-      max-width: 780px;
-      height: auto;
-      border-radius: 8px;
-      background: #ffffff;
-    }
+    .lb-close { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.14); color: #fffdf8; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .lb-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: flex; justify-content: center; align-items: flex-start; }
+    .lb-img { width: 100%; max-width: 780px; height: auto; border-radius: 8px; background: #ffffff; }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%) translateY(10px);
-      background: rgba(18, 33, 48, 0.92);
-      color: #ffffff;
+      background: rgba(24, 42, 46, 0.94);
+      color: #fffdf8;
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -411,9 +277,12 @@
     <header class="top-banner">
       <img src="./assets/hero-crater-lake.jpg" alt="Crater Lake" />
       <div class="top-inner">
-        <span class="top-kicker">12/30 – 1/2 · 仅限同行 3 人查阅</span>
-        <h1 class="top-title">🔒 电子票与官方付费凭证</h1>
-        <p class="top-desc">含 Amtrak 乘车二维码 PDF、4 项官方确认单与发票明细；AES-256-GCM 本地加密，输入口令即可查看。</p>
+        <div class="top-row">
+          <span class="top-kicker">ENCRYPTED TICKET POUCH</span>
+          <span class="stamp-pill">AES-256-GCM</span>
+        </div>
+        <h1 class="top-title">🔒 电子票与官方凭证夹</h1>
+        <p class="top-desc">含 Amtrak 扫码电子票 PDF 与 4 项官方确认收据 · 仅在本地浏览器解密。</p>
       </div>
     </header>
 
@@ -429,12 +298,19 @@
     <main class="content">
       <!-- LOCK SCREEN -->
       <section id="lock-screen">
-        <form class="lock-card" id="unlock-form">
-          <div class="lock-icon">🔐</div>
-          <h2 class="lock-title">输入同行口令解锁票据</h2>
-          <p class="lock-desc">
-            为防止公开网页泄露确认号、电子票二维码和个人订单隐私，全部 4 份官方发票与电子票均已通过 <strong>PBKDF2-SHA256 + AES-256-GCM</strong> 加密。解密全程在你当前设备的浏览器内离线完成，不会上传口令。
-          </p>
+        <form class="ticket-stub lock-form" id="unlock-form">
+          <div class="lock-head">
+            <span class="doodle-badge teal">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="12" width="16" height="11" rx="2.5" fill="#d3e7ea"/>
+                <path d="M9.5 12V9a4.5 4.5 0 0 1 9 0v3M14 16v3" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="lock-title">输入同行口令解锁票据</h2>
+              <p class="lock-sub">离线本地解密 · 公开源码零明文隐私</p>
+            </div>
+          </div>
 
           <div class="pass-wrap">
             <input
@@ -453,15 +329,15 @@
 
           <label class="remember-row">
             <input type="checkbox" id="chk-remember" checked />
-            <span>在当前浏览器会话中保持解锁（关闭标签页后自动重新上锁）</span>
+            <span>本标签页会话保持解锁（关闭即自动上锁）</span>
           </label>
 
           <div class="lock-err" id="lock-err" role="alert"></div>
 
-          <button type="submit" class="unlock-btn" id="btn-unlock">解密并查看全部电子票与凭证</button>
+          <button type="submit" class="unlock-btn" id="btn-unlock">解密查看全部电子票与凭证</button>
 
-          <div class="sec-note">
-            解锁后可查看：<strong>Amtrak 火车扫码电子票（可下载原版 PDF）</strong>、<strong>Airbnb 木屋确认单与导航地址</strong>、<strong>Fairfield Inn 两间房确认号与账单</strong>、<strong>Enterprise 租车确认单</strong>，支持一键复制确认号与点击放大凭证。
+          <div class="washi-note teal" style="font-size:11.6px;">
+            解锁后可一键复制 <strong>4 项确认号</strong>、下载 <strong>Amtrak 原版 PDF 电子票</strong>、全屏放大 <strong>QR 码与官方收据</strong>。
           </div>
         </form>
       </section>
@@ -469,18 +345,18 @@
       <!-- UNLOCKED VAULT -->
       <section id="vault-view" class="vault-hidden">
         <div class="vault-bar">
-          <span class="vault-bar-txt">🔓 已本地解密 · 4 项官方凭证全部就绪</span>
+          <span class="vault-bar-txt">🔓 已本地解密 · 4 项官方凭证就绪</span>
           <div class="vault-bar-btns">
             <button type="button" class="mini-btn" id="btn-copy-all">复制全部确认号</button>
             <button type="button" class="mini-btn lock" id="btn-relock">🔒 上锁</button>
           </div>
         </div>
 
-        <div id="vault-bill" class="bill-card" style="margin-top:12px;"></div>
+        <div id="vault-bill" class="ticket-stub" style="margin-top:12px;"></div>
         <div id="vault-items" class="card-stack" style="margin-top:12px;"></div>
 
         <div class="foot" style="margin-top:12px;">
-          全部凭证仅在你本地浏览器内存解密显示 · 如在公用设备查看，用完请点右上角「上锁」。
+          全部凭证仅在本地浏览器内存解密显示 · 公用设备看完请点「上锁」。
         </div>
       </section>
     </main>
@@ -616,13 +492,13 @@
       $("vault-bill").innerHTML = `
         <div class="bill-top">
           <div>
-            <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">4 项官方订单含税实付总计（3 人）</div>
+            <div style="font-size:11.2px; color:var(--ink-muted); font-weight:600;">4 项官方订单含税实付总计（3 人）</div>
             <div class="bill-total">$${s.totalUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })}</div>
           </div>
           <div class="bill-per">人均 $${s.perPersonUsd.toFixed(2)}</div>
         </div>
         <div class="bill-sub">
-          已线上付清：<strong>$${s.paidNowUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong>（火车 + 木屋 + 万豪酒店）｜ 到店支付：<strong>$${s.payAtCounterUsd.toFixed(2)}</strong>（Enterprise 租车）<br />
+          已线上付清：<strong>$${s.paidNowUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong> ｜ 到店支付：<strong>$${s.payAtCounterUsd.toFixed(2)}</strong><br />
           ${escapeHtml(s.note)}
         </div>
         <div class="bill-travelers">
@@ -743,7 +619,7 @@
       clearErr();
       const btn = $("btn-unlock");
       btn.disabled = true;
-      btn.textContent = "正在本地解密（AES-256-GCM）...";
+      btn.textContent = "正在本地解密...";
       try {
         const data = await decryptVault(pass);
         if ($("chk-remember").checked) {
@@ -755,13 +631,13 @@
         try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
         if (!silent) {
           const msg = err && err.name === "OperationError"
-            ? "口令不正确，请核对拼写和连字符后重试。"
+            ? "口令不正确，请核对后重试。"
             : (err && err.message ? err.message : "解密失败，请确认口令是否正确。");
           showErr(msg);
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "解密并查看全部电子票与凭证";
+        btn.textContent = "解密查看全部电子票与凭证";
       }
     }
 
@@ -805,7 +681,6 @@
       copyText(lines.join("\n"), "已复制全部 4 项确认号与金额");
     };
 
-    // Auto-unlock if passphrase is saved in current tab's sessionStorage
     (() => {
       try {
         const saved = sessionStorage.getItem(SESSION_KEY);

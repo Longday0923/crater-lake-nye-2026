@@ -3,18 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>游玩攻略 · Crater Lake 跨年指南</title>
+  <title>游玩攻略 · Crater Lake 跨年手帐</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./shared.css" />
   <style>
-    .recipe-grid { display: flex; flex-direction: column; gap: 9px; }
-    .recipe-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-bottom: 4px; }
-    .photo-spot { border-left: 3px solid var(--brand); padding-left: 11px; margin-top: 10px; }
-    .photo-spot:first-of-type { margin-top: 6px; }
-    .photo-spot h4 { margin: 0 0 3px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .photo-spot p { margin: 0; font-size: 12.4px; color: var(--ink-secondary); }
+    .mini-grid { display: flex; flex-direction: column; gap: 8px; }
+    .mini-item {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-paper);
+      border: 1px dashed #e3d8c6;
+      font-size: 12.2px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .mini-item strong { color: var(--ink); }
+    .mini-badge {
+      display: inline-block;
+      font-size: 10.2px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 5px;
+    }
+    .mini-badge.teal { background: var(--brand-light); color: var(--brand); }
+    .mini-badge.sage { background: var(--safe-soft); color: var(--safe); }
+
+    .spot-row {
+      padding-left: 10px;
+      border-left: 2px solid var(--brand);
+      margin-top: 9px;
+    }
+    .spot-row:first-of-type { margin-top: 4px; }
+    .spot-row h4 { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .spot-row p { margin: 0; font-size: 12.1px; color: var(--ink-secondary); line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -22,9 +48,12 @@
     <header class="top-banner">
       <img src="./assets/hero-portland.jpg" alt="冬日旅行攻略" />
       <div class="top-inner">
-        <span class="top-kicker">12/30 – 1/2 · 行程实用补充</span>
-        <h1 class="top-title">游玩攻略：吃喝、游戏与拍照</h1>
-        <p class="top-desc">针对海岸星光号 12h 火车、Cozy in the Pines Ranch 厨房配置与 Crater Lake 冬日光线整理的实用 Tips。</p>
+        <div class="top-row">
+          <span class="top-kicker">FOOD · GAMES · PHOTOGRAPHY</span>
+          <span class="stamp-pill">手帐小贴士</span>
+        </div>
+        <h1 class="top-title">吃喝、游戏与出片机位</h1>
+        <p class="top-desc">为木屋厨房、12h 海岸星光号与冬日蓝湖光线精简整理的实用手册。</p>
       </div>
     </header>
 
@@ -39,172 +68,171 @@
 
     <main class="content">
       <div class="jump-bar">
-        <a class="jump-pill" href="#sec-nye">跨年吃喝 & 甜品</a>
-        <a class="jump-pill" href="#sec-games">三人打发时间</a>
-        <a class="jump-pill" href="#sec-photo">拍照打卡机位</a>
+        <a class="jump-pill" href="#sec-nye">🍲 跨年吃喝</a>
+        <a class="jump-pill" href="#sec-games">🎲 三人消磨时间</a>
+        <a class="jump-pill" href="#sec-photo">📷 拍照机位</a>
       </div>
 
-      <!-- 1. NYE Dining, Drinks & Desserts -->
-      <section id="sec-nye">
+      <!-- 1. NYE FOOD & DRINKS -->
+      <section id="sec-nye" style="scroll-margin-top:58px;">
         <div class="sec-head">
-          <h2 class="sec-title">跨年安排 & 木屋简易吃喝</h2>
-          <span class="sec-tag accent">适配木屋厨房</span>
+          <div class="sec-title-wrap">
+            <span class="doodle-badge sm warm">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 15h18c0 4.5-3.5 7.5-9 7.5S5 19.5 5 15z" fill="#f7dec4"/>
+                <path d="M3 15h22M10 10c0-1.2 1-1.8 1-3M14 10c0-1.2 1-1.8 1-3M18 10c0-1.2 1-1.8 1-3" stroke="#c86432"/>
+              </svg>
+            </span>
+            <h2 class="sec-title">木屋跨年吃喝灵感</h2>
+          </div>
+          <span class="sec-tag accent">少油烟快手</span>
         </div>
 
-        <div class="callout warn" style="margin-bottom:10px;">
-          <strong>采买提醒：</strong>Chiloquin 附近没有大超市，<strong>12/31 上午 9:00 取车后，先在 Klamath Falls（Fred Meyer / Safeway / Albertsons）把 2 天食材、饮料和零食一次买齐。</strong>中式火锅底料和蘸料建议提前在西雅图带好。
+        <div class="washi-note" style="margin-bottom:10px;">
+          <strong>采买提醒：</strong>12/31 9:00 取车后在 Klamath Falls（Safeway / Fred Meyer）一次买齐 2 天食材；<strong>中式火锅底料与蘸料从西雅图自带</strong>。
         </div>
 
         <div class="card-stack">
           <article class="card">
-            <h3>12/31 跨年夜参考节奏</h3>
-            <ul class="clean-list">
-              <li><strong>15:00 – 16:30：</strong>雪鞋徒步后下山，尽量赶在天黑前认路入住 Cozy in the Pines Ranch。</li>
-              <li><strong>17:30 – 20:00：</strong>各自稍作休整，一起做顿简单的跨年晚餐（火锅或烤箱牛排蔬菜，少油烟、洗碗机一冲即净）。</li>
-              <li><strong>20:30 – 23:45：</strong>烤点简单小甜品、喝热饮，打牌/桌游或者一起看提前离线下载好的电影/跨年综艺（木屋 Wi-Fi 较慢，务必提前缓存）。</li>
-              <li><strong>00:00 前后：</strong>如果天气晴朗，穿外套到院子看看南俄勒冈极低光污染的冬季星空，顺便拍几张跨年合影。</li>
-            </ul>
+            <h3>跨年正餐二选一（配木屋电饭煲 + 烤箱）</h3>
+            <div class="mini-grid">
+              <div class="mini-item"><span class="mini-badge">方案 A</span><strong>寿喜烧 / 番茄牛肉火锅</strong>：自带底料，当地超市买薄切牛肉、豆腐、青菜、蘑菇与乌冬面，配电饭煲米饭。</div>
+              <div class="mini-item"><span class="mini-badge teal">方案 B</span><strong>煎牛排 + 烤蔬菜</strong>：厚切牛排煎锁汁进烤箱，顺手烤盘橄榄油黑胡椒孢子甘蓝与小土豆，20 分钟开饭好收拾。</div>
+            </div>
           </article>
 
           <article class="card">
             <h3>3 款零失败冬日热饮（5–10 分钟）</h3>
-            <div class="recipe-grid">
-              <div>
-                <span class="recipe-tag">热苹果汁</span>
-                <p><strong>肉桂热苹果酒（Spiced Cider）：</strong>超市买 Apple Cider + 肉桂棒 + 鲜苹果片小火煮热，酸甜解腻；想加酒的可按个人口味少加一点朗姆或威士忌，无酒精版本同样好喝。</p>
-              </div>
-              <div>
-                <span class="recipe-tag">热可可</span>
-                <p><strong>烤棉花糖热可可：</strong>全脂牛奶冲煮 Ghirardelli 或 Swiss Miss 可可粉，表面铺小棉花糖，放烤箱 Broil 烤 1 分钟出焦糖顶。</p>
-              </div>
-              <div>
-                <span class="recipe-tag">经典热红酒</span>
-                <p><strong>简易香料热红酒：</strong>超市平价干红（Cabernet / Merlot）+ 橙子切片 + 肉桂棒 + 少许苹果汁和蜂蜜，小火微热 10 分钟（不要煮沸）即可。</p>
-              </div>
+            <div class="mini-grid">
+              <div class="mini-item"><span class="mini-badge">无醇/微醺</span><strong>肉桂热苹果汁</strong>：Apple Cider + 肉桂棒 + 鲜苹果片小火煮热（按口味可加少许朗姆/威士忌）。</div>
+              <div class="mini-item"><span class="mini-badge">暖甜</span><strong>烤棉花糖热可可</strong>：全脂奶煮 Ghirardelli 可可粉，表面铺棉花糖烤箱 Broil 1 分钟焦糖顶。</div>
+              <div class="mini-item"><span class="mini-badge">经典</span><strong>简易香料热红酒</strong>：平价干红 + 橙片 + 肉桂棒 + 少许苹果汁与蜂蜜，小火微热 10m（别煮沸）。</div>
             </div>
           </article>
 
           <article class="card">
-            <h3>3 款零失败小甜品（用木屋烤箱/平底锅）</h3>
-            <div class="recipe-grid">
-              <div>
-                <span class="recipe-tag">烤箱 7 分钟</span>
-                <p><strong>S'mores 巧克力棉花糖烤盘：</strong>烤盘铺一层巧克力豆，上面盖满大棉花糖，烤箱 400°F 烤 5–7 分钟至表面微焦膨胀，用 Graham Crackers 饼干蘸着吃。</p>
-              </div>
-              <div>
-                <span class="recipe-tag">平底锅 6 分钟</span>
-                <p><strong>黄油肉桂烤苹果 + 香草冰淇淋：</strong>苹果切块加黄油、红糖、肉桂粉炒软，趁热配一球香草冰淇淋，简单又好吃。</p>
-              </div>
-              <div>
-                <span class="recipe-tag">超市半成品</span>
-                <p><strong>现烤曲奇 / 布朗尼 + 水果酸奶：</strong>Fred Meyer 冷藏区直接拿一盒 Pillsbury 曲奇面团，进烤箱 12 分钟出炉，配草莓和蓝莓很省事。</p>
-              </div>
+            <h3>3 款快手小甜品</h3>
+            <div class="mini-grid">
+              <div class="mini-item"><span class="mini-badge sage">烤箱 7m</span><strong>S'mores 烤盘</strong>：巧克力豆铺底 + 铺满大棉花糖，400°F 烤 5–7m，用 Graham 饼干蘸着吃。</div>
+              <div class="mini-item"><span class="mini-badge sage">平底锅 6m</span><strong>肉桂黄油烤苹果</strong>：苹果块加黄油、红糖、肉桂炒软，配香草冰淇淋。</div>
+              <div class="mini-item"><span class="mini-badge sage">半成品</span><strong>现烤曲奇 + 莓果酸奶</strong>：超市拿盒 Pillsbury 曲奇面团烤 12m，配草莓蓝莓最省事。</div>
             </div>
-          </article>
-
-          <article class="card">
-            <h3>跨年正餐推荐（配电饭煲 + 烤箱）</h3>
-            <p><strong>方案 A · 寿喜烧 / 番茄牛肉火锅：</strong>西雅图自带干底料和蘸料，Klamath Falls 超市买薄切牛肉、豆腐、青菜、蘑菇和乌冬面，木屋自带电饭煲可直接蒸米饭。</p>
-            <p><strong>方案 B · 烤箱牛排 + 烤蔬菜：</strong>厚切牛排煎锁汁进烤箱，顺便烤一盘橄榄油黑胡椒孢子甘蓝与小土豆，20 分钟开饭，餐后收拾快。</p>
           </article>
         </div>
       </section>
 
-      <!-- 2. 3-Person Travel & Cabin Games -->
-      <section id="sec-games">
+      <!-- 2. GAMES -->
+      <section id="sec-games" style="scroll-margin-top:58px;">
         <div class="sec-head">
-          <h2 class="sec-title">三人打发时间：火车 & 客厅娱乐</h2>
-          <span class="sec-tag safe">轻松不冷场</span>
+          <div class="sec-title-wrap">
+            <span class="doodle-badge sm sage">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="16" height="16" rx="3.5" fill="#d8ece3"/>
+                <circle cx="11" cy="11" r="1.2" fill="#1c4e5c"/><circle cx="17" cy="17" r="1.2" fill="#1c4e5c"/><circle cx="14" cy="14" r="1.2" fill="#c86432"/>
+              </svg>
+            </span>
+            <h2 class="sec-title">三人打发时间</h2>
+          </div>
+          <span class="sec-tag safe">火车 + 客厅</span>
         </div>
 
         <div class="card-stack">
           <article class="card">
-            <h3>长途火车 12h 推荐（小桌板 + 不吵邻座）</h3>
+            <h3>12h 火车小桌板（轻便不吵邻座）</h3>
             <ul class="clean-list">
-              <li><strong>扑克牌 3 人经典：</strong><strong>斗地主</strong>（刚好 3 人最顺手）、<strong>跑得快 / 争上游</strong>、<strong>24 点速算</strong>（每轮翻 4 张牌抢答）、<strong>抽鬼牌</strong>。</li>
-              <li><strong>轻便口袋桌游：</strong><strong>UNO / UNO Flip</strong>、<strong>Exploding Kittens（爆炸猫）</strong>、<strong>Love Letter（情书，3 人节奏极佳）</strong>、<strong>拉密旅行版（Rummikub）</strong>。</li>
-              <li><strong>零道具口头小游戏：</strong><strong>海龟汤</strong>（出发前手机离线存 15 道推理题）、<strong>20 个问题猜人物/电影</strong>、<strong>快问快答 5 秒定律</strong>（5 秒内说出 3 个某类事物）。</li>
+              <li><strong>扑克经典：</strong>斗地主（3 人最顺手）、跑得快、24 点速算、抽鬼牌。</li>
+              <li><strong>口袋桌游：</strong>UNO / UNO Flip、爆炸猫（Exploding Kittens）、情书（Love Letter）、旅行版拉密。</li>
+              <li><strong>零道具口头：</strong>海龟汤（提前离线存 15 题）、20 问猜人物/电影、5 秒快问快答。</li>
             </ul>
             <div class="chip-row">
-              <span class="chip brand">带 1–2 副扑克牌</span>
-              <span class="chip">离线存好海龟汤/剧集</span>
+              <span class="chip brand">带 1–2 副扑克</span>
+              <span class="chip">离线存好题库/剧集</span>
             </div>
           </article>
 
           <article class="card">
-            <h3>晚上在木屋的轻松玩法</h3>
+            <h3>木屋晚间轻松玩法</h3>
             <ul class="clean-list">
-              <li><strong>你比划我猜（Heads Up! 手机 App）：</strong>支持离线词库，2 人比划 1 人猜，节奏快又搞笑。</li>
-              <li><strong>谁是卧底 / 剧本杀推理小本：</strong>3 人也能玩极简推理题或手机出词版猜词游戏。</li>
-              <li><strong>Switch / iPad 本地联机（如携带）：</strong>马里奥赛车 8、分手厨房 Overcooked、马里奥派对（本地多人不依赖慢 Wi-Fi）。</li>
-              <li><strong>看片 / 听歌放松：</strong>提前在手机或 iPad 离线缓存 1–2 部喜剧电影、跨年晚会或各自喜欢的剧，想聊就聊、累了也能各自回自己房间休息。</li>
+              <li><strong>你比划我猜（Heads Up!）：</strong>离线词库，2 人比划 1 人猜，节奏快又搞笑。</li>
+              <li><strong>Switch / iPad 本地联机：</strong>马里奥赛车 8、分手厨房、马里奥派对（不依赖慢 Wi-Fi）。</li>
+              <li><strong>看片放松：</strong>提前离线缓 1–2 部喜剧电影或跨年晚会；晴夜 00:00 院子看星空合影，累了各回自己房间休息。</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <!-- 3. Photography Guide -->
-      <section id="sec-photo">
+      <!-- 3. PHOTOGRAPHY -->
+      <section id="sec-photo" style="scroll-margin-top:58px;">
         <div class="sec-head">
-          <h2 class="sec-title">拍照打卡 & 机位参数指南</h2>
-          <span class="sec-tag">摄影进阶</span>
+          <div class="sec-title-wrap">
+            <span class="doodle-badge sm teal">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="9" width="20" height="13" rx="3" fill="#d3e7ea"/>
+                <path d="M10 9l1.5-3h5L18 9"/>
+                <circle cx="14" cy="15.5" r="3.5" fill="#fff"/>
+                <circle cx="20" cy="12" r=".9" fill="#c86432"/>
+              </svg>
+            </span>
+            <h2 class="sec-title">拍照机位 &amp; 参数速查</h2>
+          </div>
+          <span class="sec-tag">出片指南</span>
         </div>
 
         <div class="card-stack">
           <article class="card">
-            <h3>1. 海岸星光号火车（SEA ↔ KFS）</h3>
-            <p><strong>选座方向：</strong>去程南下优先选<strong>列车左侧（东侧）</strong>看 Cascades 河谷与爬坡雪林；回程北上选<strong>右侧</strong>。去程下午俄勒冈 Willamette Pass 雪松段、回程上午 8:30–11:30 建议直接蹲 <strong>Sightseer Lounge 弧形天窗观景车厢</strong>。</p>
-            <div class="photo-spot">
-              <h4>机位 A · 车厢纵深透视（35mm / 50mm）</h4>
-              <p>站在两节车厢连接处中轴，拍前后对称引导线和复古车厢结构，很有公路/铁路电影感。</p>
+            <h3>1. 海岸星光号火车</h3>
+            <div class="chip-row" style="margin-top:0; margin-bottom:6px;">
+              <span class="chip brand">快门 ≥ 1/500s</span>
+              <span class="chip">关闪光灯</span>
+              <span class="chip accent">贴玻璃 + CPL 消反光</span>
             </div>
-            <div class="photo-spot">
-              <h4>机位 B · 观景窗侧逆光 + 窗台前景（35mm / 85mm）</h4>
-              <p>热咖啡杯、车票或耳机放窗台做前景，压暗车内曝光，让窗外飞驰的雪松林自然高调呈现。</p>
+            <div class="spot-row">
+              <h4>观景方位</h4>
+              <p>去程上午右侧看 Puget Sound 海湾，下午过 Willamette Pass 雪林 &amp; 回程早 8:30–11:30 直接蹲 <strong>Sightseer Lounge 弧形天窗车厢</strong>。</p>
             </div>
-            <div class="photo-spot">
-              <h4>隔窗拍摄技巧</h4>
-              <p>快门锁定 <strong>≥ 1/500s – 1/1000s</strong> 防震动糊片；<strong>务必关闪光灯</strong>；镜头贴近玻璃并用深色围巾/外套遮住四周消除车内倒影；拧上 <strong>CPL 偏振镜</strong>削玻璃反光效果很明显。</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <h3>2. Crater Lake 冬日蓝湖 & 雪鞋</h3>
-            <p>冬天环湖路和 Sinnott 观景台关闭，机位集中在 <strong>Rim Village 周边与雪鞋小径</strong>。</p>
-            <div class="photo-spot">
-              <h4>机位 A · Rim Village 雪墙前景 + 蓝湖（16–24mm 广角）</h4>
-              <p>低机位借铲雪堆出的雪墙或挂雪松枝做前景，带出陡峭火山口、深钴蓝湖水与白色 Wizard Island。</p>
-            </div>
-            <div class="photo-spot">
-              <h4>机位 B · 空间压缩特写（70–200mm 中长焦）</h4>
-              <p>拉长焦直接框住雪覆 Wizard Island、对岸 Llao Rock 峭壁和低空掠过的雾云，质感非常干净。</p>
-            </div>
-            <div class="photo-spot">
-              <h4>机位 C · Discovery Point / 雪鞋林间小径（35–50mm）</h4>
-              <p>穿亮色冲锋衣（红/橙/姜黄/宝蓝）走在雪林前方，抓拍穿过密林豁然看见蓝湖的构图。</p>
-            </div>
-            <div class="photo-spot">
-              <h4>雪地与滤镜实操（CPL vs 柔光镜）</h4>
-              <p>雪地测光必加 <strong>曝光补偿 +0.5 到 +1.0 EV</strong>（防白雪变灰）；<strong>拍蓝湖和雪景用 CPL 偏振镜</strong>（冬季太阳角度低，就算站在高处俯拍湖面也极易产生强反光，CPL 能直接消灰白眩光、让湖水变通透）；<strong>柔光镜（黑柔等）拍风光会发灰</strong>，留到车厢暖光或夜晚室内人像再挂！备用电池贴身保暖，回室内前装密封袋防起雾。</p>
+            <div class="spot-row">
+              <h4>2 个经典机位（35 / 50 / 85mm）</h4>
+              <p>① 车厢连接处中轴拍对称纵深；② 咖啡杯/车票放窗台做前景，压暗车内拍窗外飞驰雪林。</p>
             </div>
           </article>
 
           <article class="card">
-            <h3>3. 小木屋 & 备选 Lava Beds 熔岩洞</h3>
-            <div class="photo-spot">
-              <h4>Cozy in the Pines Ranch · 冬季星空 & 窗景</h4>
-              <p>清晨借窗外冷蓝雪光 + 室内暖光拍早餐/热饮冷暖对比；Chiloquin 光污染极低，若 12/31 或 1/1 晴夜，三脚架 + 广角 f/1.8–2.8 + 15–20s + ISO 1600–3200 直接拍冬季猎户座星空 + 亮灯木屋前景（客厅暖光人像可用柔光镜+小串灯补氛围）。</p>
+            <h3>2. Crater Lake 蓝湖 &amp; 雪鞋</h3>
+            <div class="chip-row" style="margin-top:0; margin-bottom:6px;">
+              <span class="chip accent">曝光 +0.5~1.0 EV</span>
+              <span class="chip brand">风光挂 CPL</span>
+              <span class="chip">柔光镜留夜拍</span>
             </div>
-            <div class="photo-spot">
-              <h4>Lava Beds 熔岩洞 · 洞口逆光剪影（若 1/1 切换去）</h4>
-              <p>人在洞内朝洞口拍，用洞外天光勾勒人物剪影，再用手电/头灯侧扫照亮黑色火山岩壁纹理，很有探险质感。</p>
+            <div class="spot-row">
+              <h4>Rim Village 雪墙广角（16–24mm）</h4>
+              <p>低机位借雪墙/挂雪松枝做前景，带出火山口、深钴蓝湖水与白色 Wizard Island。</p>
+            </div>
+            <div class="spot-row">
+              <h4>长焦压缩 &amp; 林间穿行（70–200mm / 35–50mm）</h4>
+              <p>长焦切 Wizard Island 与对岸 Llao Rock 雾云；穿亮色冲锋衣（红/橙/姜黄/宝蓝）走雪鞋林道极出片。</p>
+            </div>
+            <div class="spot-row">
+              <h4>滤镜与防冻实操</h4>
+              <p>冬季太阳低、俯拍湖面仍强反光，<strong>CPL 能消灰白眩光让蓝湖通透</strong>；黑柔等柔光镜留车厢/室内人像再挂；备电贴身放，进暖气屋前装密封袋防结露。</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>3. 小木屋星空 &amp; 备选熔岩洞</h3>
+            <div class="spot-row">
+              <h4>Cozy in the Pines Ranch（广角 f/1.8–2.8 · 15–20s · ISO 1600–3200）</h4>
+              <p>清晨拍窗外冷蓝雪光 + 室内暖光对比；晴夜低光污染直接上三脚架拍猎户座星空 + 亮灯木屋。</p>
+            </div>
+            <div class="spot-row">
+              <h4>Lava Beds 熔岩洞（若 1/1 切换去）</h4>
+              <p>洞内朝洞口拍天光剪影，手电侧扫照亮黑色火山岩纹理，探险感拉满。</p>
             </div>
           </article>
         </div>
       </section>
 
       <div class="foot">
-        返回 <a class="tel" href="./index.html">下单清单</a> · 查看 <a class="tel" href="./safety.html">安全应急</a> · 查看 <a class="tel" href="./gear.html">装备清单</a>
+        返回 <a class="tel" href="./index.html">总账</a> · <a class="tel" href="./plan.html">行程</a> · <a class="tel" href="./tickets.html">🔒票据</a> · <a class="tel" href="./safety.html">安全</a> · <a class="tel" href="./gear.html">装备</a>
       </div>
     </main>
   </div>

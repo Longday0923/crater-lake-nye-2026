@@ -3,62 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>4 天行程安排、三餐与咖啡馆 · Crater Lake 跨年</title>
-  <meta name="description" content="12/30–1/2 Crater Lake 跨年 4 天松弛行程节奏、每日三餐规划、沿途及酒店附近高分特色咖啡馆与 1/2 早起还车时间表" />
+  <title>行程手帐 · Crater Lake 跨年 12/30–1/2</title>
+  <meta name="description" content="12/30–1/2 Crater Lake 跨年旅行路书手帐：4天松弛行程、每日三餐、高分特色咖啡馆与 1/2 早起还车时间轴" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./shared.css" />
   <style>
-    .itin-stack { display: flex; flex-direction: column; gap: 11px; }
-    .itin-card {
+    .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
     }
-    .itin-head {
+
+    .day-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 13px;
-      background: var(--brand-light);
-      border-bottom: 1px solid #d2e2f1;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, var(--surface-paper) 0%, var(--brand-light) 100%);
+      border-bottom: 1px dashed var(--border-dash);
     }
-    .itin-head h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--brand-deep); line-height: 1.35; }
-    .itin-pill {
-      font-size: 10.8px;
+
+    .day-title-g { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+    .day-num {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #fffdf8;
+      letter-spacing: 0.03em;
+    }
+    .day-head h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .day-badge {
+      font-size: 10.6px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: #ffffff;
+      border: 1px solid var(--brand-border);
       color: var(--brand);
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .itin-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 8px; }
-    .itin-block { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.58; }
-    .itin-block strong { color: var(--ink); }
 
-    .meal-box {
-      margin-top: 2px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: #faf6f1;
-      border: 1px solid #efe1d0;
+    /* Visual Hand-Drawn Sketch Timeline */
+    .sketch-flow {
+      padding: 12px 14px 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 12.2px;
-      color: var(--ink-secondary);
-      line-height: 1.52;
+      gap: 11px;
     }
-    .meal-title { font-size: 11.6px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
-    .meal-row strong { color: var(--ink); }
 
-    .card-box {
+    .sk-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 11px;
+      align-items: start;
+    }
+
+    .sk-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 19.5px;
+      top: 42px;
+      bottom: -9px;
+      border-left: 1.5px dashed var(--border-dash);
+    }
+
+    .sk-body { padding-top: 1px; min-width: 0; }
+    .sk-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sk-title { font-size: 13.4px; font-weight: 700; color: var(--ink); }
+    .sk-time {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+    }
+    .sk-time.hard { background: var(--accent-soft); color: var(--accent); }
+    .sk-desc {
+      margin: 2px 0 0;
+      font-size: 12.1px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .sk-desc strong { color: var(--ink); }
+
+    /* Compact Visual 3-Meal Strip */
+    .meal-strip {
+      margin: 4px 12px 13px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #faf5ec;
+      border: 1px dashed #e3cfb2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .m-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.46;
+    }
+    .m-row strong { color: var(--ink); }
+    .m-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 10.8px;
+      font-weight: 700;
+    }
+    .m-tag.b { background: #f8e5c0; color: #7e4b0a; }
+    .m-tag.l { background: #d8ece3; color: #1e5942; }
+    .m-tag.d { background: #f5d8c6; color: #8c3d15; }
+
+    /* Cafe Journal Grid */
+    .cafe-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -66,95 +148,80 @@
       box-shadow: var(--shadow);
     }
 
-    .sched-banner {
-      background: var(--accent-soft);
-      border-bottom: 1px solid var(--accent-border);
-      padding: 10px 13px;
-      font-size: 12.3px;
-      color: #6b3b0e;
-      line-height: 1.52;
-    }
-    .sched-banner.blue {
-      background: var(--brand-light);
-      border-bottom-color: #c9dff2;
-      color: var(--brand-deep);
-    }
-
-    .sched-row {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 10px;
-      padding: 9px 13px;
-      border-bottom: 1px solid #eef2f6;
-      font-size: 12.5px;
-    }
-    .sched-row:last-child { border-bottom: none; }
-    .sched-time { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
-    .sched-txt { color: var(--ink-secondary); }
-    .sched-txt strong { color: var(--ink); }
-
-    .day-row {
-      display: grid;
-      grid-template-columns: 54px 1fr;
-      gap: 10px;
-      padding: 10px 13px;
-      font-size: 12.4px;
-    }
-    .day-d { font-weight: 700; font-variant-numeric: tabular-nums; }
-    .day-w { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.85; }
-    .day-txt strong { display: block; margin-bottom: 2px; font-size: 13px; }
-
-    .cafe-group-hd {
-      padding: 8px 13px;
-      background: var(--surface-soft);
+    .cafe-zone {
+      padding: 7px 13px;
+      background: var(--surface-paper);
+      border-top: 1px dashed var(--border-dash);
       border-bottom: 1px solid var(--border);
-      border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.6px;
       font-weight: 700;
       color: var(--brand);
     }
-    .cafe-group-hd:first-child { border-top: none; }
-    .cafe-item {
+    .cafe-zone:first-child { border-top: none; }
+
+    .cafe-row {
       padding: 10px 13px;
-      border-bottom: 1px solid #eef2f6;
+      border-bottom: 1px dashed #ebe3d6;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .cafe-item:last-child { border-bottom: none; }
-    .cafe-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .cafe-row:last-child { border-bottom: none; }
+    .cafe-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .cafe-name { font-size: 13.2px; font-weight: 700; color: var(--ink); }
-    .cafe-rate {
-      font-size: 11.2px;
+    .cafe-star {
+      font-size: 10.8px;
       font-weight: 700;
-      color: #8a4f0a;
-      background: var(--warn-soft);
-      border: 1px solid var(--warn-border);
       padding: 1px 7px;
       border-radius: 999px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .cafe-meta { font-size: 12px; color: var(--ink-secondary); line-height: 1.52; }
-    .cafe-link {
-      font-size: 11.8px;
+    .cafe-sub { font-size: 11.9px; color: var(--ink-secondary); line-height: 1.48; }
+    .cafe-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
+    .cafe-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ctag { font-size: 10.2px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--surface-soft); color: var(--ink-secondary); }
+    .map-pill {
+      font-size: 11px;
       font-weight: 700;
       color: var(--brand);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      align-self: flex-start;
-      margin-top: 1px;
+      background: var(--brand-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
     }
+
+    /* Compact Jan 2 Early Morning Anchor */
+    .jan2-list { padding: 10px 13px; display: flex; flex-direction: column; gap: 8px; }
+    .j-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 8px;
+      font-size: 12.2px;
+      color: var(--ink-secondary);
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #ebe3d6;
+    }
+    .j-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .j-time { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .j-row strong { color: var(--ink); }
   </style>
 </head>
 <body>
   <div class="shell">
     <header class="top-banner">
-      <img src="./assets/hero-oregon-coast.jpg" alt="Crater Lake 跨年行程" />
+      <img src="./assets/hero-oregon-coast.jpg" alt="Crater Lake 冬日路书" />
       <div class="top-inner">
-        <span class="top-kicker">12/30 – 1/2 · 4天3晚松弛节奏</span>
-        <h1 class="top-title">行程安排、每日三餐与咖啡馆</h1>
-        <p class="top-desc">除火车与取还车外不卡死分钟；含酒店附近/沿途/出发站高分特色咖啡馆与 Google Maps 导航。</p>
+        <div class="top-row">
+          <span class="top-kicker">CRATER LAKE WINTER JOURNAL</span>
+          <span class="stamp-pill">12/30 — 01/02</span>
+        </div>
+        <h1 class="top-title">4 天松弛路书 &amp; 咖啡美食</h1>
+        <p class="top-desc">除火车和取还车外不卡死分钟 · 跟着手绘节奏慢慢玩。</p>
       </div>
     </header>
 
@@ -169,241 +236,386 @@
 
     <main class="content">
       <div class="jump-bar">
-        <a class="jump-pill" href="#sec-days">4 天行程 &amp; 三餐</a>
-        <a class="jump-pill" href="#sec-cafes">☕ 高分咖啡馆</a>
-        <a class="jump-pill" href="#sec-jan2">1/2 早起还车</a>
-        <a class="jump-pill" href="#sec-cancel">退改死线</a>
+        <a class="jump-pill" href="#d1">D1 火车南下</a>
+        <a class="jump-pill" href="#d2">D2 跨年看湖</a>
+        <a class="jump-pill" href="#d3">D3 元旦机动</a>
+        <a class="jump-pill" href="#d4">D4 早车返程</a>
+        <a class="jump-pill" href="#sec-cafes">☕ 咖啡馆</a>
       </div>
 
-      <!-- 1. 4-DAY RELAXED ITINERARY & MEALS -->
-      <section id="sec-days" style="scroll-margin-top:58px;">
-        <div class="sec-head">
-          <h2 class="sec-title">4 天行程节奏 &amp; 每日三餐</h2>
-          <span class="sec-tag">仅火车/取还车卡点</span>
+      <!-- DAY 1 -->
+      <article class="day-card" id="d1" style="scroll-margin-top:58px;">
+        <div class="day-head">
+          <div class="day-title-g">
+            <span class="day-num">DAY 1</span>
+            <h3>12/30 周三 · 海岸星光号南下</h3>
+          </div>
+          <span class="day-badge">火车慢旅日</span>
         </div>
 
-        <div class="itin-stack">
-          <!-- DAY 1 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 1 · 12/30（周三）西雅图 → Klamath Falls</h3>
-              <span class="itin-pill">9:55 AM 准点发车</span>
+        <div class="sketch-flow">
+          <div class="sk-step">
+            <span class="doodle-badge amber">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 12h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-6z" fill="#f6dfb8"/>
+                <path d="M18 14h2.5a2 2 0 0 1 0 4H18"/>
+                <path d="M6 23h13M10 8c0-1.5 1.2-2 1.2-3.5M14.5 8c0-1.5 1.2-2 1.2-3.5" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">买杯咖啡去车站汇合</span><span class="sk-time hard">9:10 到 SEA</span></div>
+              <p class="sk-desc">King Street 站（303 S Jackson）发车前 5 分钟关口；带证件，提前截屏「🔒票据」QR 码。</p>
             </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>上午出发：</strong>预留周三早高峰，<strong>9:10 前后</strong>抵达 King Street Station（303 S Jackson St）汇合（发车前 5 分钟关门；带与姓名一致的驾照/护照，先在「🔒票据」把电子票二维码截屏存相册）。上车后拉杆箱放一楼行李架，背随身包上二楼抢<strong>右侧靠窗位</strong>。
-              </div>
-              <div class="itin-block">
-                <strong>白天火车慢旅：</strong>上午沿 Puget Sound 看海，可去观景车厢聊天拍照；下午约 <strong>1:40 PM</strong> 经停 Portland 大站（约停 30–40m，可下站台透风拉伸）。傍晚过 Eugene 进山前趁有信号，给 <a class="tel" href="tel:5412054800">万豪前台 (541-205-4800)</a> 报备晚到留房，并顺手问 <a class="tel" href="tel:5418509000">Enterprise (541-850-9000)</a> 次日 9:00 能否免费从酒店接人。
-              </div>
-              <div class="itin-block">
-                <strong>晚上入住：</strong><strong>21:58</strong> 抵达 KFS（冬季可能晚点至 22:30–00:30），直接打 3 分钟 Uber/出租车去 Fairfield Inn 万豪（雪夜别拖箱走 18m），24h 前台办两间房入住早睡。
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 1 三餐规划</span>
-                <div class="meal-row"><strong>早：</strong>车站旁步行 2–3 分钟去 <strong>Zeitgeist Coffee</strong> 买拿铁+烟熏三文鱼贝果，或 <strong>Caffe Umbria</strong> 买意式咖啡，带上火车看海吃。</div>
-                <div class="meal-row"><strong>午：</strong>火车上轻松解决（自带三明治/便当，或去 Cafe 餐车买热狗/汤面/热饮）。</div>
-                <div class="meal-row"><strong>晚：</strong><strong>务必在火车上吃完</strong>（自带热食/干粮或餐车买热餐）——22:00 到 KFS 时镇上餐馆大多已打烊。</div>
-              </div>
-            </div>
-          </article>
+          </div>
 
-          <!-- DAY 2 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 2 · 12/31（周四 · 跨年夜）咖啡采购 → 看湖 → 木屋跨年</h3>
-              <span class="itin-pill">9:00 取车 · 松弛逛</span>
+          <div class="sk-step">
+            <span class="doodle-badge teal">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="9" width="20" height="11" rx="3.5" fill="#d3e7ea"/>
+                <path d="M8 13h3.5M14.5 13H18M4 17h20"/>
+                <circle cx="9" cy="21" r="1.5" fill="#c86432"/><circle cx="19" cy="21" r="1.5" fill="#c86432"/>
+                <path d="M19 6c1.5-1.5 3.5-1 4 .5" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">坐 #11 穿越海湾与雪林</span><span class="sk-time hard">9:55 发车</span></div>
+              <p class="sk-desc">箱子放一楼行李架，背小包上二楼。上午右侧看海、下午观景车厢看雪松，<strong>~1:40 PM</strong> 经停 Portland 下车拉伸。</p>
             </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>上午（不赶节奏）：</strong>酒店吃免费热早 → <strong>9:00 AM</strong> 去 Enterprise（1945 S 6th St）取 Midsize SUV AWD（绕车挑胎纹最深的车，问清 1/2 钥匙箱位置）→ 顺路打卡市区高分咖啡馆喝一杯 + 买包本地烘焙咖啡豆 → 去旁边的 <strong>Safeway（2111 S 6th St）</strong> 或 <strong>Fred Meyer（2655 Shasta Way）</strong> 一次买齐 12/31 跨年大餐、1/1 食材零食和 1/2 早起便当。
-              </div>
-              <div class="itin-block">
-                <strong>下午（看湖 &amp; 雪鞋）：</strong>沿 US-97 N → OR-62 进 Crater Lake 南门，在 Rim Village 悠闲俯瞰火山湖、拍雪墙大片；如约了 <strong>12:30 PM 免费雪鞋徒步</strong> 就跟队玩 ~2 小时，没约就自由慢逛。
-              </div>
-              <div class="itin-block">
-                <strong>傍晚进木屋跨年：</strong><strong>15:00 后</strong>随时可自助入住 <strong>Cozy in the Pines Ranch</strong>（离南门仅 ~20 分钟，趁 16:30 天黑前到最轻松），生暖气、下厨做跨年饭、玩桌游看星空迎 2027！
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 2 三餐规划</span>
-                <div class="meal-row"><strong>早：</strong>Fairfield Inn 酒店免费热早 + 取车后顺路喝一杯 <strong>Brevada（4.8★）</strong> 或 <strong>Gathering Grounds（4.7★）</strong> 精品咖啡。</div>
-                <div class="meal-row"><strong>午：</strong>在 <strong>A Leap of Taste</strong> / <strong>The Daily Bagel</strong> 打包手工三明治+保温杯热饮带去山顶，或在 <strong>Rim Village Café</strong>（10:00–16:30）喝热汤吃简餐。</div>
-                <div class="meal-row"><strong>晚：</strong><strong>木屋跨年大餐</strong>（不用大冷天黑冰下山找馆子！）——寿喜锅或煎牛排配意面 + 简易热红酒/热可可 + 小甜品（详见「攻略」页）。</div>
-              </div>
-            </div>
-          </article>
+          </div>
 
-          <!-- DAY 3 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 3 · 1/1（周五 · 元旦机动日）自然醒 → 二刷火山湖 或 熔岩洞</h3>
-              <span class="itin-pill">完全随性 · 看天气</span>
+          <div class="sk-step">
+            <span class="doodle-badge warm">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 17.5A7.5 7.5 0 0 1 10.5 7a7.5 7.5 0 1 0 10.5 10.5z" fill="#f7dec4"/>
+                <path d="M18 7v3M16.5 8.5h3" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">进山前打 2 个电话 → 晚到入住</span><span class="sk-time">21:58 到 KFS</span></div>
+              <p class="sk-desc">过 Eugene 趁有信号致电 <a class="tel" href="tel:5412054800">万豪 (541-205-4800)</a> 报晚到、问 <a class="tel" href="tel:5418509000">Enterprise (541-850-9000)</a> 次日接人；到站打 3m 车入住（雪夜别步行）。</p>
             </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>上午自然醒：</strong>睡饱起床，早起看一眼 NPS Webcam 和 TripCheck 路况再定方向，完全不赶行程。
-              </div>
-              <div class="itin-block">
-                <strong>白天二选一：</strong>① <strong>晴天 / 想补拍</strong> → 再上 Crater Lake 拍晨光蓝湖与人像；② <strong>大雾白屏 / 封路</strong> → 南下 ~1h 去加州雨影区 <strong>Lava Beds</strong>（元旦开门，先拿免费 cave permit 钻 55°F 恒温熔岩洞）+ 车览 Tule Lake 看越冬白头鹰。
-              </div>
-              <div class="itin-block">
-                <strong>傍晚收尾：</strong>回木屋休息、烘干湿袜子、打包行李；<strong>22:00 前加满油</strong>、碗进洗碗机、约好次日 6:40 出租车 + Uber Reserve，早睡备战早班火车。
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 3 三餐规划（注意 1/1 元旦许多小店放假）</span>
-                <div class="meal-row"><strong>早：</strong>木屋自制元旦早午餐（前天市区买的本地咖啡豆手冲/挂耳 + 煎蛋培根吐司），不用碰元旦闭店运气。</div>
-                <div class="meal-row"><strong>午：</strong>上山/钻洞带自制三明治+保温杯热水最自由；若中午回 Klamath Falls 市区，优先选元旦稳开的 <strong>Ruddy Duck（4.4★ 度假村景观餐厅）</strong> 或 <strong>Black Bear Diner</strong>（去独立店如 <strong>Rodeo's Pizza 4.7★</strong> / <strong>Thai Orchid 4.6★</strong> 前先查 Google 节假日营业）。</div>
-                <div class="meal-row"><strong>晚：</strong>推荐木屋轻松清冰箱（暖胃拉面/寿喜锅/烤鸡翅），或在市区吃完热乎晚餐顺手<strong>把油加满</strong>再回木屋早睡。</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- DAY 4 -->
-          <article class="itin-card">
-            <div class="itin-head">
-              <h3>Day 4 · 1/2（周六）早起还车 → 火车返程 → 西雅图庆功晚饭</h3>
-              <span class="itin-pill">7:43 AM 发车</span>
-            </div>
-            <div class="itin-body">
-              <div class="itin-block">
-                <strong>清晨守时节点：</strong>5:15 起床 → 5:40 木屋出发 → 6:25 Enterprise 还车拍照投钥匙 → 6:35 打车去车站 → <strong>7:43 AM #14 发车</strong>（具体细表见下方）。
-              </div>
-              <div class="itin-block">
-                <strong>白天返程：</strong>上午火车穿越俄勒冈雪林，下午经停 Portland 歇脚，车上修图、导照片、轻松补觉，<strong>19:51 抵达西雅图</strong>。
-              </div>
-              <div class="meal-box">
-                <span class="meal-title">🍽️ Day 4 三餐规划</span>
-                <div class="meal-row"><strong>早：</strong>带上前晚备好的面包/酸奶/香蕉 + 保温杯热咖啡路上吃，上车后也可在 Cafe 车厢买热早餐。</div>
-                <div class="meal-row"><strong>午：</strong>火车上吃剩余零食/简餐或 Amtrak Cafe 餐车热食。</div>
-                <div class="meal-row"><strong>晚：</strong>19:51 下车步行 5 分钟就是<strong>西雅图国际区（Chinatown–ID）</strong>，直接吃一顿热腾腾的中餐/火锅/拉面收尾！</div>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
-      </section>
 
-      <!-- 2. CURATED COFFEE SHOPS -->
+        <div class="meal-strip">
+          <div class="m-row"><span class="m-tag b">早</span><div>车站旁 <strong>Zeitgeist</strong> 拿铁+三文鱼贝果，或 <strong>Caffe Umbria</strong> 带上车吃</div></div>
+          <div class="m-row"><span class="m-tag l">午</span><div>自带三明治/便当，或 Amtrak Cafe 餐车热食</div></div>
+          <div class="m-row"><span class="m-tag d">晚</span><div><strong>务必在火车上解决</strong>（22:00 到镇上餐馆大多打烊）</div></div>
+        </div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day-card" id="d2" style="scroll-margin-top:58px;">
+        <div class="day-head">
+          <div class="day-title-g">
+            <span class="day-num">DAY 2</span>
+            <h3>12/31 周四 · 看湖 &amp; 木屋跨年</h3>
+          </div>
+          <span class="day-badge">跨年夜</span>
+        </div>
+
+        <div class="sketch-flow">
+          <div class="sk-step">
+            <span class="doodle-badge teal">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17l2-5.5A2 2 0 0 1 8.9 10h9.2a2 2 0 0 1 1.9 1.5L22 17v4H5v-4z" fill="#d3e7ea"/>
+                <path d="M9 10V8h9v2" stroke="#c86432"/>
+                <circle cx="9" cy="21" r="2" fill="#fff"/><circle cx="18" cy="21" r="2" fill="#fff"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">取 AWD 车 + 咖啡 + 买食材</span><span class="sk-time hard">9:00 取车</span></div>
+              <p class="sk-desc">Enterprise（1945 S 6th）挑深胎纹车、问清钥匙箱 → 打卡市区咖啡馆顺买本地豆 → 旁边的 <strong>Safeway / Fred Meyer</strong> 买齐 2 天食材。</p>
+            </div>
+          </div>
+
+          <div class="sk-step">
+            <span class="doodle-badge sage">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 19l5.5-9 4 5.5 3-3.5L25 19" fill="#d8ece3"/>
+                <path d="M4 22c3-1.4 6 1.4 9 0s6 1.4 11 0" stroke="#1c4e5c"/>
+                <path d="M19 6l1 2 2 .5-1.5 1.3.4 2-1.9-1-1.9 1 .4-2L16 8.5l2-.5z" fill="#f4cf8c" stroke="none"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">Crater Lake 看雪湖 &amp; 雪鞋</span><span class="sk-time">午后慢逛</span></div>
+              <p class="sk-desc">走 US-97 → OR-62 进南门，Rim Village 俯瞰蓝湖拍大片；约上 <strong>12:30 免费雪鞋</strong>就跟队走 ~2h。</p>
+            </div>
+          </div>
+
+          <div class="sk-step">
+            <span class="doodle-badge warm">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 14L14 6l9 8v9H5v-9z" fill="#f7dec4"/>
+                <path d="M18 9V6h2.5v4.5M12 23v-5h4v5"/>
+                <path d="M20 4c.8-1 2-.8 2.2.3" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">进森林木屋 · 下厨跨年</span><span class="sk-time">15:00 后自助入住</span></div>
+              <p class="sk-desc">离南门仅 20m，趁 <strong>16:30 天黑前</strong>进 Pines Ranch；做跨年大餐、玩游戏、晴夜院子看星空迎 2027！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="meal-strip">
+          <div class="m-row"><span class="m-tag b">早</span><div>酒店免费热早 + 市区喝 <strong>Brevada (4.8★)</strong> 或 <strong>Gathering Grounds (4.7★)</strong></div></div>
+          <div class="m-row"><span class="m-tag l">午</span><div><strong>A Leap of Taste / Daily Bagel</strong> 打包带去山顶，或 <strong>Rim Village Café</strong> 喝热汤</div></div>
+          <div class="m-row"><span class="m-tag d">晚</span><div><strong>木屋跨年大餐</strong>：寿喜锅或牛排意面 + 热红酒/热可可 + 烤棉花糖甜品</div></div>
+        </div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day-card" id="d3" style="scroll-margin-top:58px;">
+        <div class="day-head">
+          <div class="day-title-g">
+            <span class="day-num">DAY 3</span>
+            <h3>1/1 周五 · 元旦看天机动日</h3>
+          </div>
+          <span class="day-badge">完全随性</span>
+        </div>
+
+        <div class="sketch-flow">
+          <div class="sk-step">
+            <span class="doodle-badge amber">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="14" cy="14" r="5" fill="#f7d99c"/>
+                <path d="M14 4v2.5M14 21.5V24M4 14h2.5M21.5 14H24M7 7l1.8 1.8M19.2 19.2L21 21M21 7l-1.8 1.8M8.8 19.2L7 21" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">自然醒 · 查路况定路线</span><span class="sk-time">上午不赶</span></div>
+              <p class="sk-desc">木屋冲热咖啡吃早午餐，手机瞄一眼 NPS Webcam 和 TripCheck 决定今天往北还是往南。</p>
+            </div>
+          </div>
+
+          <div class="sk-step">
+            <span class="doodle-badge sage">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22c0-8 4.2-14 10-14s10 6 10 14H4z" fill="#d8ece3"/>
+                <path d="M9.5 22c0-4.5 2-7.5 4.5-7.5s4.5 3 4.5 7.5" fill="#fcfaf5"/>
+                <path d="M19 6c1.5-1 3-.5 4 .5M17 9c1-.6 2-.3 2.5.4" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">晴天二刷蓝湖 / 阴雪钻熔岩洞</span><span class="sk-time">白天自由玩</span></div>
+              <p class="sk-desc">晴 → 上山补拍晨光蓝湖；白屏/封路 → 南下 1h 去 <strong>Lava Beds</strong>（元旦开门、先拿免费 permit 钻恒温溶洞）+ <strong>Tule Lake</strong> 看白头鹰。</p>
+            </div>
+          </div>
+
+          <div class="sk-step">
+            <span class="doodle-badge teal">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="7" width="12" height="15" rx="2" fill="#d3e7ea"/>
+                <path d="M9 11h6M18 11l3 2v6a1.5 1.5 0 0 1-3 0v-4" stroke="#c86432"/>
+                <path d="M4 22h16"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">加满油 · 约早班车 · 早睡</span><span class="sk-time">22:00 前</span></div>
+              <p class="sk-desc">市区加满油、碗进洗碗机、打包行李，提前约好次日 6:40 出租车 + Uber Reserve。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="meal-strip">
+          <div class="m-row"><span class="m-tag b">早</span><div>木屋自制早午餐 + 市区买的本地手冲（避开元旦小店休假）</div></div>
+          <div class="m-row"><span class="m-tag l">午</span><div>自带三明治最自由；进城选元旦稳开的 <strong>Ruddy Duck (4.4★)</strong> 或 <strong>Black Bear Diner</strong>（<strong>Rodeo's Pizza / Thai Orchid</strong> 先查营业）</div></div>
+          <div class="m-row"><span class="m-tag d">晚</span><div>木屋轻松清冰箱暖锅/拉面，或市区吃热乎晚饭顺便把油加满</div></div>
+        </div>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day-card" id="d4" style="scroll-margin-top:58px;">
+        <div class="day-head">
+          <div class="day-title-g">
+            <span class="day-num">DAY 4</span>
+            <h3>1/2 周六 · 还车返程 → 西雅图</h3>
+          </div>
+          <span class="day-badge">7:43 发车</span>
+        </div>
+
+        <div class="sketch-flow">
+          <div class="sk-step">
+            <span class="doodle-badge rose">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="14" cy="15" r="7.5" fill="#f7d9d7"/>
+                <path d="M14 11v4.5l3 1.5M7 8l3-2.5M21 8l-3-2.5" stroke="#a93632"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">早起还车 → 赶 #14 火车</span><span class="sk-time hard">5:15 起 → 7:43 发</span></div>
+              <p class="sk-desc">5:40 木屋出发 → 6:25 Enterprise 拍照投钥匙 → 打车去站（详见下方早起细表）。</p>
+            </div>
+          </div>
+
+          <div class="sk-step">
+            <span class="doodle-badge warm">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 15h18c0 4.5-3.5 7.5-9 7.5S5 19.5 5 15z" fill="#f7dec4"/>
+                <path d="M3 15h22M10 10c0-1.2 1-1.8 1-3M14 10c0-1.2 1-1.8 1-3M18 10c0-1.2 1-1.8 1-3" stroke="#c86432"/>
+              </svg>
+            </span>
+            <div class="sk-body">
+              <div class="sk-top"><span class="sk-title">抵西雅图 · 国际区热乎收尾</span><span class="sk-time">19:51 抵达</span></div>
+              <p class="sk-desc">火车上慢逛修图补觉；到站步行 5 分钟就是 <strong>Chinatown–ID</strong>，直接吃顿热腾腾的中餐/火锅庆功！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="meal-strip">
+          <div class="m-row"><span class="m-tag b">早</span><div>带前晚备好的面包/水果+保温杯热咖啡，或上车后去 Cafe 买热早</div></div>
+          <div class="m-row"><span class="m-tag l">午</span><div>火车简餐 / 剩余零食（下午经停 Portland 透风）</div></div>
+          <div class="m-row"><span class="m-tag d">晚</span><div><strong>西雅图国际区（Chinatown–ID）</strong>火锅 / 中餐 / 拉面完美收官</div></div>
+        </div>
+      </article>
+
+      <!-- COFFEE SHOPS -->
       <section id="sec-cafes" style="scroll-margin-top:58px;">
         <div class="sec-head">
-          <h2 class="sec-title">☕ 沿途 &amp; 酒店附近高分特色咖啡馆</h2>
-          <span class="sec-tag">Google Maps 实查</span>
-        </div>
-        <div class="card-box">
-          <div class="sched-banner blue">
-            <strong>冬季实况提醒：</strong>Chiloquin / 公园周边冬季独立咖啡馆极少，且 <strong>12/31 跨年夜 &amp; 1/1 元旦</strong> 小店营业时间可能缩短或休息——<strong>最推荐 12/31 上午取车后在 Klamath Falls 市区喝好并顺手买包本地豆带回木屋</strong>，出发前点下方地图链接核对当日实时营业状态！
+          <div class="sec-title-wrap">
+            <span class="doodle-badge sm amber">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#1c4e5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 12h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-6z" fill="#f6dfb8"/>
+                <path d="M18 14h2.5a2 2 0 0 1 0 4H18M11 8c0-1.5 1-2 1-3.2M15 8c0-1.5 1-2 1-3.2" stroke="#c86432"/>
+              </svg>
+            </span>
+            <h2 class="sec-title">沿途高分特色咖啡馆</h2>
           </div>
+          <span class="sec-tag warn">地图实查</span>
+        </div>
 
-          <div class="cafe-group-hd">① 酒店 &amp; 租车附近 · Klamath Falls 市区（12/31 上午必去）</div>
-          <div class="cafe-item">
+        <div class="washi-note teal" style="margin-bottom:10px;">
+          <strong>冬季贴士：</strong>木屋周边冬季独立咖啡馆极少，且 12/31–1/1 营业时间可能缩短——<strong>12/31 上午取车后在 Klamath Falls 市区喝好 + 顺买一包豆带回木屋</strong>最稳！
+        </div>
+
+        <div class="cafe-box">
+          <div class="cafe-zone">① 酒店 &amp; 租车附近 · Klamath Falls 市区（12/31 上午最推荐）</div>
+
+          <div class="cafe-row">
             <div class="cafe-top">
               <span class="cafe-name">Brevada Café, Bistro, &amp; Pub</span>
-              <span class="cafe-rate">★ 4.8（500+ 评）</span>
+              <span class="cafe-star">★ 4.8 · 500+评</span>
             </div>
-            <div class="cafe-meta"><strong>当地口碑天花板！</strong>带室内壁炉与桌游的社区精品咖啡馆，招牌特调拿铁（薰衣草拿铁、特色 Brevada）顺口不腻，配手工贝果与吐司板极舒服。距万豪/租车约 6–8 分钟（2491 Dahlia St · 平日 7:00–18:00）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Brevada+2491+Dahlia+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看实时营业 &amp; 导航 ↗</a>
+            <div class="cafe-sub">口碑天花板！壁炉桌游空间，招牌薰衣草拿铁不甜腻，距万豪 ~7m（2491 Dahlia St · 7:00–18:00）。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">壁炉氛围</span><span class="ctag">特调拿铁</span><span class="ctag">贝果吐司</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Brevada+2491+Dahlia+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">地图导航 ↗</a>
+            </div>
           </div>
-          <div class="cafe-item">
+
+          <div class="cafe-row">
             <div class="cafe-top">
-              <span class="cafe-name">Gathering Grounds Cafe &amp; Roastery（Gather Cafe）</span>
-              <span class="cafe-rate">★ 4.7（470+ 评）</span>
+              <span class="cafe-name">Gathering Grounds（Gather Cafe）</span>
+              <span class="cafe-star">★ 4.7 · 470+评</span>
             </div>
-            <div class="cafe-meta"><strong>本地独立烘焙 + 历史老建筑！</strong>翻新老砖房配原木长桌，主打俄勒冈小批量烘焙手冲、意式与蜂蜜薰衣草拿铁；距万豪仅 4 分钟，顺手买一包现烘咖啡豆带去木屋超合适（116 S 11th St · 平日 7:00–14:00）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Gathering+Grounds+116+S+11th+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看实时营业 &amp; 导航 ↗</a>
+            <div class="cafe-sub">历史老砖房本地独立烘焙，手冲与蜂蜜薰衣草拿铁出众；距万豪 4m，适合顺买咖啡豆带回木屋（116 S 11th St · 7:00–14:00）。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">独立烘焙</span><span class="ctag">适合买豆</span><span class="ctag">老建筑出片</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Gathering+Grounds+116+S+11th+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">地图导航 ↗</a>
+            </div>
           </div>
-          <div class="cafe-item">
+
+          <div class="cafe-row">
             <div class="cafe-top">
               <span class="cafe-name">A Leap of Taste</span>
-              <span class="cafe-rate">★ 4.5（700+ 评）</span>
+              <span class="cafe-star">★ 4.5 · 700+评</span>
             </div>
-            <div class="cafe-meta"><strong>市中心文艺老牌烘焙咖啡馆！</strong>挂满本地艺术画作，手工现烤点心、热汤与健康三明治口碑很好，非常适合 12/31 上午顺手打包上山当午餐；距万豪仅 3 分钟（907 Main St · 约 7:30–16:00）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=A+Leap+of+Taste+907+Main+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看实时营业 &amp; 导航 ↗</a>
+            <div class="cafe-sub">主街文艺画廊咖啡烘焙店，手工三明治+现烤点心极适合打包带上山当午餐；距万豪 3m（907 Main St · ~7:30–16:00）。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">打包午餐</span><span class="ctag">现烤烘焙</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=A+Leap+of+Taste+907+Main+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">地图导航 ↗</a>
+            </div>
           </div>
-          <div class="cafe-item">
+
+          <div class="cafe-row">
             <div class="cafe-top">
               <span class="cafe-name">B.S. Coffee Co. / The Daily Bagel</span>
-              <span class="cafe-rate">市区快捷外带</span>
+              <span class="cafe-star">快捷外带</span>
             </div>
-            <div class="cafe-meta"><strong>B.S. Coffee Co.</strong>（417 N Spring St · 7:00–14:00）主打自制季节糖浆特调与冷萃，潮酷好出片；<strong>The Daily Bagel</strong>（636 Main St）是 1999 年起本地老字号现烤纽约贝果，打包当山顶午饭最顶饱。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=B.S.+Coffee+Co.+417+N+Spring+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看 B.S. Coffee ↗</a>
+            <div class="cafe-sub"><strong>B.S. Coffee</strong>（417 N Spring St）潮酷自制季节糖浆特调；<strong>Daily Bagel</strong>（636 Main St）老牌现烤纽约贝果最顶饱。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">自制糖浆</span><span class="ctag">纽约贝果</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=B.S.+Coffee+Co.+417+N+Spring+St+Klamath+Falls+OR" target="_blank" rel="noopener noreferrer">地图导航 ↗</a>
+            </div>
           </div>
 
-          <div class="cafe-group-hd">② 路途中 &amp; 驻地 Chiloquin / 公园附近（冬季营业实况）</div>
-          <div class="cafe-item">
+          <div class="cafe-zone">② 路途中 &amp; 驻地附近（冬季实况兜底）</div>
+
+          <div class="cafe-row">
             <div class="cafe-top">
-              <span class="cafe-name">Rim Village Café（Crater Lake 山顶）</span>
-              <span class="cafe-rate">冬季 10:00–16:30</span>
+              <span class="cafe-name">Rim Village Café · / · Crater Lake Junction (24h)</span>
+              <span class="cafe-star">冬季稳开</span>
             </div>
-            <div class="cafe-meta">国家公园内唯一冬季热食热饮点（视大雪路况开放），非精品手冲但热咖啡/热可可配热汤在 -5°C 雪地里非常救命。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Rim+Village+Cafe+Crater+Lake+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看位置 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">Crater Lake Junction Travel Center（US-97 &amp; OR-62 路口）</span>
-              <span class="cafe-rate">★ 4.5+ · 24h</span>
+            <div class="cafe-sub"><strong>Rim Village Café</strong>（山顶 10:00–16:30，视雪况）热汤热饮救命；<strong>Crater Lake Junction</strong>（US-97/OR-62 路口 24h，★4.5+）Espresso Bar 7:00–21:00 + 加油最稳。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">山顶热汤</span><span class="ctag">24h 加油咖啡</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Crater+Lake+Junction+Travel+Center+Chiloquin+OR" target="_blank" rel="noopener noreferrer">路口导航 ↗</a>
             </div>
-            <div class="cafe-meta">木屋去公园/回城必经主路口，全年 365 天 24 小时开门（内设 Espresso Bar 7:00–21:00），是 Chiloquin 周边最稳的冬季加油 + 热咖啡兜底站（34005 US-97 N）。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Crater+Lake+Junction+Travel+Center+Chiloquin+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看位置 ↗</a>
-          </div>
-          <div class="cafe-item">
-            <div class="cafe-top">
-              <span class="cafe-name">The Potbelly Cafe（Chiloquin）/ Jo's Organic Deli（Fort Klamath）</span>
-              <span class="cafe-rate">去前先查营业</span>
-            </div>
-            <div class="cafe-meta"><strong>Potbelly Cafe</strong>（212 1st Ave, Chiloquin · 周一至五 6:30–14:00）是木屋附近最地道的美式家常早午餐馆；<strong>Jo's Deli</strong>（52851 Hwy 62, Fort Klamath · 电话 <a class="tel" href="tel:5413812234">541-381-2234</a>）在进南门路上，冬季短时段开放，提供意式浓缩与有机三明治。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Potbelly+Cafe+Chiloquin+OR" target="_blank" rel="noopener noreferrer">在 Google Maps 查看 Potbelly Cafe ↗</a>
           </div>
 
-          <div class="cafe-group-hd">③ 12/30 西雅图出发前 · King Street Station 步行 2–3 分钟</div>
-          <div class="cafe-item">
+          <div class="cafe-row">
             <div class="cafe-top">
-              <span class="cafe-name">Zeitgeist Coffee / Caffe Umbria / Monorail Espresso</span>
-              <span class="cafe-rate">★ 4.6–4.8 · 6:00–6:30 开</span>
+              <span class="cafe-name">Potbelly Cafe（Chiloquin）· / · Jo's Deli（Fort Klamath）</span>
+              <span class="cafe-star">去前查营业</span>
             </div>
-            <div class="cafe-meta"><strong>Zeitgeist</strong>（171 S Jackson St，步行 2m，4.6★）红砖艺术空间+招牌三文鱼贝果；<strong>Caffe Umbria</strong>（320 Occidental Ave S，步行 3m，4.6★）三代意式烘焙名店；<strong>Monorail Espresso</strong>（100 S King St Populus 酒店大堂，就在车站正对面）时间最紧 2 分钟就能买走。</div>
-            <a class="cafe-link" href="https://www.google.com/maps/search/?api=1&query=Zeitgeist+Coffee+171+S+Jackson+St+Seattle+WA" target="_blank" rel="noopener noreferrer">在 Google Maps 查看 Zeitgeist Coffee ↗</a>
+            <div class="cafe-sub"><strong>Potbelly</strong>（212 1st Ave，周一至五 6:30–14:00）地道家常早午餐；<strong>Jo's Deli</strong>（52851 Hwy 62，<a class="tel" href="tel:5413812234">541-381-2234</a>）冬季短时开，有意式与有机三明治。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">驻地顺路</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Potbelly+Cafe+Chiloquin+OR" target="_blank" rel="noopener noreferrer">地图导航 ↗</a>
+            </div>
+          </div>
+
+          <div class="cafe-zone">③ 12/30 西雅图出发前 · 车站步行 2–3 分钟</div>
+
+          <div class="cafe-row">
+            <div class="cafe-top">
+              <span class="cafe-name">Zeitgeist / Caffe Umbria / Monorail Espresso</span>
+              <span class="cafe-star">★ 4.6–4.8</span>
+            </div>
+            <div class="cafe-sub"><strong>Zeitgeist</strong>（171 S Jackson，6:00 开）红砖+三文鱼贝果；<strong>Umbria</strong>（320 Occidental，6:30 开）经典意式；<strong>Monorail</strong>（100 S King，车站正对面）最省时间。</div>
+            <div class="cafe-foot">
+              <div class="cafe-tags"><span class="ctag">步行 2m</span><span class="ctag">早 6:00 开</span></div>
+              <a class="map-pill" href="https://www.google.com/maps/search/?api=1&query=Zeitgeist+Coffee+171+S+Jackson+St+Seattle+WA" target="_blank" rel="noopener noreferrer">地图导航 ↗</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. JAN 2 MORNING ANCHOR SCHEDULE & CANCEL DEADLINES -->
+      <!-- JAN 2 RETURN DETAIL + CANCEL DEADLINES -->
       <section id="sec-jan2" style="scroll-margin-top:58px;">
         <div class="sec-head">
-          <h2 class="sec-title">1/2 周六早起还车细表 &amp; 退改死线</h2>
-          <span class="sec-tag" style="background:var(--accent-soft); color:var(--accent);">5:15 起床</span>
+          <div class="sec-title-wrap">
+            <span class="doodle-badge sm rose">
+              <svg class="doodle" viewBox="0 0 28 28" fill="none" stroke="#a93632" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="14" cy="15" r="7" fill="#f7d9d7"/>
+                <path d="M14 11.5V15l2.5 1.5M7.5 8.5L10 6M20.5 8.5L18 6"/>
+              </svg>
+            </span>
+            <h2 class="sec-title">1/2 早起还车细表 &amp; 退改线</h2>
+          </div>
+          <span class="sec-tag accent">5:15 起床</span>
         </div>
-        <div class="card-box">
-          <div class="sched-banner">
-            <strong>1/1 晚 22:00 前先做完 3 件事：</strong>① 回木屋前加满油；② 碗进洗碗机启动、垃圾放车库；③ 提前约次日 6:40 出租车：<a class="tel" href="tel:5418821875">Basin Yellow Cab (541-882-1875)</a> 或 <a class="tel" href="tel:5418858294">Classic Taxi (541-885-8294)</a>，并同步做 Uber Reserve 双保险。
+
+        <div class="cafe-box">
+          <div class="washi-note" style="border-radius:0; border:none; border-bottom:1px dashed #e2c794;">
+            <strong>1/1 晚 22:00 前先做好：</strong>① 加满油 ② 碗进洗碗机、垃圾放车库 ③ 约 6:40 出租车 <a class="tel" href="tel:5418821875">Basin (541-882-1875)</a> / <a class="tel" href="tel:5418858294">Classic (541-885-8294)</a> + Uber Reserve 双保险。
           </div>
-          <div class="sched-row">
-            <span class="sched-time">5:15 AM</span>
-            <div class="sched-txt"><strong>起床洗漱、热车除霜</strong> · 用 Amtrak App 查 #14 次车是否晚点。</div>
+          <div class="jan2-list">
+            <div class="j-row"><span class="j-time">5:15 AM</span><div><strong>起床热车除霜</strong> · 看 Amtrak App 查 #14 晚点情况</div></div>
+            <div class="j-row"><span class="j-time">5:40 AM</span><div><strong>出发（钥匙放回锁盒）</strong> · 沿 US-97 S 开 28 mi（黑冰预留 45–50m）</div></div>
+            <div class="j-row"><span class="j-time">6:25 AM</span><div><strong>Enterprise（1945 S 6th）还车</strong> · 拍外观+油表里程留证，投钥匙进 drop box</div></div>
+            <div class="j-row"><span class="j-time">6:35 AM</span><div><strong>打车 6–8m 去火车站（1600 Oak）</strong> · 也可 6:20 先送 2 位同伴+箱子进站，司机单人还车</div></div>
+            <div class="j-row"><span class="j-time">7:43 AM</span><div><strong>#14 发车</strong>（6:50 到站候车）→ <strong>19:51 抵西雅图</strong></div></div>
           </div>
-          <div class="sched-row">
-            <span class="sched-time">5:40 AM</span>
-            <div class="sched-txt"><strong>木屋出发（钥匙放回 lockbox）</strong> · 沿 US-97 S 开 ~28 英里（冬晨黑冰预留 <strong>45–50m</strong>）。</div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">6:25 AM</span>
-            <div class="sched-txt"><strong>Enterprise（1945 S 6th St）还车</strong> · 停指定车位，<strong>绕车拍外观 + 仪表盘油量里程照留证</strong>，锁车投钥匙进 drop box。</div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">6:35 AM</span>
-            <div class="sched-txt"><strong>打车 6–8 分钟去 Amtrak 站（1600 Oak Ave）</strong> · <em>防放鸽子保险：也可 6:20 先把 2 位同伴+大行李放车站候车室，司机单人 6:30 还车。</em></div>
-          </div>
-          <div class="sched-row">
-            <span class="sched-time">6:50 AM</span>
-            <div class="sched-txt"><strong>候车</strong>（Amtrak 建议提前 30–45m 到站）→ <strong>7:43 AM 发车</strong> → <strong>19:51 抵达西雅图</strong>。</div>
-          </div>
-          <div class="day-row" id="sec-cancel" style="background:var(--warn-soft); scroll-margin-top:58px;">
-            <div class="day-d" style="color:var(--warn);">退改线<span class="day-w">必看</span></div>
-            <div class="day-txt" style="color:#6b3f0b;"><strong>12/25 晚 – 12/26 15:00（木屋死线）→ 12/28 晚（全退死线）</strong>12/26 下午 3 点前看天气决定是否退木屋；若放弃全线，12/28 晚前退酒店/租车/Amtrak Flex，$0 损失。</div>
+          <div class="washi-note" id="sec-cancel" style="border-radius:0; border:none; border-top:1px dashed #e2c794; background:#fff4df;">
+            <strong>关键退改线：</strong><strong>12/26 15:00 前</strong>看天气定木屋（免费退）；<strong>12/28 晚前</strong>退酒店/租车/Amtrak Flex，$0 损失。
           </div>
         </div>
       </section>
 
       <div class="foot">
-        返回 <a class="tel" href="./index.html">总账</a> · 查看 <a class="tel" href="./tickets.html">🔒 加密票据</a> · 查看 <a class="tel" href="./fun.html">游玩攻略</a> · 查看 <a class="tel" href="./safety.html">安全应急</a> · 查看 <a class="tel" href="./gear.html">装备清单</a>
+        Crater Lake 跨年手帐 · 返回 <a class="tel" href="./index.html">总账</a> · <a class="tel" href="./tickets.html">🔒票据</a> · <a class="tel" href="./fun.html">攻略</a> · <a class="tel" href="./safety.html">安全</a> · <a class="tel" href="./gear.html">装备</a>
       </div>
     </main>
   </div>
