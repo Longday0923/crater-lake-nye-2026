@@ -121,7 +121,7 @@ body {
   margin: 0;
 }
 
-/* Sticky 4-Page Top Navigation Tabs */
+/* Sticky 5-Page Top Navigation Tabs */
 .site-tabs {
   position: sticky;
   top: 0;
@@ -131,9 +131,9 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 6px 10px;
-  gap: 5px;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 8px;
+  gap: 4px;
 }
 
 .site-tab {
@@ -141,10 +141,10 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  padding: 6px 4px;
+  padding: 6px 2px;
   border-radius: 10px;
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-secondary);
   background: transparent;

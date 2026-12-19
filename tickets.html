@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>电子票与付费凭证（加密） · Crater Lake 跨年</title>
+  <meta name="description" content="Crater Lake 跨年行程 4 项已确认订单的官方付费凭证与 Amtrak 电子票（AES-256-GCM 本地加密）" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared.css" />
+  <style>
+    .lock-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-light);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .lock-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .lock-desc {
+      font-size: 12.6px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.58;
+    }
+
+    .pass-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .pass-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .pass-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(18, 58, 90, 0.12);
+    }
+
+    .pass-toggle {
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .unlock-btn:hover { background: var(--brand-deep); }
+    .unlock-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .remember-row input { width: 15px; height: 15px; accent-color: var(--brand); }
+
+    .lock-err {
+      display: none;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12.2px;
+      font-weight: 600;
+    }
+    .lock-err.show { display: block; }
+
+    .sec-note {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 11.8px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Unlocked UI */
+    .vault-hidden { display: none; }
+
+    .vault-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--safe-soft);
+      border: 1px solid var(--safe-border);
+      border-radius: var(--radius);
+      padding: 10px 13px;
+    }
+    .vault-bar-txt { font-size: 12.2px; color: var(--safe); font-weight: 700; }
+    .vault-bar-btns { display: flex; gap: 6px; }
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--safe-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn.lock { color: var(--danger); border-color: var(--danger-border); }
+
+    .bill-card {
+      background: var(--surface);
+      border: 1.5px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .bill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bill-total { font-size: 22px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .bill-per { font-size: 13.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .bill-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 6px; line-height: 1.55; }
+    .bill-travelers {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-margin-top: 58px;
+    }
+
+    .tk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tk-cat { font-size: 11px; font-weight: 700; color: var(--safe); }
+    .tk-title { font-family: var(--serif); font-size: 16px; font-weight: 700; margin: 2px 0 0; line-height: 1.3; }
+    .tk-price-box { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .tk-price { font-size: 17px; font-weight: 700; color: var(--brand); }
+    .tk-per { font-size: 11px; color: var(--ink-muted); }
+
+    .code-list { display: flex; flex-direction: column; gap: 6px; }
+    .code-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--brand-light);
+      border: 1px solid #c9dff2;
+    }
+    .code-lbl { font-size: 11.2px; color: var(--ink-secondary); display: block; }
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-deep);
+      letter-spacing: 0.03em;
+    }
+    .copy-code-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tk-dl { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.4px; }
+    .tk-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f0f3f7;
+    }
+    .tk-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .tk-k { font-weight: 700; color: var(--ink-muted); }
+    .tk-v { color: var(--ink); word-break: break-word; }
+
+    .tk-pay {
+      font-size: 11.8px;
+      color: var(--ink-secondary);
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+    }
+
+    .tk-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tk-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: 1 1 180px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--brand);
+      background: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tk-act-btn.outline {
+      background: #ffffff;
+      color: var(--brand);
+    }
+
+    .doc-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #fafcfe;
+    }
+    .doc-box summary {
+      list-style: none;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .doc-box summary::-webkit-details-marker { display: none; }
+    .doc-hint { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
+    .doc-body {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+    }
+    .doc-cap { font-size: 11.5px; color: var(--ink-muted); margin: 0; }
+    .doc-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+    .doc-zoom-btn {
+      align-self: flex-end;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Fullscreen Lightbox for Mobile QR Scanning & Receipt Reading */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 22, 34, 0.94);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .lb-title { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-close {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lb-scroll {
+      flex: 1;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .lb-img {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(18, 33, 48, 0.92);
+      color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-banner">
+      <img src="./assets/hero-crater-lake.jpg" alt="Crater Lake" />
+      <div class="top-inner">
+        <span class="top-kicker">12/30 – 1/2 · 仅限同行 3 人查阅</span>
+        <h1 class="top-title">🔒 电子票与官方付费凭证</h1>
+        <p class="top-desc">含 Amtrak 乘车二维码 PDF、4 项官方确认单与发票明细；AES-256-GCM 本地加密，输入口令即可查看。</p>
+      </div>
+    </header>
+
+    <nav class="site-tabs" aria-label="页面导航">
+      <a class="site-tab" href="./index.html">行程总账</a>
+      <a class="site-tab active" href="./tickets.html">🔒 票据</a>
+      <a class="site-tab" href="./fun.html">游玩攻略</a>
+      <a class="site-tab" href="./safety.html">安全应急</a>
+      <a class="site-tab" href="./gear.html">装备清单</a>
+    </nav>
+
+    <main class="content">
+      <!-- LOCK SCREEN -->
+      <section id="lock-screen">
+        <form class="lock-card" id="unlock-form">
+          <div class="lock-icon">🔐</div>
+          <h2 class="lock-title">输入同行口令解锁票据</h2>
+          <p class="lock-desc">
+            为防止公开网页泄露确认号、电子票二维码和个人订单隐私，全部 4 份官方发票与电子票均已通过 <strong>PBKDF2-SHA256 + AES-256-GCM</strong> 加密。解密全程在你当前设备的浏览器内离线完成，不会上传口令。
+          </p>
+
+          <div class="pass-wrap">
+            <input
+              type="password"
+              id="pass-input"
+              class="pass-input"
+              placeholder="请输入解锁口令..."
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              required
+            />
+            <button type="button" class="pass-toggle" id="btn-eye">显示</button>
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="chk-remember" checked />
+            <span>在当前浏览器会话中保持解锁（关闭标签页后自动重新上锁）</span>
+          </label>
+
+          <div class="lock-err" id="lock-err" role="alert"></div>
+
+          <button type="submit" class="unlock-btn" id="btn-unlock">解密并查看全部电子票与凭证</button>
+
+          <div class="sec-note">
+            解锁后可查看：<strong>Amtrak 火车扫码电子票（可下载原版 PDF）</strong>、<strong>Airbnb 木屋确认单与导航地址</strong>、<strong>Fairfield Inn 两间房确认号与账单</strong>、<strong>Enterprise 租车确认单</strong>，支持一键复制确认号与点击放大凭证。
+          </div>
+        </form>
+      </section>
+
+      <!-- UNLOCKED VAULT -->
+      <section id="vault-view" class="vault-hidden">
+        <div class="vault-bar">
+          <span class="vault-bar-txt">🔓 已本地解密 · 4 项官方凭证全部就绪</span>
+          <div class="vault-bar-btns">
+            <button type="button" class="mini-btn" id="btn-copy-all">复制全部确认号</button>
+            <button type="button" class="mini-btn lock" id="btn-relock">🔒 上锁</button>
+          </div>
+        </div>
+
+        <div id="vault-bill" class="bill-card" style="margin-top:12px;"></div>
+        <div id="vault-items" class="card-stack" style="margin-top:12px;"></div>
+
+        <div class="foot" style="margin-top:12px;">
+          全部凭证仅在你本地浏览器内存解密显示 · 如在公用设备查看，用完请点右上角「上锁」。
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="凭证预览">
+    <div class="lb-top">
+      <span class="lb-title" id="lb-title">凭证预览</span>
+      <button type="button" class="lb-close" id="lb-close">关闭 ✕</button>
+    </div>
+    <div class="lb-scroll">
+      <img class="lb-img" id="lb-img" src="" alt="官方凭证" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const SESSION_KEY = "cl_nye_2026_vault_pass";
+    let vaultBufCache = null;
+    let decryptedData = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function showErr(msg) {
+      const el = $("lock-err");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function clearErr() {
+      $("lock-err").classList.remove("show");
+    }
+
+    async function copyText(txt, okMsg) {
+      try { await navigator.clipboard.writeText(txt); }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      toast(okMsg || "已复制");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function loadVaultBinary() {
+      if (vaultBufCache) return vaultBufCache;
+      const res = await fetch("./assets/vault.bin?v=1", { cache: "no-store" });
+      if (!res.ok) throw new Error("无法加载加密凭证文件（HTTP " + res.status + "）");
+      vaultBufCache = await res.arrayBuffer();
+      return vaultBufCache;
+    }
+
+    async function decryptVault(passphrase) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("当前浏览器环境不支持 Web Crypto 解密，请通过 https:// 链接在 Safari / Chrome 中打开。");
+      }
+      const buf = await loadVaultBinary();
+      const bytes = new Uint8Array(buf);
+      const magic = new TextDecoder().decode(bytes.slice(0, 4));
+      if (magic !== "CLV1") throw new Error("凭证文件格式异常");
+
+      const view = new DataView(buf);
+      const iterations = view.getUint32(4, false);
+      const salt = bytes.slice(8, 24);
+      const iv = bytes.slice(24, 36);
+      const ct = bytes.slice(36);
+
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        "raw", enc.encode(passphrase.trim()), "PBKDF2", false, ["deriveKey"]
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv },
+        aesKey,
+        ct
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function dataUrlToBlobUrl(dataUrl) {
+      const [meta, b64] = dataUrl.split(",");
+      const mime = (meta.match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([arr], { type: mime }));
+    }
+
+    function openLightbox(src, title) {
+      $("lb-img").src = src;
+      $("lb-title").textContent = title || "官方凭证预览";
+      $("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      $("lightbox").classList.remove("open");
+      $("lb-img").src = "";
+      document.body.style.overflow = "";
+    }
+
+    $("lb-close").onclick = closeLightbox;
+    $("lightbox").addEventListener("click", (e) => {
+      if (e.target === $("lightbox") || e.target.classList.contains("lb-scroll")) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    function renderVault(data) {
+      decryptedData = data;
+      const s = data.summary;
+      $("vault-bill").innerHTML = `
+        <div class="bill-top">
+          <div>
+            <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">4 项官方订单含税实付总计（3 人）</div>
+            <div class="bill-total">$${s.totalUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })}</div>
+          </div>
+          <div class="bill-per">人均 $${s.perPersonUsd.toFixed(2)}</div>
+        </div>
+        <div class="bill-sub">
+          已线上付清：<strong>$${s.paidNowUsd.toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong>（火车 + 木屋 + 万豪酒店）｜ 到店支付：<strong>$${s.payAtCounterUsd.toFixed(2)}</strong>（Enterprise 租车）<br />
+          ${escapeHtml(s.note)}
+        </div>
+        <div class="bill-travelers">
+          <strong>同行 3 人：</strong>${data.travelers.map(escapeHtml).join(" · ")}
+        </div>
+      `;
+
+      const container = $("vault-items");
+      container.innerHTML = "";
+
+      data.items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "ticket-card";
+        card.id = item.id;
+
+        const codesHtml = (item.codes || []).map((c) => `
+          <div class="code-pill">
+            <div>
+              <span class="code-lbl">${escapeHtml(c.label)}</span>
+              <span class="code-val">${escapeHtml(c.value)}</span>
+            </div>
+            <button type="button" class="copy-code-btn" data-copy="${escapeHtml(c.value)}" data-label="${escapeHtml(c.label)}">复制</button>
+          </div>
+        `).join("");
+
+        const detailsHtml = (item.details || []).map((d) => `
+          <div class="tk-row">
+            <div class="tk-k">${escapeHtml(d.k)}</div>
+            <div class="tk-v">${escapeHtml(d.v)}</div>
+          </div>
+        `).join("");
+
+        const actionsHtml = (item.actions || []).map((a, idx) => {
+          if (a.type === "pdf") {
+            return `<button type="button" class="tk-act-btn" data-pdf-item="${escapeHtml(item.id)}" data-pdf-idx="${idx}">⬇️ ${escapeHtml(a.label)}</button>`;
+          }
+          const target = a.type === "link" ? ` target="_blank" rel="noopener noreferrer"` : "";
+          return `<a class="tk-act-btn outline" href="${escapeHtml(a.href)}"${target}>${escapeHtml(a.label)}</a>`;
+        }).join("");
+
+        const docsHtml = (item.docs || []).map((doc, idx) => `
+          <details class="doc-box"${item.id === "amtrak" && idx === 0 ? " open" : ""}>
+            <summary>
+              <span>📄 ${escapeHtml(doc.label)}</span>
+              <span class="doc-hint">展开/收起</span>
+            </summary>
+            <div class="doc-body">
+              <p class="doc-cap">${escapeHtml(doc.caption)}</p>
+              <img class="doc-img" src="${doc.dataUrl}" alt="${escapeHtml(doc.label)}" data-zoom-title="${escapeHtml(doc.label)}" />
+              <button type="button" class="doc-zoom-btn" data-zoom-item="${escapeHtml(item.id)}" data-zoom-idx="${idx}">🔍 全屏放大查看</button>
+            </div>
+          </details>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="tk-head">
+            <div>
+              <div class="tk-cat">${escapeHtml(item.order + ". " + item.category)} · ${escapeHtml(item.status)}</div>
+              <h3 class="tk-title">${escapeHtml(item.title)}</h3>
+            </div>
+            <div class="tk-price-box">
+              <div class="tk-price">${escapeHtml(item.price)}</div>
+              <div class="tk-per">${escapeHtml(item.perPerson)}</div>
+            </div>
+          </div>
+          <div class="code-list">${codesHtml}</div>
+          <div class="tk-dl">${detailsHtml}</div>
+          <div class="tk-pay"><strong>支付明细：</strong>${escapeHtml(item.payment)}</div>
+          ${actionsHtml ? `<div class="tk-actions">${actionsHtml}</div>` : ""}
+          ${docsHtml}
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".copy-code-btn").forEach((btn) => {
+        btn.onclick = () => copyText(btn.dataset.copy, `已复制 ${btn.dataset.label}`);
+      });
+
+      container.querySelectorAll(".doc-img").forEach((img) => {
+        img.onclick = () => openLightbox(img.src, img.dataset.zoomTitle);
+      });
+
+      container.querySelectorAll(".doc-zoom-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const it = data.items.find((x) => x.id === btn.dataset.zoomItem);
+          const doc = it && it.docs[Number(btn.dataset.zoomIdx)];
+          if (doc) openLightbox(doc.dataUrl, doc.label);
+        };
+      });
+
+      container.querySelectorAll("[data-pdf-item]").forEach((btn) => {
+        btn.onclick = () => {
+          const it = data.items.find((x) => x.id === btn.dataset.pdfItem);
+          const act = it && it.actions[Number(btn.dataset.pdfIdx)];
+          if (!act) return;
+          const url = dataUrlToBlobUrl(act.dataUrl);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = act.filename || "ticket.pdf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 15000);
+          toast("已开始下载原版电子票 PDF");
+        };
+      });
+
+      $("lock-screen").classList.add("vault-hidden");
+      $("vault-view").classList.remove("vault-hidden");
+
+      if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 100);
+      }
+    }
+
+    async function handleUnlock(pass, silent) {
+      clearErr();
+      const btn = $("btn-unlock");
+      btn.disabled = true;
+      btn.textContent = "正在本地解密（AES-256-GCM）...";
+      try {
+        const data = await decryptVault(pass);
+        if ($("chk-remember").checked) {
+          try { sessionStorage.setItem(SESSION_KEY, pass.trim()); } catch (e) {}
+        }
+        renderVault(data);
+        if (!silent) toast("解锁成功");
+      } catch (err) {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        if (!silent) {
+          const msg = err && err.name === "OperationError"
+            ? "口令不正确，请核对拼写和连字符后重试。"
+            : (err && err.message ? err.message : "解密失败，请确认口令是否正确。");
+          showErr(msg);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "解密并查看全部电子票与凭证";
+      }
+    }
+
+    $("btn-eye").onclick = () => {
+      const inp = $("pass-input");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("btn-eye").textContent = show ? "隐藏" : "显示";
+    };
+
+    $("unlock-form").onsubmit = (e) => {
+      e.preventDefault();
+      const val = $("pass-input").value;
+      if (!val.trim()) return;
+      handleUnlock(val, false);
+    };
+
+    $("btn-relock").onclick = () => {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      decryptedData = null;
+      $("vault-bill").innerHTML = "";
+      $("vault-items").innerHTML = "";
+      $("pass-input").value = "";
+      $("vault-view").classList.add("vault-hidden");
+      $("lock-screen").classList.remove("vault-hidden");
+      toast("已重新上锁并清空内存");
+    };
+
+    $("btn-copy-all").onclick = () => {
+      if (!decryptedData) return;
+      const lines = [
+        `【${decryptedData.tripTitle}】`,
+        `三人含税合计：$${decryptedData.summary.totalUsd.toFixed(2)}（人均 $${decryptedData.summary.perPersonUsd.toFixed(2)}）`,
+        ""
+      ];
+      decryptedData.items.forEach((it) => {
+        const codes = (it.codes || []).map((c) => `${c.label}: ${c.value}`).join(" | ");
+        lines.push(`${it.order}. ${it.title} (${it.price})`);
+        if (codes) lines.push(`   ${codes}`);
+      });
+      copyText(lines.join("\n"), "已复制全部 4 项确认号与金额");
+    };
+
+    // Auto-unlock if passphrase is saved in current tab's sessionStorage
+    (() => {
+      try {
+        const saved = sessionStorage.getItem(SESSION_KEY);
+        if (saved) {
+          $("pass-input").value = saved;
+          handleUnlock(saved, true);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

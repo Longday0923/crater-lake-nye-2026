@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Crater Lake 跨年立即下单 · 12/30–1/2</title>
-  <meta name="description" content="12/30–1/2 Crater Lake 跨年 4 项直达下单清单 + 含税总价 + 1/2 早起返程时间表 + 备选方案" />
+  <title>Crater Lake 跨年行程总账 & 电子票 · 12/30–1/2</title>
+  <meta name="description" content="12/30–1/2 Crater Lake 跨年 4 项已确认行程总账、加密官方付费凭证与电子票入口、1/2 早起返程时间表及备选方案" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
@@ -145,7 +145,7 @@
     .top-per { font-size: 13px; font-weight: 600; color: #ffffff; }
     .top-avail { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(31, 107, 83, 0.88); color: #e9fff6; font-weight: 600; }
 
-    /* Sticky 4-Page Top Tabs */
+    /* Sticky 5-Page Top Tabs */
     .site-tabs {
       position: sticky;
       top: 0;
@@ -155,9 +155,9 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 10px;
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 8px;
+      gap: 4px;
     }
 
     .site-tab {
@@ -165,10 +165,10 @@
       align-items: center;
       justify-content: center;
       min-height: 36px;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-secondary);
       transition: all 0.16s ease;
@@ -242,6 +242,42 @@
     .order-card.done {
       border-color: var(--safe-border);
       background: #f7fcf9;
+    }
+
+    .vault-hero {
+      background: linear-gradient(135deg, #0b2740 0%, #15456b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: 0 4px 16px rgba(11, 39, 64, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .vault-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .vault-hero-title { margin: 0; font-family: var(--serif); font-size: 16px; font-weight: 700; }
+    .vault-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #e2f1ff; white-space: nowrap; }
+    .vault-hero-desc { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+    .vault-hero-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--brand-deep);
+      font-size: 13.2px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .oc-status {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--safe);
     }
 
     .oc-top {
@@ -575,129 +611,137 @@
           <span class="top-kicker">12/30 – 1/2 · 3人（两女一男）· Crater Lake 跨年</span>
           <button class="top-copy" type="button" id="btn-copy">复制明细</button>
         </div>
-        <h1 class="top-title">立即下单入口 & 含税总账</h1>
+        <h1 class="top-title">行程总账 & 已确认订单</h1>
         <div class="top-summary">
-          <span class="top-total" id="top-total">$1,983.33</span>
-          <span class="top-per" id="top-per">人均 $661.11（含税）</span>
-          <span class="top-avail">12/18 实查全有位</span>
+          <span class="top-total" id="top-total">$2,001.94</span>
+          <span class="top-per" id="top-per">人均 $667.31（含税）</span>
+          <span class="top-avail">✓ 4 项已全部确认</span>
         </div>
       </div>
     </header>
 
     <nav class="site-tabs" aria-label="页面导航">
-      <a class="site-tab active" href="./index.html">下单清单</a>
+      <a class="site-tab active" href="./index.html">行程总账</a>
+      <a class="site-tab" href="./tickets.html">🔒 票据</a>
       <a class="site-tab" href="./fun.html">游玩攻略</a>
       <a class="site-tab" href="./safety.html">安全应急</a>
       <a class="site-tab" href="./gear.html">装备清单</a>
     </nav>
 
     <main class="content">
-      <!-- SECTION 1: DIRECT BOOKING LINKS FIRST -->
+      <!-- ENCRYPTED VAULT ENTRY RIGHT ON SCREEN 1 -->
+      <section class="vault-hero">
+        <div class="vault-hero-top">
+          <h2 class="vault-hero-title">🔒 官方付费凭证 & 电子票保险箱</h2>
+          <span class="vault-badge">AES-256 加密</span>
+        </div>
+        <p class="vault-hero-desc">
+          已收录 4 项正式订单的官方收据、确认号、木屋导航地址与 <strong>Amtrak 乘车扫码电子票（含原版 PDF）</strong>；为保护隐私，须输入同行口令在本地解锁查看。
+        </p>
+        <a class="vault-hero-btn" href="./tickets.html">
+          输入口令查看全部电子票与付费凭证 →
+        </a>
+      </section>
+
+      <!-- SECTION 1: ALL 4 CONFIRMED BOOKINGS -->
       <section>
         <div class="sec-head">
-          <h2 class="sec-title">按顺序直接点这里下单</h2>
-          <span class="sec-tag">实查 2026-12-18 下午</span>
+          <h2 class="sec-title">已确认 4 大核心预订</h2>
+          <span class="sec-tag" style="background:var(--safe-soft); color:var(--safe);">2026-12-18 全部落袋</span>
         </div>
 
         <div class="order-list">
-          <!-- 1. Airbnb Cabin (Urgent: Request to Book 24h) -->
-          <article class="order-card urgent" data-done-card="cabin">
+          <!-- 1. Amtrak Train (CONFIRMED) -->
+          <article class="order-card done">
             <div class="oc-top">
               <div class="oc-title-wrap">
-                <span class="oc-num">1</span>
+                <span class="oc-num" style="background:var(--safe);">✓</span>
                 <div>
-                  <h3 class="oc-title">森林木屋 · Cozy in the Pines Ranch（最先下）</h3>
-                  <p class="oc-sub">12/31–1/2（2晚）· 3卧2卫（1K+1Q+1Full）· 锁盒自助</p>
-                </div>
-              </div>
-              <div class="oc-right">
-                <div class="oc-price">$502.61</div>
-                <label class="oc-done"><input type="checkbox" data-chk="cabin" />已下</label>
-              </div>
-            </div>
-            <p class="oc-meta">已含税（$459 + 税 $43.61）· <strong>需房东 24h 内确认</strong> · <span class="ok">12/26 15:00 前全额免费退</span></p>
-            <a class="order-cta primary" href="https://www.airbnb.com/rooms/7048375?check_in=2026-12-31&check_out=2027-01-02&adults=3" target="_blank" rel="noopener noreferrer">
-              立即去 Airbnb 预订小木屋（已填好日期和 3 人） ↗
-            </a>
-          </article>
-
-          <!-- 2. Amtrak Train -->
-          <article class="order-card" data-done-card="train">
-            <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num">2</span>
-                <div>
-                  <h3 class="oc-title">火车票 · Amtrak 海岸星光号（3人往返）</h3>
+                  <h3 class="oc-title">火车票 · Amtrak 海岸星光号（3人往返 Flex）</h3>
                   <p class="oc-sub">12/30 #11 9:55→21:58 · 1/2 #14 7:43→19:51 · SEA ↔ KFS</p>
                 </div>
               </div>
               <div class="oc-right">
-                <div class="oc-price" id="price-train">$882.00</div>
-                <label class="oc-done"><input type="checkbox" data-chk="train" />已下</label>
+                <div class="oc-price">$882.00</div>
+                <span class="oc-status">已出票</span>
               </div>
             </div>
-            <div class="pill-switch" id="sw-train"></div>
-            <p class="oc-meta" id="meta-train"></p>
-            <a class="order-cta primary" href="https://www.amtrak.com/" target="_blank" rel="noopener noreferrer">
-              去 Amtrak 官网订票（选 SEA → KFS · Flex 上层） ↗
+            <p class="oc-meta">已付含税（$294/人往返）· <span class="ok">Coach Flex 发车前免费改签 / 100% 退现金</span> · 须带与购票姓名一致的带照片 ID。</p>
+            <a class="order-cta outline" href="./tickets.html#amtrak">
+              🔒 查看电子票二维码、PDF 与收据 →
             </a>
           </article>
 
-          <!-- 3. Night 1 Hotel (Locked to Marriott Fairfield Inn, Booking.com + Chase Travel) -->
-          <article class="order-card" data-done-card="hotel">
+          <!-- 2. Airbnb Cabin (CONFIRMED) -->
+          <article class="order-card done">
             <div class="oc-top">
               <div class="oc-title-wrap">
-                <span class="oc-num">3</span>
+                <span class="oc-num" style="background:var(--safe);">✓</span>
                 <div>
-                  <h3 class="oc-title">12/30 第 1 晚 · Fairfield Inn 万豪（两间双 Queen）</h3>
-                  <p class="oc-sub">460 Timbermill Dr · 评分 9.2 · 24h 前台 · 含免费热早 · 距站 0.8 mi</p>
+                  <h3 class="oc-title">森林木屋 · Cozy in the Pines Ranch（2晚）</h3>
+                  <p class="oc-sub">12/31 15:00 后入住 – 1/2 10:00 前退房 · 3卧2卫单层平房</p>
                 </div>
               </div>
               <div class="oc-right">
-                <div class="oc-price">$326.00</div>
-                <label class="oc-done"><input type="checkbox" data-chk="hotel" />已下</label>
+                <div class="oc-price">$502.61</div>
+                <span class="oc-status">房东已确认</span>
               </div>
             </div>
-            <p class="oc-meta">两间 2 Queen 含税参考价（分订 1 双床 + 1 King 约 $315）· <span class="ok">12/29 18:00 前免费退</span> · Chase Travel 直接搜 <strong>Fairfield Inn Klamath Falls</strong>（同价区间，可攒/用积分）；预订时备注晚到。</p>
-            <div class="cta-pair">
-              <a class="order-cta" href="https://www.booking.com/searchresults.html?ss=Fairfield+Inn+%26+Suites+by+Marriott+Klamath+Falls&checkin=2026-12-30&checkout=2026-12-31&group_adults=3&no_rooms=2" target="_blank" rel="noopener noreferrer">
-                Booking.com 下单 ↗
-              </a>
-              <a class="order-cta outline" href="https://travel.chase.com/" target="_blank" rel="noopener noreferrer">
-                Chase Travel 下单 ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- 4. Enterprise Car Rental -->
-          <article class="order-card" data-done-card="car">
-            <div class="oc-top">
-              <div class="oc-title-wrap">
-                <span class="oc-num">4</span>
-                <div>
-                  <h3 class="oc-title">租车 · Enterprise Klamath Falls（$0 免费锁车）</h3>
-                  <p class="oc-sub">1945 S 6th St · 12/31 9:00 取 → 1/2 6:30 after-hours 还</p>
-                </div>
-              </div>
-              <div class="oc-right">
-                <div class="oc-price" id="price-car">$272.72</div>
-                <label class="oc-done"><input type="checkbox" data-chk="car" />已下</label>
-              </div>
-            </div>
-            <div class="pill-switch" id="sw-car"></div>
-            <p class="oc-meta" id="meta-car"></p>
-            <a class="order-cta" href="https://www.enterprise.com/" target="_blank" rel="noopener noreferrer">
-              去 Enterprise 免费锁车（1945 S 6th St） ↗
+            <p class="oc-meta">已付含税（房费 $459 + 税 $43.61）· 锁盒自助入住 · <span class="ok">12/26 15:00 前全额免费退</span>。</p>
+            <a class="order-cta outline" href="./tickets.html#airbnb">
+              🔒 查看确认码、精确导航地址与收据 →
             </a>
           </article>
 
-          <!-- 5. Free Snowshoe Call -->
-          <article class="order-card" data-done-card="snowshoe">
+          <!-- 3. Night 1 Hotel (CONFIRMED) -->
+          <article class="order-card done">
             <div class="oc-top">
               <div class="oc-title-wrap">
-                <span class="oc-num" style="background:var(--safe);">5</span>
+                <span class="oc-num" style="background:var(--safe);">✓</span>
                 <div>
-                  <h3 class="oc-title">免费预约 · Crater Lake 雪鞋徒步（3 人）</h3>
+                  <h3 class="oc-title">12/30 第 1 晚 · Fairfield Inn 万豪（2 间房）</h3>
+                  <p class="oc-sub">1 间 King ($152.20) + 1 间双 Queen ($163.16) · 24h 前台 · 含热早</p>
+                </div>
+              </div>
+              <div class="oc-right">
+                <div class="oc-price">$315.36</div>
+                <span class="oc-status">两间均已确认</span>
+              </div>
+            </div>
+            <p class="oc-meta">Chase Travel 已付含税 · 距站 0.8 mi · <span class="ok">两间均 12/29 18:00 前免费退</span> · 12/30 火车上提前致电前台报备晚到留房。</p>
+            <a class="order-cta outline" href="./tickets.html#hotel">
+              🔒 查看两间确认号与 Chase 账单 →
+            </a>
+          </article>
+
+          <!-- 4. Enterprise Car Rental (CONFIRMED) -->
+          <article class="order-card done">
+            <div class="oc-top">
+              <div class="oc-title-wrap">
+                <span class="oc-num" style="background:var(--safe);">✓</span>
+                <div>
+                  <h3 class="oc-title">租车 · Enterprise Midsize SUV AWD（2天）</h3>
+                  <p class="oc-sub">1945 S 6th St · 12/31 9:00 取 → 1/2 8:00 还（6:25 投钥匙箱）</p>
+                </div>
+              </div>
+              <div class="oc-right">
+                <div class="oc-price">$301.97</div>
+                <span class="oc-status">已 $0 锁车</span>
+              </div>
+            </div>
+            <p class="oc-meta">Nissan Rogue AWD 同级 · 含 Enterprise Plus 95 折 (-$15.75) + 税费 $2.72 · <span class="ok">到店刷 CSP 付款、随时免费退</span>（不买门店险）。</p>
+            <a class="order-cta outline" href="./tickets.html#car">
+              🔒 查看租车确认号与门店详情 →
+            </a>
+          </article>
+
+          <!-- 5. Remaining Free Todo: Snowshoe Call -->
+          <article class="order-card urgent" data-done-card="snowshoe">
+            <div class="oc-top">
+              <div class="oc-title-wrap">
+                <span class="oc-num">待</span>
+                <div>
+                  <h3 class="oc-title">剩余待办 · 免费预约 Crater Lake 雪鞋徒步（3 人）</h3>
                   <p class="oc-sub">12/31 或 1/1 12:30 出发 · 约 2 小时 · 雪鞋免费借</p>
                 </div>
               </div>
@@ -706,8 +750,9 @@
                 <label class="oc-done"><input type="checkbox" data-chk="snowshoe" />已约</label>
               </div>
             </div>
+            <p class="oc-meta">另附 12/30 出发当天 2 个顺手电话：① 给万豪前台（541-205-4800）报备晚到留房；② 给 Enterprise（541-850-9000）问次日 9:00 能否免费从酒店接人取车。</p>
             <a class="order-cta soft" href="tel:5415943100">
-              点击拨打公园电话预约：541-594-3100
+              点击拨打公园电话预约雪鞋：541-594-3100
             </a>
           </article>
         </div>
@@ -716,10 +761,25 @@
       <!-- SECTION 2: TAX-INCLUDED TOTAL -->
       <section>
         <div class="sec-head">
-          <h2 class="sec-title">含税总价明细</h2>
-          <span class="sec-tag">随上方切换实时更新</span>
+          <h2 class="sec-title">最终含税实付总账</h2>
+          <span class="sec-tag">按实际确认单核对</span>
         </div>
-        <div class="total-card" id="total-card"></div>
+        <div class="total-card" id="total-card">
+          <ul class="sum-list">
+            <li class="sum-row"><span>1. Amtrak 海岸星光号（3人往返 Flex）</span><strong>$882.00</strong></li>
+            <li class="sum-row"><span>2. 小木屋 Cozy in the Pines Ranch（2晚含税）</span><strong>$502.61</strong></li>
+            <li class="sum-row"><span>3. Fairfield Inn 万豪（1 King + 1 双 Queen 含税）</span><strong>$315.36</strong></li>
+            <li class="sum-row"><span>4. Enterprise Midsize SUV AWD（含 95 折，到店付）</span><strong>$301.97</strong></li>
+          </ul>
+          <div class="sum-div"></div>
+          <div class="sum-grand-row">
+            <span style="font-size:13.5px; font-weight:700;">三人含税总计</span>
+            <div><span class="sum-grand">$2,001.94</span> <span class="sum-per">· 人均 $667.31</span></div>
+          </div>
+          <div class="sum-note">
+            ✓ 已线上实付 $1,699.97（人均 $566.66）+ 到店付租车 $301.97（人均 $100.66）· 万豪订单另享 CSP 账单返现资格 · 12/26 15:00 前退木屋、12/28 晚前退其余 3 项，全套可 $0 损失撤退。
+          </div>
+        </div>
       </section>
 
       <!-- BELOW THE FOLD: SCHEDULE & BACKUPS -->
@@ -851,51 +911,31 @@
       </section>
 
       <div class="foot">
-        全部价格均于 2026-12-18 下午实查含税核验 · 不含餐饮、油费及当地短途打车 · 勾选状态保存在本机浏览器。
+        全部 4 项均按 2026-12-18 实际确认单核对 · 不含餐饮、油费及当地短途打车 · 电子票与确认号已加密存放在「🔒 票据」页。
       </div>
     </main>
 
     <!-- Sticky Bottom Bar -->
     <div class="bottom-bar">
       <div>
-        <div class="bot-lbl">4 项含税合计（3人）</div>
+        <div class="bot-lbl">4 项含税实付合计（3人）</div>
         <div class="bot-nums">
-          <span class="bot-total" id="bot-total">$1,983.33</span>
-          <span class="bot-per" id="bot-per">人均 $661.11</span>
+          <span class="bot-total" id="bot-total">$2,001.94</span>
+          <span class="bot-per" id="bot-per">人均 $667.31</span>
         </div>
       </div>
-      <button type="button" class="bot-btn" id="btn-copy-bot">复制含税总账</button>
+      <a class="bot-btn" href="./tickets.html" style="text-decoration:none;">🔒 看电子票</a>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-    const OPTS = {
-      train: [
-        { id: "flex", label: "Flex $882（降价推荐）", price: 882.00, meta: `实付含税 $147/人/段（较 12/17 降 $102！）· <span class="ok">发车前 100% 退现金、免费改签</span>` },
-        { id: "value", label: "Value $816", price: 816.00, meta: `$136/人/段 · <span class="bad">取消扣 30%（亏 $245）且不可改签，不建议</span>` }
-      ],
-      car: [
-        { id: "compact", label: "AWD 紧凑 $272.72", price: 272.72, meta: `Kona 同级（$270 + $2.72 费）· 12/31 仅开 8:00–15:00 · <span class="ok">$0 预付随时退</span>` },
-        { id: "midsize", label: "AWD 中型 $317.72", price: 317.72, meta: `Rogue 同级（$315 + $2.72 费 · 行李更宽敞）· <span class="ok">$0 预付随时退</span>` },
-        { id: "pickup", label: "4WD 皮卡 $200.72", price: 200.72, meta: `F-150 同级（$198 + $2.72 费 · 车大停车稍费心）· <span class="ok">$0 预付随时退</span>` }
-      ],
-      hotelPrice: 326.00,
-      cabinPrice: 502.61
-    };
-
-    const KEY = "nye2026_v5_order";
+    const KEY = "nye2026_v6_confirmed";
     let st = (() => {
-      try {
-        const s = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (s) return { train: s.train || "flex", car: s.car || "compact", done: s.done || {} };
-      } catch (e) {}
-      return { train: "flex", car: "compact", done: {} };
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
     })();
-
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
-    const usd2 = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -905,84 +945,26 @@
       toast._t = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
-    function renderSwitch(key) {
-      const box = document.getElementById("sw-" + key);
-      box.innerHTML = OPTS[key].map((o) => `
-        <button type="button" class="sw-btn ${st[key] === o.id ? "active" : ""}" data-k="${key}" data-id="${o.id}">${o.label}</button>
-      `).join("");
-      box.querySelectorAll(".sw-btn").forEach((b) => {
-        b.onclick = () => { st[b.dataset.k] = b.dataset.id; save(); render(); };
-      });
-    }
-
-    function getSel() {
-      const tr = OPTS.train.find((x) => x.id === st.train) || OPTS.train[0];
-      const cr = OPTS.car.find((x) => x.id === st.car) || OPTS.car[0];
-      const total = +(tr.price + OPTS.hotelPrice + OPTS.cabinPrice + cr.price).toFixed(2);
-      const per = +(total / 3).toFixed(2);
-      return { tr, cr, total, per };
-    }
-
-    function render() {
-      renderSwitch("train");
-      renderSwitch("car");
-
-      const { tr, cr, total, per } = getSel();
-
-      document.getElementById("price-train").textContent = usd2(tr.price);
-      document.getElementById("meta-train").innerHTML = tr.meta;
-
-      document.getElementById("price-car").textContent = usd2(cr.price);
-      document.getElementById("meta-car").innerHTML = cr.meta;
-
-      document.getElementById("top-total").textContent = usd2(total);
-      document.getElementById("top-per").textContent = `人均 ${usd2(per)}（含税）`;
-      document.getElementById("bot-total").textContent = usd2(total);
-      document.getElementById("bot-per").textContent = "人均 " + usd2(per);
-
-      const note = tr.id === "value"
-        ? "⚠️ 当前为 Value 火车票，取消将扣 30%（$244.80），建议切回 Flex。"
-        : "✓ 以上 4 项均为 12/18 下午实查含税价；12/26 15:00 前退木屋、12/28 晚前退其余 3 项，全套可 $0 损失撤退。";
-
-      document.getElementById("total-card").innerHTML = `
-        <ul class="sum-list">
-          <li class="sum-row"><span>1. 小木屋 Cozy in the Pines Ranch（2晚含税）</span><strong>${usd2(OPTS.cabinPrice)}</strong></li>
-          <li class="sum-row"><span>2. Amtrak 火车往返（${tr.id === "flex" ? "Flex 3人" : "Value 3人"}）</span><strong>${usd2(tr.price)}</strong></li>
-          <li class="sum-row"><span>3. 12/30 第 1 晚（Fairfield 万豪两间双床含税）</span><strong>${usd2(OPTS.hotelPrice)}</strong></li>
-          <li class="sum-row"><span>4. Enterprise 租车 2 天（${cr.label.split(" ")[0]} ${cr.label.split(" ")[1]}）</span><strong>${usd2(cr.price)}</strong></li>
-        </ul>
-        <div class="sum-div"></div>
-        <div class="sum-grand-row">
-          <span style="font-size:13.5px; font-weight:700;">三人含税总计</span>
-          <div><span class="sum-grand">${usd2(total)}</span> <span class="sum-per">· 人均 ${usd2(per)}</span></div>
-        </div>
-        <div class="sum-note">${note}</div>
-      `;
-
-      document.querySelectorAll("input[data-chk]").forEach((inp) => {
-        const k = inp.dataset.chk;
-        inp.checked = !!st.done[k];
-        inp.closest(".order-card").classList.toggle("done", inp.checked);
-      });
-    }
-
     document.querySelectorAll("input[data-chk]").forEach((inp) => {
+      const k = inp.dataset.chk;
+      inp.checked = !!st[k];
+      inp.closest(".order-card").classList.toggle("done", inp.checked);
       inp.onchange = () => {
-        st.done[inp.dataset.chk] = inp.checked;
+        st[k] = inp.checked;
         save();
         inp.closest(".order-card").classList.toggle("done", inp.checked);
       };
     });
 
     async function copyBill() {
-      const { tr, cr, total, per } = getSel();
       const txt = [
-        "【Crater Lake 跨年下单清单（12/30–1/2 · 3人含税）】",
-        `1. 小木屋 Cozy in the Pines Ranch（2晚）：${usd2(OPTS.cabinPrice)}`,
-        `2. Amtrak 火车往返（${tr.id === "flex" ? "Flex" : "Value"}）：${usd2(tr.price)}`,
-        `3. 12/30 第 1 晚 Fairfield Inn 万豪（两间双床）：${usd2(OPTS.hotelPrice)}`,
-        `4. Enterprise 租车 2 天（${cr.label}）：${usd2(cr.price)}`,
-        `三人含税总计：${usd2(total)} ｜ 人均：${usd2(per)}（不含餐油）`,
+        "【Crater Lake 跨年已确认总账（12/30–1/2 · 3人含税）】",
+        "1. Amtrak 海岸星光号（3人往返 Flex）：$882.00（已付）",
+        "2. 森林木屋 Cozy in the Pines Ranch（2晚）：$502.61（已付）",
+        "3. Fairfield Inn 万豪（1 King + 1 双 Queen）：$315.36（已付）",
+        "4. Enterprise Midsize SUV AWD（2天含95折）：$301.97（到店付）",
+        "三人含税总计：$2,001.94 ｜ 人均：$667.31（不含餐油）",
+        "已线上付清：$1,699.97（人均 $566.66）｜ 到店租车：$301.97（人均 $100.66）",
         "退改线：木屋 12/26 15:00 前免费退；酒店/火车/租车 12/28 晚前免费退"
       ].join("\n");
       try { await navigator.clipboard.writeText(txt); }
@@ -991,12 +973,10 @@
         ta.value = txt; document.body.appendChild(ta); ta.select();
         document.execCommand("copy"); document.body.removeChild(ta);
       }
-      toast("已复制含税明细");
+      toast("已复制含税实付总账");
     }
 
     document.getElementById("btn-copy").onclick = copyBill;
-    document.getElementById("btn-copy-bot").onclick = copyBill;
-    render();
   </script>
 </body>
 </html>
